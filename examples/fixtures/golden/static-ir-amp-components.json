@@ -1,0 +1,18 @@
+{
+  "id": "static-ir-amp-components",
+  "path": "static/ir-amp-components.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "tpl82-ampimg.bad.example",
+    "tpl82-ampiframe.bad.example",
+    "tpl82-ampsw.bad.example"
+  ],
+  "must_source_tags_any": [
+    "amp-img",
+    "amp-iframe",
+    "amp-install-serviceworker",
+    "img",
+    "iframe",
+    "link"
+  ]
+}

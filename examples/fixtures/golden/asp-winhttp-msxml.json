@@ -1,0 +1,12 @@
+{
+  "id": "asp-winhttp-msxml",
+  "path": "asp/winhttp-msxml.html",
+  "base_url": "https://www.example.com/page.asp",
+  "must_contain_hosts": [
+    "asp-winhttp.bad.example",
+    "asp-msxml.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

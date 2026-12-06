@@ -1,0 +1,20 @@
+{
+  "id": "php-ir-entity-arraymap-hex",
+  "path": "php/ir-entity-arraymap-hex.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-mapchr.bad.example",
+    "php-revb64.bad.example",
+    "php-urldec.bad.example",
+    "php-hexbin.bad.example",
+    "php-entity.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-mapchr.bad.example/m",
+    "https://php-revb64.bad.example/r",
+    "https://php-urldec.bad.example/u",
+    "https://php-hexbin.bad.example/h",
+    "https://php-entity.bad.example/e"
+  ],
+  "must_source_tags_any": ["server-injection", "cms-injection", "javascript", "js-obfuscated"]
+}

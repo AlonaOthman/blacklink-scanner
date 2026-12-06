@@ -1,0 +1,18 @@
+管理本地 .bltip 规则库
+
+用法:
+  blacklink-scanner data <命令>
+
+命令:
+  update      从内置互联网源更新规则库
+  status      显示本地规则库状态
+  export      导出 .bltip 规则库包
+  import      导入 .bltip 规则库包
+  verify      校验 .bltip 完整性/签名
+  cleanup     清理过期规则
+  custom      管理添加规则
+  allow       管理白名单
+  enterprise  从企业源配置导入授权情报
+  heuristic-pack  签名/校验声明式启发式规则包
+
+资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷

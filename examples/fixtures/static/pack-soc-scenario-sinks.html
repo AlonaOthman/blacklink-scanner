@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SOC scenario Detection-as-Data pack sinks (offline fixture)</title>
+</head>
+<body>
+  <h1>SOC scenario pack sinks</h1>
+  <p>Authorized offline recovery fixture for enterprise pack smoke.</p>
+  <a href="https://db-pma.bad.example/phpmyadmin/index.php">phpMyAdmin</a>
+  <a href="https://db-adminer.bad.example/adminer.php">Adminer</a>
+  <a href="https://db-pg.bad.example/pgadmin/browser/">pgAdmin</a>
+  <iframe src="https://db-cb.bad.example/cloudbeaver/"></iframe>
+  <a href="https://vault-ui.bad.example/ui/vault/secrets">Vault UI</a>
+  <script>
+    var vault_url = "https://vault-script.bad.example/ui/vault/auth";
+    var secretsCfg = {
+      "vault_addr": "https://vault-json.bad.example:8200",
+      "secrets_url": "https://infisical.bad.example/infisical/dashboard/secrets"
+    };
+  </script>
+  <iframe src="https://vault-frame.bad.example/ui/vault/"></iframe>
+  <a href="https://k8s-dash.bad.example/kubernetes-dashboard/#/workloads">K8s dashboard</a>
+  <a href="https://argo.bad.example/applications?app=demo">Argo CD</a>
+  <a href="https://kiali.bad.example/kiali/console">Kiali</a>
+  <iframe src="https://k8s-frame.bad.example/kubernetes/"></iframe>
+  <a href="https://rabbit.bad.example/api/queues">RabbitMQ API</a>
+  <a href="https://kafka.bad.example/kafka-ui/clusters">Kafka UI</a>
+  <a href="https://emqx.bad.example/emqx/dashboard">EMQX</a>
+  <script>
+    var mq = {"broker_url": "https://mq-json.bad.example/rabbitmq", "kafka_bootstrap": "https://kafka-json.bad.example/ui/clusters"};
+  </script>
+  <iframe src="https://mq-frame.bad.example/rabbitmq/"></iframe>
+</body>
+</html>

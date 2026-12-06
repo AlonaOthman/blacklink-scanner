@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><body>
+<%-- JSP/Java compromise leftovers --%>
+<c:redirect url="https://jsp-jstl.bad.example/go"/>
+<% response.setHeader("Location", "https://jsp-sethdr.bad.example/h"); %>
+<script>
+const u = `https://jsp-tpl.bad.example/t`;
+fetch(u);
+</script>
+</body></html>

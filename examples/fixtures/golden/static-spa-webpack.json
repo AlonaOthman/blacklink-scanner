@@ -1,0 +1,37 @@
+{
+  "id": "static-spa-webpack",
+  "path": "static/spa-webpack-chunks.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "wp-public.bad.example",
+    "wp-req.bad.example",
+    "next-asset.bad.example",
+    "vite-chunk.bad.example",
+    "systemjs.bad.example",
+    "dynimport.bad.example",
+    "wp-chunk.bad.example",
+    "remote-comp.bad.example",
+    "jsonp.bad.example",
+    "comment-wp.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://wp-public.bad.example/static/",
+    "https://wp-req.bad.example/p/",
+    "https://next-asset.bad.example/",
+    "https://vite-chunk.bad.example/main.js",
+    "https://systemjs.bad.example/mod.js",
+    "https://dynimport.bad.example/lazy.js",
+    "https://wp-chunk.bad.example/chunks/",
+    "https://remote-comp.bad.example/r.js",
+    "https://jsonp.bad.example/app.js",
+    "https://comment-wp.bad.example/c/"
+  ],
+  "must_source_tags_any": [
+    "js-chunk",
+    "js-obfuscated",
+    "javascript",
+    "comment-injection",
+    "comment-page",
+    "json-embedded"
+  ]
+}

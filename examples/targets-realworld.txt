@@ -1,0 +1,43 @@
+# BlackLink Scanner — real production / public internet targets (defensive FP + extract quality)
+# NOT toy pages. Prefer high-traffic real properties across PHP/Java/.NET/static stacks.
+# Authorization: public marketing/docs only; customer IR needs a private authorized list.
+# Lines: URL  # stack/note
+
+# --- Chinese public web (real high-traffic) ---
+https://www.baidu.com/  # search portal / static+JS
+https://www.sina.com.cn/  # portal news
+https://www.163.com/  # NetEase portal
+https://www.sohu.com/  # portal
+https://www.qq.com/  # Tencent portal
+https://www.csdn.net/  # developer community
+https://www.cnblogs.com/  # blogs
+https://gitee.com/  # code hosting CN
+https://www.zhihu.com/  # Q&A SPA
+https://juejin.cn/  # tech SPA
+https://www.oschina.net/  # open source CN
+https://www.jd.com/  # e-com Java/stack marketing
+https://www.taobao.com/  # e-com
+https://www.tmall.com/  # e-com
+https://cn.bing.com/  # search
+
+# --- Global real product / docs (multi-stack surface) ---
+https://wordpress.org/  # PHP/WordPress hub
+https://www.drupal.org/  # PHP CMS
+https://laravel.com/  # PHP framework
+https://joomla.org/  # PHP CMS
+https://spring.io/  # Java/Spring
+https://www.oracle.com/java/  # Java product
+https://dotnet.microsoft.com/  # .NET
+https://react.dev/  # modern static/JS docs
+https://nextjs.org/  # JS framework
+https://www.nginx.com/  # infra
+https://httpd.apache.org/  # Apache
+https://www.cloudflare.com/  # CDN marketing
+https://github.com/  # real app surface
+https://stackoverflow.com/  # real Q&A
+https://www.wikipedia.org/  # high-traffic content
+
+# --- IR note ---
+# Do NOT put customer production URLs here without written authorization.
+# For live blacklink IR (true positive), use authorized case dumps under reports/realworld/ or private lists (gitignored).
+# Synthetic multi-stack peels remain under examples/fixtures/ for offline regression only.

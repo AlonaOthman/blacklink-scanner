@@ -1,0 +1,34 @@
+//! Workspace pages split by surface for maintainability.
+//! Nested under `app` so pages can access private App fields.
+mod case_context;
+mod chrome;
+mod chrome_shortcuts;
+mod chrome_path;
+mod dashboard;
+mod dashboard_home;
+mod dashboard_monitor;
+mod display;
+mod exports;
+mod findings;
+mod findings_filters;
+mod findings_queue;
+mod findings_evidence;
+mod findings_actions;
+mod history;
+mod history_list;
+mod history_active;
+mod history_cases;
+mod history_handoff;
+mod history_tools;
+mod intel;
+mod inventory;
+mod pack_catalog;
+mod pipeline;
+mod scan;
+mod scan_input;
+mod scan_controls;
+mod scan_nudge;
+mod scan_advanced;
+mod scan_start;
+mod settings;
+mod settings_advanced;

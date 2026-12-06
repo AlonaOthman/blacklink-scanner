@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "redirect-obfuscation-sinks",
+  "description": "Defensive absolute-URL peels for redirect/obfuscation carriers (meta refresh, JS location, base href hijack, data-url attr, form action). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "meta-refresh-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)http-equiv\\s*=\\s*['\"]refresh['\"][^>]+content\\s*=\\s*['\"][^'\"]*url\\s*=\\s*(https?://[^'\"\\s;>]{8,400})"
+    },
+    {
+      "id": "js-location-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:location\\.(?:href|replace|assign)\\s*=\\s*|window\\.open\\s*\\(\\s*|window\\.location\\s*=\\s*)['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "base-href-hijack",
+      "source_tag": "base-hijack",
+      "pattern": "(?i)<base[^>]+href\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "form-action-external",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<form[^>]+action\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "data-redirect-attr",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)data-(?:redirect|url|href|goto|target)\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "http-equiv-redirect-header",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)['\"]Refresh['\"]\\s*,\\s*['\"][^'\"]*url\\s*=\\s*(https?://[^'\"]{8,400})"
+    },
+    {
+      "id": "iframe-srcdoc-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)srcdoc\\s*=\\s*['\"][^'\"]{0,200}(https?://[^'\"\\s]{8,400})"
+    },
+    {
+      "id": "object-data-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<(?:object|embed)[^>]+(?:data|src)\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    }
+  ]
+}

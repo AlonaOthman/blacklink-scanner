@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#122)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withToken('tok')->get("https://m122-withtoken.bad.example/t");
+  Http::asJson()->post("https://m122-asjson.bad.example/j", []);
+  ?>
+  // Java leftover
+  new Retrofit.Builder().baseUrl("https://m122-retrofit.bad.example/r/").build();
+  // .NET leftover
+  await client.SendAsync(new HttpRequestMessage(HttpMethod.Get, "https://m122-sendasync.bad.example/s"));
+  <script>
+  import.meta.resolve("https://m122-resolve.bad.example/v");
+  Object.defineProperty(location, "href", { value: "https://m122-defineprop.bad.example/d" });
+  </script>
+</footer>
+</body>
+</html>

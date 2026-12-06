@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><body>
+<!-- Sanitized IR: Apache/nginx redirect leftovers + Joomla HTTP client dumps -->
+<pre>
+RewriteRule .* https://php-rewrite.bad.example/r [R=301,L]
+Redirect 302 / https://php-redirect.bad.example/
+RedirectMatch permanent ^/old https://php-redmatch.bad.example/n
+return 301 https://php-nginx.bad.example/x;
+</pre>
+<?php
+JUri::getInstance("https://php-juri.bad.example/j");
+JHttp::get("https://php-jhttp.bad.example/h");
+JFactory::getURI("https://php-jfactory.bad.example/f");
+?>
+</body></html>

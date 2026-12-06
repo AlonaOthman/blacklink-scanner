@@ -1,0 +1,48 @@
+[package]
+name = "blacklink-scanner"
+version = "1.0.0"
+edition = "2021"
+description = "Web security incident-response malicious link scanner"
+authors = ["Security Team"]
+
+[lib]
+name = "blacklink_scanner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "blacklink-scanner"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+indicatif = "0.17"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["rustls-tls", "cookies"] }
+scraper = "0.22"
+url = "2"
+eframe = "0.30"
+egui = "0.30"
+comfy-table = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+regex = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+ipnet = "2"
+flate2 = "1"
+sha2 = "0.10"
+rusqlite = { version = "0.32", features = ["bundled"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pki-types = "1"
+x509-parser = "0.16"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = ["Win32_System_Console"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

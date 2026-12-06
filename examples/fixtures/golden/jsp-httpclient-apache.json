@@ -1,0 +1,19 @@
+{
+  "id": "jsp-httpclient-apache",
+  "path": "jsp/httpclient-apache.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "jsp-httpget.bad.example",
+    "jsp-httppost.bad.example",
+    "jsp-fluent.bad.example",
+    "jsp-uri.bad.example",
+    "jsp-builder.bad.example",
+    "jsp-hc-import.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-chunk",
+    "javascript",
+    "js-obfuscated"
+  ]
+}

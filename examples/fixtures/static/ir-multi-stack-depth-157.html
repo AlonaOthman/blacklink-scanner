@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#157)</title></head>
+<body>
+<footer>
+  <?php
+  wp_remote_fopen("https://m157-php-wp-remote-fopen.bad.example/legacy");
+  ?>
+  // Java Jsoup leftover
+  Jsoup.parse(new URL("https://m157-java-jsoup-parse.bad.example/doc.html"), 5000);
+  // .NET Launch / WebView2 leftover
+  await Launcher.LaunchUriAsync(new Uri("https://m157-dotnet-launchuri.bad.example/open"));
+  webView.CoreWebView2.Navigate("https://m157-dotnet-webview-nav.bad.example/p");
+  <script>
+  location.assign(`https://m157-js-location-assign-tpl.bad.example/a`);
+  window.location.href = `https://m157-js-location-href-tpl.bad.example/h`;
+  </script>
+</footer>
+</body>
+</html>

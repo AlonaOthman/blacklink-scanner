@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><title>Static SEO deep hide (#77)</title>
+<style>
+.seo-hide { max-height:0; overflow:hidden; text-indent:-9999px; }
+</style>
+</head>
+<body>
+<div class="seo-hide" style="max-height:0;overflow:hidden;text-indent:-9999px">
+  <a href="https://static-maxh.bad.example/m">spam</a>
+</div>
+<div style="transform:scale(0);position:absolute;left:-9999px">
+  <a href="https://static-scale0.bad.example/s">x</a>
+</div>
+<!-- clean marketing page still has normal links without inject markers -->
+<a href="https://static-visible77.bad.example/v">ok</a>
+</body></html>

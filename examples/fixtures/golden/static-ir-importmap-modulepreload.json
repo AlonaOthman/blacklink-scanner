@@ -1,0 +1,20 @@
+{
+  "id": "static-ir-importmap-modulepreload",
+  "path": "static/ir-importmap-modulepreload.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "imp85-react.bad.example",
+    "imp85-lodash.bad.example",
+    "imp85-scope.bad.example",
+    "imp85-preload.bad.example",
+    "imp85-preload2.bad.example",
+    "imp85-module.bad.example",
+    "py-aiohttp85.bad.example"
+  ],
+  "must_source_tags_any": [
+    "importmap",
+    "modulepreload",
+    "server-injection",
+    "script"
+  ]
+}

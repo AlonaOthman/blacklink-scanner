@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "cloud-console-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed cloud/console management surfaces (AWS/Azure/GCP-like paths, panel ports, VPN/admin UIs). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "aws-console-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?:console\\.aws\\.amazon\\.com|signin\\.aws\\.amazon\\.com|amazonaws\\.com/console)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "AWS console/sign-in style URL. Confirm expected cloud ownership during authorized IR."
+    },
+    {
+      "id": "azure-portal-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?:portal\\.azure\\.com|login\\.microsoftonline\\.com)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Azure portal / Microsoft login path. Validate tenant context and unexpected embeds."
+    },
+    {
+      "id": "gcp-console-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?:console\\.cloud\\.google\\.com|accounts\\.google\\.com/o/oauth2)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "low",
+      "recommendation": "GCP console / Google OAuth path. Check if first-party expected."
+    },
+    {
+      "id": "portainer-panel",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?::9000|/portainer|/api/status)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Portainer/container panel-like path/port. External exposure is high risk."
+    },
+    {
+      "id": "grafana-prom-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:grafana|prometheus|alertmanager)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Observability console path. Confirm authn and network placement."
+    },
+    {
+      "id": "nacos-apollo-config",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:nacos|apollo|config-service|eureka)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Config-center / service-registry path. Unauthorized access can cascade; verify isolation."
+    },
+    {
+      "id": "vpn-ssl-portal",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:sslvpn|global-protect|/dana-na/|/remote/login|/vpn/index)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "SSL VPN / remote access portal path. Confirm brand ownership and MFA posture offline."
+    },
+    {
+      "id": "minio-s3-console",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?::9001|/minio/login|/s3/console)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Object storage console path/port. External admin UI is critical; check credentials and network policy."
+    }
+  ]
+}

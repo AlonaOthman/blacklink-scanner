@@ -1,0 +1,18 @@
+{
+  "id": "static-hybrid-json-plain",
+  "path": "static/hybrid-json-plain.txt",
+  "base_url": "https://www.example.com/dump.php",
+  "must_contain_hosts": [
+    "hybrid.json.bad.example",
+    "hybrid.pct.bad.example",
+    "hybrid.plain.bad.example",
+    "hybrid.b64.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "percent-encoded",
+    "raw-url",
+    "javascript",
+    "js-obfuscated"
+  ]
+}

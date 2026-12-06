@@ -1,0 +1,10 @@
+导入 .bltip 规则库包
+
+用法:
+  blacklink-scanner data import <FILE.bltip> [--signing-key <KEYFILE>] [--require-signature]
+
+选项:
+  --signing-key <KEYFILE>    可选 HMAC 校验密钥；也可用环境变量 BLACKLINK_TIP_SIGNING_KEY
+  --require-signature        要求包必须带有效签名（企业门禁）
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

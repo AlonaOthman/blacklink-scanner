@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>rendered DOM snapshot</title></head>
+<body>
+  <a href="/about">About</a>
+  <div id="seo"><a href="https://render-only.bad.example/seo-spam" style="display:none">x</a></div>
+  <script>
+    document.getElementById("seo").innerHTML =
+      '<a href="https://render-only.bad.example/seo-spam" style="display:none">x</a>';
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "asp-ir-dotnet-mall",
+  "path": "asp/ir-dotnet-mall.html",
+  "base_url": "https://www.example.com/shop/default.aspx",
+  "must_contain_hosts": [
+    "dotnet-wc-dlstr.bad.example",
+    "dotnet-wc-dldata.bad.example",
+    "dotnet-wc-openread.bad.example",
+    "dotnet-hwr-create.bad.example",
+    "dotnet-wreq.bad.example",
+    "dotnet-hc-get.bad.example",
+    "dotnet-hc-post.bad.example",
+    "dotnet-hc-send.bad.example",
+    "dotnet-restsharp.bad.example",
+    "dotnet-restsharp-req.bad.example",
+    "dotnet-flurl.bad.example",
+    "dotnet-resp-redir.bad.example",
+    "dotnet-addheader.bad.example",
+    "dotnet-appendheader.bad.example",
+    "dotnet-mvc-redir.bad.example",
+    "dotnet-mvc-redirperm.bad.example",
+    "dotnet-minimal-redir.bad.example",
+    "dotnet-nop-store.bad.example",
+    "dotnet-nop-plugin.bad.example",
+    "dotnet-orchard-media.bad.example",
+    "dotnet-proc-curl.bad.example",
+    "dotnet-js-fetch.bad.example",
+    "dotnet-js-img.bad.example",
+    "dotnet-js-import.bad.example",
+    "dotnet-srcdoc.bad.example",
+    "dotnet-meta-refresh.bad.example",
+    "dotnet-cdn.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://dotnet-wc-dlstr.bad.example/theme",
+    "https://dotnet-restsharp.bad.example/",
+    "https://dotnet-mvc-redir.bad.example/m",
+    "https://dotnet-js-fetch.bad.example/beacon"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "srcdoc",
+    "link",
+    "meta-refresh"
+  ]
+}

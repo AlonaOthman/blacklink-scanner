@@ -1,0 +1,12 @@
+{
+  "id": "php-drupal-http-ua",
+  "path": "php/drupal-http-ua.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-drupal-http.bad.example",
+    "php-drupal-req.bad.example",
+    "php-ua-cloak.bad.example",
+    "php-ua-fgc.bad.example"
+  ],
+  "must_source_tags_any": ["server-injection", "a"]
+}

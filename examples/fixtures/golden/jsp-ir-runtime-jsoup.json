@@ -1,0 +1,25 @@
+{
+  "id": "jsp-ir-runtime-jsoup",
+  "path": "jsp/ir-runtime-jsoup.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "java-runtime.bad.example",
+    "java-proc.bad.example",
+    "java-jsoup.bad.example",
+    "java-url.bad.example",
+    "java-toploc.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://java-runtime.bad.example/r",
+    "https://java-proc.bad.example/p",
+    "https://java-jsoup.bad.example/j",
+    "https://java-url.bad.example/u",
+    "https://java-toploc.bad.example/t"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "spa-router",
+    "javascript",
+    "js-obfuscated"
+  ]
+}

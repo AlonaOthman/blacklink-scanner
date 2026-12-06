@@ -1,0 +1,27 @@
+{
+  "id": "static-ir-seo-cloak-zwsp",
+  "path": "static/ir-seo-cloak-zwsp.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "seo80-zwsp.bad.example",
+    "seo80-sronly.bad.example",
+    "seo80-cv.bad.example",
+    "seo80-blend.bad.example",
+    "seo80-ls.bad.example",
+    "seo80-cvstyle.bad.example",
+    "seo80-lazyurl.bad.example",
+    "seo80-desk.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://seo80-zwsp.bad.example/z",
+    "https://seo80-sronly.bad.example/s",
+    "https://seo80-lazyurl.bad.example/d.jpg"
+  ],
+  "must_source_tags_any": [
+    "raw-url",
+    "a",
+    "data-url",
+    "data-lazy-url",
+    "data-desktop-src"
+  ]
+}

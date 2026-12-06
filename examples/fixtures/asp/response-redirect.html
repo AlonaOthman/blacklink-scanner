@@ -1,0 +1,10 @@
+<%
+Response.Redirect("https://asp-redir.bad.example/r")
+HttpResponse.Redirect("https://asp-http.bad.example/h")
+Response.Write("https://asp-write2.bad.example/w")
+%>
+<script>
+var xhr = new XMLHttpRequest();
+xhr.open("GET", "https://asp-xhr.bad.example/q");
+new WebSocket("wss://asp-ws.bad.example/s");
+</script>

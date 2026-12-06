@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#161)</title></head>
+<body>
+<footer>
+  <%
+  Set ie = CreateObject("InternetExplorer.Application")
+  ie.Navigate "https://m161-asp-ie-navigate.bad.example/p"
+  ie.Navigate2 "https://m161-asp-ie-navigate2.bad.example/q"
+  %>
+  // Java/Android Custom Tabs leftover
+  new CustomTabsIntent.Builder().build().launchUrl(ctx, Uri.parse("https://m161-java-customtabs.bad.example/app"));
+  // URLMON stream leftover
+  URLOpenStreamA(NULL, "https://m161-native-urlopenstream.bad.example/x.bin", NULL, 0, 0);
+  URLOpenBlockingStreamW(NULL, L"https://m161-native-urlopenblocking.bad.example/y.bin", &pStream, 0, NULL);
+  <script>
+  new WebSocket(`wss://m161-js-websocket-tpl.bad.example/ws`);
+  new EventSource(`https://m161-js-eventsource-tpl.bad.example/sse`);
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "media-embed-sinks",
+  "description": "Defensive absolute-URL peels for media/embed carriers (iframe/video/audio/source/poster/track/object/embed). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "iframe-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "video-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<video[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "audio-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<audio[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "source-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<source[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "video-poster",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)poster\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "track-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<track[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "object-data",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<object[^>]+data\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "embed-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<embed[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    }
+  ]
+}

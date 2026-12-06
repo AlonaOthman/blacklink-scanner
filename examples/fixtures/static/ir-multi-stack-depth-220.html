@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#220)</title></head>
+<body>
+<footer>
+  BaoTa BT-Panel panel.url=https://m220-java-baota.bad.example:8888
+  1Panel ONE_PANEL_URL=https://m220-java-1panel.bad.example
+  phpMyAdmin $cfg['PmaAbsoluteUri'] = "https://m220-php-phpmyadmin.bad.example/"
+  Adminer adminer.php "https://m220-php-adminer.bad.example"
+  KafkaUI kafka-ui.url=https://m220-java-kafkaui.bad.example
+  AKHQ akhq.server=https://m220-java-akhq.bad.example
+  Debezium database.history "https://m220-java-debezium.bad.example"
+  TiDB tidb.url=jdbc:mysql://m220-java-tidb.bad.example:4000/app
+  NebulaGraph nebula.meta=https://m220-java-nebula.bad.example:9559
+  JuiceFS juicefs.meta=https://m220-java-juicefs.bad.example/meta
+  Zabbix zabbix.url=https://m220-java-zabbix.bad.example
+  <script>
+  new Response(`https://m220-js-response-tpl.bad.example/a`);
+  cookieStore.set('u', `https://m220-js-cookiestore-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

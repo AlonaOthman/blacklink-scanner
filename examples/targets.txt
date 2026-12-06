@@ -1,0 +1,10 @@
+# BlackLink Scanner 批量扫描目标列表
+# 每行一个 URL，# 开头为注释
+
+# 示例目标（请替换为实际目标）
+https://example.com
+https://test.example.com
+
+# 可以指定不同的子目录
+# https://example.com/blog
+# https://example.com/shop

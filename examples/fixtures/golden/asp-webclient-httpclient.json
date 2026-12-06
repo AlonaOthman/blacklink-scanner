@@ -1,0 +1,15 @@
+{
+  "id": "asp-webclient-httpclient",
+  "path": "asp/webclient-httpclient.html",
+  "base_url": "https://www.example.com/page.aspx",
+  "must_contain_hosts": [
+    "asp-dlstr.bad.example",
+    "asp-dlfile.bad.example",
+    "asp-wreq.bad.example",
+    "asp-getasync.bad.example",
+    "asp-getstr.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

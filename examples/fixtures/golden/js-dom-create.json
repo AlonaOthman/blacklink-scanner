@@ -1,0 +1,20 @@
+{
+  "id": "js-dom-create",
+  "path": "js/dom-create.js",
+  "base_url": "https://www.example.com/assets/app.js",
+  "must_contain_hosts": [
+    "js-dom-href.bad.example",
+    "js-dom-attr.bad.example",
+    "js-dom-write.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://js-dom-href.bad.example/h",
+    "https://js-dom-attr.bad.example/a",
+    "https://js-dom-write.bad.example/w"
+  ],
+  "must_source_tags_any": [
+    "js-obfuscated",
+    "js-bundle",
+    "javascript"
+  ]
+}

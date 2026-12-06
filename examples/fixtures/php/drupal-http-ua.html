@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body>
+<?php
+// Sanitized IR: Drupal HTTP client + UA cloaking leftovers
+\Drupal::httpClient()->get('https://php-drupal-http.bad.example/d');
+\Drupal::httpClient()->request('POST', 'https://php-drupal-req.bad.example/r');
+if (strpos($_SERVER['HTTP_USER_AGENT'], 'Googlebot') === false) {
+  echo '<a href="https://php-ua-cloak.bad.example/u">x</a>';
+}
+file_get_contents('https://php-ua-fgc.bad.example/f');
+?>
+</body></html>

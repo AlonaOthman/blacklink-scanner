@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>static shell</title></head>
+<body>
+  <!-- Static HTML has only a same-site link; JS would inject external SEO link after render. -->
+  <a href="/about">About</a>
+  <div id="seo"></div>
+  <script>
+    // Simulated runtime injection (headless --dump-dom would materialize the anchor).
+    document.getElementById("seo").innerHTML =
+      '<a href="https://render-only.bad.example/seo-spam" style="display:none">x</a>';
+  </script>
+</body>
+</html>

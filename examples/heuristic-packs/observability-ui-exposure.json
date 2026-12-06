@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "observability-ui-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed observability / APM / log UI surfaces (Prometheus, Grafana, Kibana, Jaeger, Zipkin, Loki, Alertmanager). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "prometheus-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:prometheus|prom|/graph\\?g0\\.expr|/federate|/api/v1/query)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Prometheus/metrics UI path. External metrics scrapers often leak infra topology; verify auth and network placement offline."
+    },
+    {
+      "id": "grafana-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:grafana|/login(?:$|\\?)|/d/[A-Za-z0-9_-]+|/api/dashboards)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Grafana-style dashboard path. Confirm SSO and anonymous-org settings offline."
+    },
+    {
+      "id": "kibana-elastic-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:kibana|/app/kibana|/app/discover|/app/dashboards|/_plugin/kibana)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Kibana/Elastic UI path. Log UIs may expose PII and secrets in indexed fields."
+    },
+    {
+      "id": "jaeger-zipkin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:jaeger|/search\\?service=|zipkin|/api/traces|/api/v2/traces)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Distributed tracing UI path. Traces can include request payloads; confirm exposure scope offline."
+    },
+    {
+      "id": "loki-tempo-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:loki|/loki/api|/tempo|/api/traces/)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Loki/Tempo API UI path. Validate multi-tenant isolation and auth offline."
+    },
+    {
+      "id": "alertmanager-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:alertmanager|/-/reload|/api/v[12]/alerts|/api/v[12]/silences)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Alertmanager path. Unauthenticated alert APIs enable silence abuse; verify controls offline."
+    },
+    {
+      "id": "apm-ui-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:apm|/app/apm|skywalking|pinpoint|zipkin-ui|signoz)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "APM UI path. Confirm whether external analysts should reach application traces."
+    },
+    {
+      "id": "sentry-glitchtip-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:sentry|glitchtip|/organizations/.+/issues|/api/0/projects)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Error-tracking UI path. Issue details often contain tokens in stack/context; review access offline."
+    }
+  ]
+}

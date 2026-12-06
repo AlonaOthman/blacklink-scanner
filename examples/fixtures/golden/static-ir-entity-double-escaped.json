@@ -1,0 +1,13 @@
+{
+  "id": "static-ir-entity-double-escaped",
+  "path": "static/ir-entity-double-escaped.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "ent87-amp.bad.example",
+    "ent87-ws.bad.example",
+    "ent87-plain.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

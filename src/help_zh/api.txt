@@ -1,0 +1,35 @@
+启动本机 loopback HTTP API
+
+用法:
+  blacklink-scanner api [--bind 127.0.0.1:8787] [--token SECRET] [--profile incident]
+
+说明:
+  仅绑定回环地址（默认 127.0.0.1:8787）；非回环需 --allow-non-loopback
+  可选 Bearer Token（--token 或环境变量 BLACKLINK_API_TOKEN）
+  薄封装 ScanService / CaseStore / MonitorStore，与 CLI/GUI 同源
+
+端点:
+  GET  /api/v1/health
+  GET  /api/v1/cases
+  GET  /api/v1/cases/{id}
+  GET  /api/v1/cases/{id}/export?format=sarif|html|md|json|blcase
+       # SARIF 含 packAudit（extract/heuristic 路径）与 pack-rule 命中
+  POST /api/v1/scan          JSON: targets/target, i_am_authorized=true, profile?, extract_packs?, heuristic_packs?, require_heuristic_pack_signature?, block_private_redirects?
+  POST /api/v1/cases/{id}/triage  JSON: fingerprint, status?, note?
+  GET  /api/v1/monitor/jobs
+  POST /api/v1/monitor/jobs  JSON: target, i_am_authorized=true, profile?, interval_minutes?, note?, run_now?
+  GET  /api/v1/monitor/jobs/{id}
+  POST /api/v1/monitor/jobs/{id}/pause|resume|run
+  DELETE /api/v1/monitor/jobs/{id}
+  POST /api/v1/monitor/tick
+
+资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷
+
+授权门禁:
+  POST /scan 与 monitor 执行路径需要 i_am_authorized=true（对齐 CLI --i-am-authorized / GUI 授权勾选）。
+  监控任务成功后写入案件库，可用 /cases/{id}/export 做 SARIF packAudit 交接。
+
+示例:
+  blacklink-scanner api --token dev-secret
+  curl -H "Authorization: Bearer dev-secret" http://127.0.0.1:8787/api/v1/health
+  curl -H "Authorization: Bearer dev-secret" "http://127.0.0.1:8787/api/v1/cases/{id}/export?format=sarif" -o out.sarif

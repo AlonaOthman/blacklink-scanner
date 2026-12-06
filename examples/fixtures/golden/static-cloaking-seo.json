@@ -1,0 +1,12 @@
+{
+  "id": "static-cloaking-seo",
+  "path": "static/cloaking-seo.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "cloak-iframe.bad.example",
+    "cloak-maxh.bad.example",
+    "cloak-opacity.bad.example",
+    "cloak-collapse.bad.example"
+  ],
+  "must_source_tags_any": ["iframe", "a"]
+}

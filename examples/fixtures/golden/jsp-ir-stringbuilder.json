@@ -1,0 +1,21 @@
+{
+  "id": "jsp-ir-stringbuilder",
+  "path": "jsp/ir-stringbuilder.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "java-sb-append.bad.example",
+    "java-sb-insert.bad.example",
+    "java-sbuf.bad.example",
+    "static-sb77.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://java-sb-append.bad.example/a",
+    "https://java-sb-insert.bad.example/i",
+    "https://static-sb77.bad.example/l"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-redirect",
+    "javascript"
+  ]
+}

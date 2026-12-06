@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#124)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withUserAgent('ua')->get("https://m124-ua.bad.example/u");
+  Http::withMiddleware($mw)->post("https://m124-mw.bad.example/m", []);
+  ?>
+  // Java leftover
+  HttpClient.newBuilder().baseUri(URI.create("https://m124-baseuri.bad.example/b")).build();
+  // .NET leftover
+  await resp.ReadFromJsonAsync<Dto>("https://m124-readjson.bad.example/j");
+  <script>
+  navigation.navigate("https://m124-nav.bad.example/n");
+  globalThis.location = "https://m124-global.bad.example/g";
+  </script>
+</footer>
+</body>
+</html>

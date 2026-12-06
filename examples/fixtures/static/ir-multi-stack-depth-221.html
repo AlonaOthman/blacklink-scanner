@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#221)</title></head>
+<body>
+<footer>
+  Trino coordinator trino.url=https://m221-java-trino.bad.example:8080
+  Presto presto.url=https://m221-java-presto.bad.example:8080
+  Dameng dm.url=jdbc:dm://m221-java-dameng.bad.example:5236
+  Kingbase kingbase.url=jdbc:kingbase8://m221-java-kingbase.bad.example:54321/app
+  CloudBeaver cloudbeaver.url=https://m221-java-cloudbeaver.bad.example
+  RocketMQConsole rocketmq.console=https://m221-java-rocketmq-console.bad.example
+  VictoriaMetrics vm.url=https://m221-java-victoriametrics.bad.example
+  Longhorn longhorn.ui=https://m221-java-longhorn.bad.example
+  Coolify COOLIFY_URL=https://m221-java-coolify.bad.example
+  Vercel VERCEL_URL=https://m221-js-vercel.bad.example
+  <script>
+  scheduler.yield(`https://m221-js-scheduler-yield-tpl.bad.example/a`);
+  navigator.locks.request(`k`, () => `https://m221-js-locks-request-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

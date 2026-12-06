@@ -1,0 +1,40 @@
+查看扫描配置档。
+
+用法:
+  blacklink-scanner profile list
+  blacklink-scanner profile show <quick|incident|deep|offline>
+  blacklink-scanner profile validate <FILE.toml>
+
+说明:
+  配置档提供应急扫描预设；scan/batch 的显式参数仍可覆盖配置档默认值。
+  与 GUI「新扫描」配置档选择一致（Scan readiness / Settings 同源）。
+  配置档控制深度/并发/超时等；Detection-as-Data 规则包用 --extract-pack / --heuristic-pack 叠加（GUI Scenario launch 一键配对）。
+  授权门禁仍需 --i-am-authorized（GUI Scan 授权勾选对等）。
+  扫描完成后用 case export / History 管线导出 SARIF packAudit 做交接。
+
+内置配置档:
+  quick     浅层/快速分诊
+  incident  默认应急平衡（GUI 默认）
+  deep      更广爬取/验证
+  offline   偏离线/不假设在线情报刷新
+
+磁盘配置档（TOML 覆盖层）:
+  blacklink-scanner profile validate <FILE.toml>
+  blacklink-scanner scan <URL> --profile incident --profile-file <FILE.toml> --i-am-authorized
+
+示例:
+  blacklink-scanner profile list
+  blacklink-scanner profile show incident
+  blacklink-scanner scan https://target.example/ --profile incident \
+    --extract-pack examples/extract-packs/db-admin-sinks.json \
+    --heuristic-pack examples/heuristic-packs/db-console-exposure.json \
+    --i-am-authorized
+  blacklink-scanner case export <CASE_ID> -o out.sarif
+
+资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷
+
+示例 TOML:
+  name = "incident-strict"
+  base = "incident"
+  max_depth = 4
+  concurrency = 12

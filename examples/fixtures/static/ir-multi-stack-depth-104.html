@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#104)</title></head>
+<body>
+<footer>
+  <?php
+  $client = new \GuzzleHttp\Client(['base_uri' => 'https://m104-guzzlebase.bad.example/']);
+  $c2 = new Client("https://m104-guzzleclient.bad.example/c");
+  ?>
+  // Java 11+ HttpClient leftover
+  HttpClient client = HttpClient.newHttpClient();
+  HttpRequest req = HttpRequest.newBuilder().uri(URI.create("https://m104-j11uri.bad.example/j")).build();
+  client.send(HttpRequest.newBuilder().uri(URI.create("https://m104-j11send.bad.example/s")).build(), bodyHandler);
+  <script>
+  WebAssembly.instantiateStreaming(fetch("https://m104-wasm.bad.example/p.wasm"));
+  fetch("https://m104-fetchwasm.bad.example/q.wasm");
+  </script>
+</footer>
+</body>
+</html>

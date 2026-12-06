@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-multi-stack-depth-104",
+  "path": "static/ir-multi-stack-depth-104.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m104-guzzlebase.bad.example",
+    "m104-guzzleclient.bad.example",
+    "m104-j11uri.bad.example",
+    "m104-j11send.bad.example",
+    "m104-wasm.bad.example",
+    "m104-fetchwasm.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#151)</title></head>
+<body>
+<footer>
+  <?php
+  wp_remote_request("https://m151-wp-remote-request.bad.example/hook");
+  ?>
+  // Java URLConnection cloaking leftover
+  conn.setRequestProperty("Referer", "https://m151-java-referer.bad.example/cloak");
+  conn.setRequestProperty("Origin", "https://m151-java-origin.bad.example/");
+  // .NET WebClient header leftover
+  client.Headers.Add("Referer", "https://m151-dotnet-headers-add.bad.example/r");
+  client.Headers["Location"] = "https://m151-dotnet-headers-idx.bad.example/l";
+  <script>
+  navigation.navigate("https://m151-js-nav.bad.example/n");
+  navigation.navigate(`https://m151-js-nav-tpl.bad.example/t`);
+  </script>
+</footer>
+</body>
+</html>

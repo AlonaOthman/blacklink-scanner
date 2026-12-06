@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sanitized IR multi-stack depth sample (#112)</title>
+  <meta http-equiv="refresh" content="0;url=https://m112-meta.bad.example/m">
+</head>
+<body>
+<footer>
+  <?php
+  $req = new \Amp\Http\Client\Request("https://m112-amp.bad.example/a");
+  $pecl = new HttpRequest("https://m112-pecl.bad.example/p");
+  ?>
+  // Java / .NET leftover
+  URIBuilder b = new URIBuilder("https://m112-uribuilder.bad.example/u");
+  WebRequest.Create("https://m112-webrequest.bad.example/w");
+  <script>
+  chrome.tabs.create({ url: "https://m112-chrome.bad.example/c" });
+  browser.runtime.sendMessage({ url: "https://m112-browser.bad.example/b" });
+  </script>
+</footer>
+</body>
+</html>

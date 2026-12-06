@@ -1,0 +1,24 @@
+批量扫描 URL 文件
+
+用法:
+  blacklink-scanner batch [选项] <FILE>
+
+选项:
+  -o, --output <DIR>         输出目录；省略时不写报告文件
+      --format <FMT>         terminal / json / html / all，默认 terminal
+      --depth <N>            最大爬取深度，默认 3
+      --max-pages <N>        每个目标最大页面数，默认 50000
+      --concurrency <N>      并发数，默认 20
+      --timeout <SEC>        单页请求超时秒数，默认 10
+      --retries <N>          页面请求失败重试次数，默认 1
+      --delay-ms <MS>        请求间隔毫秒数，默认 0
+      --query-policy <POL>   URL 参数去重策略：smart / path / full
+      --no-dns               禁用 DNS 解析和 IP/CIDR 命中
+      --no-external-verify   禁用外链跳转最终落点验证
+      --external-timeout <SEC>   外链验证超时秒数，默认 5
+      --max-external-checks <N>  每个目标外链验证最大次数，默认 300
+      --ignore-robots        忽略 robots.txt 限制
+      --ignore-static        忽略静态资源
+  -h, --help                 显示帮助
+
+资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷

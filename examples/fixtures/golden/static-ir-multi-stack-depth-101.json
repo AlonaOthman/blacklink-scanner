@@ -1,0 +1,22 @@
+{
+  "id": "static-ir-multi-stack-depth-101",
+  "path": "static/ir-multi-stack-depth-101.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m101-nodehttps.bad.example",
+    "m101-child.bad.example",
+    "m101-newfn.bad.example",
+    "m101-eval.bad.example",
+    "m101-sxml.bad.example",
+    "m101-gonew.bad.example",
+    "m101-getasync.bad.example",
+    "m101-dldata.bad.example",
+    "m101-channel.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "php-wp-footer",
+  "path": "php/wp-footer-inject.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "wp.inj.bad.example",
+    "wp-seo.bad.example",
+    "wp-write.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://wp.inj.bad.example/f",
+    "https://wp-seo.bad.example/casino",
+    "https://wp-write.bad.example/w"
+  ],
+  "must_source_tags_any": [
+    "comment-injection",
+    "js-obfuscated",
+    "a"
+  ]
+}

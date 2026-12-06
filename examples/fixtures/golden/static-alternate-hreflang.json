@@ -1,0 +1,12 @@
+{
+  "id": "static-alternate-hreflang",
+  "path": "static/alternate-hreflang.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "alt-zh.bad.example",
+    "alt-def.bad.example",
+    "alt-amp.bad.example",
+    "alt-rss.bad.example"
+  ],
+  "must_source_tags_any": ["alternate", "amphtml", "link", "link-resource"]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "php-server-redirect",
+  "path": "php/server-redirect.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-loc.bad.example",
+    "php-wpred.bad.example",
+    "php-refresh.bad.example",
+    "php-b64.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-loc.bad.example/drop",
+    "https://php-wpred.bad.example/casino",
+    "https://php-refresh.bad.example/x",
+    "https://php-b64.bad.example/e"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "ir-url-indicators",
+  "description": "Declarative URL heuristics for authorized web IR (phishing lures, malware drop paths, abused free hosts). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "lure-account-verify",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?:account[-_]?verif|login[-_]?verify|secure[-_]?update|password[-_]?reset|session[-_]?expired)[^\\s\"']*",
+      "threat_type": "phishing",
+      "severity": "high",
+      "recommendation": "Path uses account/login verification lure wording common in phishing SEO campaigns. Confirm business legitimacy before block."
+    },
+    {
+      "id": "lure-wallet-seed",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?:wallet|seed[-_]?phrase|mnemonic|private[-_]?key|claim[-_]?airdrop)[^\\s\"']*",
+      "threat_type": "scam",
+      "severity": "high",
+      "recommendation": "Crypto wallet / seed / airdrop lure path. High risk if unexpected on corporate site."
+    },
+    {
+      "id": "path-shell-drop",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:wp-content|uploads|tmp|cache)/[^\\s\"']*\\.(?:php|phtml|phar|aspx?|jsp|jspx|cgi)(?:\\?|$)",
+      "threat_type": "webshell",
+      "severity": "critical",
+      "recommendation": "External URL points at executable under upload/cache path. Treat as webshell/drop candidate until proven static asset."
+    },
+    {
+      "id": "free-host-paste",
+      "match": "regex",
+      "pattern": "(?i)https?://(?:raw\\.githubusercontent\\.com|gist\\.githubusercontent\\.com|pastebin\\.com|hastebin\\.com|rentry\\.co)/[^\\s\"']+",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Free-host raw paste/CDN often used for second-stage payload staging. Validate ownership and content offline."
+    },
+    {
+      "id": "ddns-dynamic",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*\\.(?:duckdns\\.org|no-ip\\.(?:biz|info|org)|ddns\\.net|hopto\\.org|serveo\\.net)(?:/|$|\\?)",
+      "threat_type": "c2",
+      "severity": "high",
+      "recommendation": "Dynamic DNS host common in C2 / temporary phishing infra. Correlate DNS history and first-seen."
+    },
+    {
+      "id": "ip-literal-http",
+      "match": "regex",
+      "pattern": "(?i)https?://(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d{2,5})?(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "HTTP(S) to bare IPv4. Unusual for first-party content; check hosting ownership."
+    },
+    {
+      "id": "shortener-redirect",
+      "match": "regex",
+      "pattern": "(?i)https?://(?:bit\\.ly|t\\.co|goo\\.gl|tinyurl\\.com|ow\\.ly|is\\.gd|cutt\\.ly)/[^\\s\"']+",
+      "threat_type": "redirect",
+      "severity": "low",
+      "recommendation": "URL shortener. Expand offline with authorized redirect check; may hide final payload host."
+    },
+    {
+      "id": "abused-demo-suffix",
+      "match": "host_suffix",
+      "pattern": "evil.top",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Host under demo abused suffix evil.top — replace with org-specific suffixes in production packs."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "js-template-literals",
+  "path": "js/template-literals.js",
+  "base_url": "https://www.example.com/assets/app.js",
+  "must_contain_hosts": [
+    "js-tpl.bad.example",
+    "js-tpl-fetch.bad.example",
+    "js-tpl-atob.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://js-tpl.bad.example/a",
+    "https://js-tpl-fetch.bad.example/f",
+    "https://js-tpl-atob.bad.example/e"
+  ],
+  "must_source_tags_any": [
+    "js-obfuscated",
+    "js-bundle",
+    "javascript"
+  ]
+}

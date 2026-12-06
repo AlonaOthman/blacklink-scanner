@@ -1,0 +1,17 @@
+{
+  "id": "static-carrier",
+  "path": "static/carrier-encoded.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "percent.bad.example",
+    "data.html.bad.example",
+    "noscript.bad.example",
+    "svg.bad.example"
+  ],
+  "must_source_tags_any": [
+    "percent-encoded",
+    "data-html",
+    "noscript",
+    "svg-xlink"
+  ]
+}

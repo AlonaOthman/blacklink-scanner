@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "websocket-worker-sinks",
+  "description": "Defensive absolute-URL peels for realtime/worker carriers (WebSocket, Worker/SharedWorker, EventSource, importScripts, sendBeacon, XHR open, TURN/STUN). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "websocket-ctor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:new\\s+WebSocket|WebSocket\\.prototype)\\s*\\(\\s*['\"]((?:https?|wss?)://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "worker-ctor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)new\\s+(?:Shared)?Worker\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "eventsource-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)new\\s+EventSource\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "importscripts-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)importScripts\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "sendbeacon-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)navigator\\.sendBeacon\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "xhr-open-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\.open\\s*\\(\\s*['\"][A-Z]+['\"]\\s*,\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "ws-string-literal",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)['\"](wss?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "turn-stun-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:urls?|iceServers)\\s*[:=]\\s*\\[?\\s*['\"]((?:turns?|stuns?)://[^'\"]{8,400})['\"]"
+    }
+  ]
+}

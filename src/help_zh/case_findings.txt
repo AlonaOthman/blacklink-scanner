@@ -1,0 +1,25 @@
+列出案件中的 findings（与 GUI 发现队列过滤对齐）
+
+用法:
+  blacklink-scanner case findings <CASE_ID> [选项]
+
+选项:
+  --format text|json      输出格式（默认 text）
+  --only-status <STATUS>  open|confirmed|false_positive|suppressed
+  --contains <TEXT>       域名/规则/指纹/类型/来源 包含过滤
+  --hidden-only           仅含隐藏出现位置的发现
+  --injection-only        仅注入/混淆来源发现（含 js-chunk/server-injection 等）
+  --source-tag <TEXT>     证据 source_tag 包含过滤（如 js-chunk）
+  --min-severity <SEV>    最低严重级别 low|medium|high|critical
+  --limit <N>             文本模式最多行数（默认 100）
+
+资源与延迟（GUI 对齐；详见 features / case）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存
+
+示例:
+  blacklink-scanner case findings CASE123 --hidden-only
+  blacklink-scanner case findings CASE123 --injection-only --format json
+  blacklink-scanner case findings CASE123 --min-severity high
+  blacklink-scanner case findings CASE123 --source-tag js-chunk --injection-only
+
+--timeline            展开完整证据时间线（文本模式）
+--timeline-limit <N>  时间线最多 N 步（默认 8，0=全部）

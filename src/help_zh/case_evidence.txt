@@ -1,0 +1,24 @@
+案件证据时间线
+
+用法:
+  blacklink-scanner case evidence <CASE_ID> [选项]
+
+选项:
+  --fingerprint <FP|域名>   指定发现（指纹优先，支持子串）
+  --contains <文本>         未指定 fingerprint 时的模糊匹配
+  --format text|json        输出格式（默认 text）
+  --limit <N>               最多显示 N 步（0=全部，默认 0）
+  --hidden-only             仅含隐藏出现的发现
+  --injection-only          仅含注入/混淆来源的发现
+  --source-tag <标签>       source_tag 子串过滤
+
+说明:
+  时间线按分析师复盘优先级排序：注入 → 隐藏 → 可见，再按标签/页面。
+  与 GUI 发现页右侧证据时间线、case findings --timeline 对齐。
+  JSON 输出包含 evidence_timeline 数组与证据密度摘要。
+
+资源与延迟（GUI 对齐；详见 features / case）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存
+
+示例:
+  blacklink-scanner case evidence CASE123 --fingerprint evil.example --limit 0
+  blacklink-scanner case evidence CASE123 --injection-only --format json

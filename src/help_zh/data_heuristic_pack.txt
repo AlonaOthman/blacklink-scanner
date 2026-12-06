@@ -1,0 +1,10 @@
+管理声明式启发式规则包（blacklink.heuristic-pack.v1）完整性与可选 HMAC
+
+用法:
+  blacklink-scanner data heuristic-pack <sign|verify> ...
+
+命令:
+  sign    写入 payload_sha256 并可选附加 HMAC-SHA256
+  verify  校验哈希与可选签名
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

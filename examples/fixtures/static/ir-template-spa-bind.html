@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>template spa bind IR fixture</title></head>
+<body>
+  <!-- Thymeleaf / Vue / Angular absolute external binds (sanitized IR dump) -->
+  <a th:href="https://tpl82-thyme.bad.example/th-href">thyme</a>
+  <img data-th-src="https://tpl82-thyme-data.bad.example/th-src" alt="x" />
+  <a v-bind:href="https://tpl82-vue.bad.example/vbind">vue</a>
+  <a :href="https://tpl82-vue-shorthand.bad.example/short">vue-short</a>
+  <a ng-href="https://tpl82-ng.bad.example/ng">angular</a>
+  <div x-bind:href="https://tpl82-alpine.bad.example/x">alpine-ish</div>
+  <!-- plain visible control -->
+  <a href="https://tpl82-visible.bad.example/ok">ok</a>
+</body>
+</html>

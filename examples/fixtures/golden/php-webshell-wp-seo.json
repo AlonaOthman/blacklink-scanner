@@ -1,0 +1,26 @@
+{
+  "id": "php-webshell-wp-seo",
+  "path": "php/webshell-wp-seo.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-put.bad.example",
+    "php-copy.bad.example",
+    "php-wprg.bad.example",
+    "php-wprp.bad.example",
+    "php-wpsafe.bad.example",
+    "php-shell.bad.example",
+    "php-sys.bad.example",
+    "php-pass.bad.example",
+    "php-exec.bad.example",
+    "php-cfunc.bad.example",
+    "php-prege.bad.example",
+    "php-opt.bad.example",
+    "php-addopt.bad.example",
+    "php-fetch.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

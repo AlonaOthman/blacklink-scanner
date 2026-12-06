@@ -1,0 +1,22 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "demo-seo-sinks",
+  "description": "Declarative absolute-URL regex peels for air-gapped IR (defensive extract only)",
+  "rules": [
+    {
+      "id": "wp-ajax-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)ajaxurl\\s*=\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "data-cdn-attr",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)data-cdn\\s*=\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "beacon-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\"']beacon[\"']\\s*:\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    }
+  ]
+}

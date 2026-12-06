@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#153)</title></head>
+<body>
+<footer>
+  <?php
+  curl_setopt($ch, CURLOPT_HTTPHEADER, array("Referer: https://m153-php-curl-httpheader.bad.example/cloak"));
+  ?>
+  // Java HttpMessage leftover
+  request.setHeader("Referer", "https://m153-java-setheader.bad.example/r");
+  response.addHeader("Location", "https://m153-java-addheader.bad.example/l");
+  // .NET DefaultRequestHeaders leftover
+  client.DefaultRequestHeaders.Referrer = new Uri("https://m153-dotnet-default-referrer.bad.example/t");
+  client.DefaultRequestHeaders.Add("Origin", "https://m153-dotnet-default-add.bad.example/o");
+  <script>
+  headers.append("Referer", "https://m153-js-headers-append.bad.example/x");
+  headers.append("Origin", `https://m153-js-headers-append-tpl.bad.example/y`);
+  </script>
+</footer>
+</body>
+</html>

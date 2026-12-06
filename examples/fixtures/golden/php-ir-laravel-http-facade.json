@@ -1,0 +1,17 @@
+{
+  "id": "php-ir-laravel-http-facade",
+  "path": "php/ir-laravel-http-facade.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "laravel-get.bad.example",
+    "laravel-fget.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://laravel-get.bad.example/g",
+    "https://laravel-fget.bad.example/f"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection"
+  ]
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#160)</title></head>
+<body>
+<footer>
+  <%
+  Set http = Server.CreateObject("WinHttp.WinHttpRequest.5.1")
+  http.Open "GET", "https://m160-asp-createobject-winhttp.bad.example/x"
+  Set xml = CreateObject("Msxml2.ServerXMLHTTP.6.0")
+  xml.Open "POST", "https://m160-asp-createobject-msxml.bad.example/y"
+  %>
+  // Java/Android Intent leftover
+  startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://m160-java-intent-view.bad.example/app")));
+  // WinINet leftover
+  InternetOpenUrlA(hInternet, "https://m160-native-internetopenurl.bad.example/z", NULL, 0, 0, 0);
+  <script>
+  cache.put("https://m160-js-cache-put.bad.example/a.js", resp);
+  cache.add(`https://m160-js-cache-add-tpl.bad.example/b.js`);
+  </script>
+</footer>
+</body>
+</html>

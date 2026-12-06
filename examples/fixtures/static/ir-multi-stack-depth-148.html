@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#148)</title></head>
+<body>
+<footer>
+  <?php
+  $client->requestAsync("GET", "https://m148-requestasync-get.bad.example/a");
+  $client->postAsync("https://m148-postasync.bad.example/p");
+  $client->getAsync("https://m148-getasync.bad.example/g");
+  ?>
+  // Java Feign leftover
+  @RequestLine("GET https://m148-feign-requestline.bad.example/f")
+  Response fetch();
+  // .NET leftovers
+  await client.PostAsFormAsync("https://m148-postasformasync.bad.example/x", form);
+  await client.PutAsFormAsync("https://m148-putasformasync.bad.example/u", form);
+  <script>
+  import("https://m148-dynamic-import.bad.example/m.js");
+  import(`https://m148-dynamic-import-tpl.bad.example/t.js`);
+  </script>
+</footer>
+</body>
+</html>

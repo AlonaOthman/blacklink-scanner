@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>nested hide containers</title></head>
+<body>
+  <h1>visible content</h1>
+  <div style="display:none">
+    <div class="inner">
+      <a href="https://parenthide.bad.example/a">parent display none</a>
+    </div>
+  </div>
+  <div style="position:absolute;left:-9999px;top:-9999px">
+    <a href="https://offscreen.bad.example/b">offscreen parent</a>
+  </div>
+  <div style="font-size:0">
+    <a href="https://zerofont.bad.example/c">zero font parent</a>
+  </div>
+  <div hidden>
+    <a href="https://attrhidden.bad.example/d">html hidden attr parent</a>
+  </div>
+  <a href="https://visible.ok.example/ok">visible control</a>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{"next":"https://hybrid.json.bad.example/api","seo":"https%3A%2F%2Fhybrid.pct.bad.example%2Fx"}
+# text/plain dump often returned with wrong CT from compromised PHP
+https://hybrid.plain.bad.example/drop
+eval(base64_decode("aHR0cHM6Ly9oeWJyaWQuYjY0LmJhZC5leGFtcGxlL3k="))

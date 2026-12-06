@@ -1,0 +1,10 @@
+导出本地 .bltip 规则库包
+
+用法:
+  blacklink-scanner data export -o <FILE.bltip> [--signing-key <KEYFILE>]
+
+选项:
+  -o, --output <FILE>        导出路径，默认 blacklink-threat-intel.bltip
+  --signing-key <KEYFILE>    可选 HMAC 密钥文件；也可用环境变量 BLACKLINK_TIP_SIGNING_KEY
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

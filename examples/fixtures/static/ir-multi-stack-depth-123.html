@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#123)</title></head>
+<body>
+<footer>
+  <?php
+  Http::retry(3)->get("https://m123-retry.bad.example/r");
+  Http::timeout(5)->post("https://m123-timeout.bad.example/t", []);
+  Http::withBody('x')->get("https://m123-withbody.bad.example/b");
+  ?>
+  // Java leftover
+  given().when().get("https://m123-restassured.bad.example/g");
+  // .NET leftover
+  await client.GetFromJsonAsync<Dto>("https://m123-getjson.bad.example/j");
+  await client.PostAsJsonAsync("https://m123-postjson.bad.example/p", body);
+  <script>
+  Reflect.set(location, "href", "https://m123-reflect.bad.example/f");
+  URL.parse("https://m123-urlparse.bad.example/u");
+  </script>
+</footer>
+</body>
+</html>

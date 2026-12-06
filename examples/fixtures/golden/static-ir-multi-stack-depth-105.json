@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-multi-stack-depth-105",
+  "path": "static/ir-multi-stack-depth-105.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m105-filegethtml.bad.example",
+    "m105-httpful.bad.example",
+    "m105-webclient.bad.example",
+    "m105-feign.bad.example",
+    "m105-ensure.bad.example",
+    "m105-ns.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

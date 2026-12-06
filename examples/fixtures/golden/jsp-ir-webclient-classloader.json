@@ -1,0 +1,20 @@
+{
+  "id": "jsp-ir-webclient-classloader",
+  "path": "jsp/ir-webclient-classloader.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "java-webclient.bad.example",
+    "java-baseurl.bad.example",
+    "java-classloader.bad.example",
+    "java-urldec.bad.example",
+    "java-entity.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://java-webclient.bad.example/w",
+    "https://java-baseurl.bad.example/b",
+    "https://java-classloader.bad.example/c.jar",
+    "https://java-urldec.bad.example/d",
+    "https://java-entity.bad.example/e"
+  ],
+  "must_source_tags_any": ["server-injection", "javascript", "js-obfuscated"]
+}

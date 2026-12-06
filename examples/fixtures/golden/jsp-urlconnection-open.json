@@ -1,0 +1,10 @@
+{
+  "id": "jsp-urlconnection-open",
+  "path": "jsp/urlconnection-open.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "jsp-openstream.bad.example",
+    "jsp-huc.bad.example"
+  ],
+  "must_source_tags_any": ["server-injection"]
+}

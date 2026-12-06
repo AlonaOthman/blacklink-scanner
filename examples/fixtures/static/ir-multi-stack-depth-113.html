@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#113)</title></head>
+<body>
+<footer>
+  <?php
+  $lines = file("https://m113-file.bad.example/f");
+  yield new \GuzzleHttp\Psr7\Request("GET", "https://m113-guzzle-yield.bad.example/g");
+  ?>
+  // Java leftover
+  Request.Get("https://m113-fluent.bad.example/fl");
+  // .NET leftover
+  new WebClient().DownloadString("https://m113-webclient.bad.example/d");
+  <script>
+  clients.openWindow("https://m113-openwindow.bad.example/o");
+  worker.postMessage("https://m113-postmessage.bad.example/p");
+  </script>
+</footer>
+</body>
+</html>

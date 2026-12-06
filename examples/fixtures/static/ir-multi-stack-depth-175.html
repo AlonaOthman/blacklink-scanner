@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#175)</title></head>
+<body>
+<footer>
+  hyper::Client::get("https://m175-rust-hyper.bad.example/a");
+  hyper::Request::get("https://m175-rust-hyper-req.bad.example/b");
+  Faraday.get("https://m175-ruby-faraday.bad.example/c");
+  HTTParty.get("https://m175-ruby-httparty.bad.example/d");
+  c.Visit("https://m175-go-colly.bad.example/e");
+  resty.R().Get("https://m175-go-resty.bad.example/f");
+  scrapy.Request("https://m175-py-scrapy.bad.example/g");
+  my $ua = LWP::UserAgent->new; $ua->get("https://m175-perl-lwp-ua.bad.example/h");
+  my $mojo = Mojo::UserAgent->new; $mojo->get("https://m175-perl-mojo.bad.example/i");
+  curl_easy_setopt(curl, CURLOPT_URL, "https://m175-native-curl-easy.bad.example/j");
+  Http.get({ url: "https://m175-mobile-capacitor.bad.example/k" });
+  <script>
+  chrome.tabs.create({url: `https://m175-js-tabs-create-tpl.bad.example/l`});
+  Http.request({ url: `https://m175-js-capacitor-http-tpl.bad.example/m` });
+  </script>
+</footer>
+</body>
+</html>

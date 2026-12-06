@@ -1,0 +1,23 @@
+{
+  "id": "php-ir-thinkphp-ecommerce",
+  "path": "php/ir-thinkphp-ecommerce.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "tp-facade.bad.example",
+    "tp-http.bad.example",
+    "tp-redir.bad.example",
+    "tp-ctrl.bad.example",
+    "tp-guzzle.bad.example",
+    "ps-redir.bad.example",
+    "oc-fget.bad.example",
+    "oc-curl.bad.example",
+    "tp-axios.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://tp-facade.bad.example/t",
+    "https://ps-redir.bad.example/p",
+    "https://oc-curl.bad.example/c"
+  ],
+  "must_source_tags_any": ["server-injection", "javascript"],
+  "must_source_tags_all": ["server-injection"]
+}

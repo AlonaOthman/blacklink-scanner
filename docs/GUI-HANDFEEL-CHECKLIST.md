@@ -1,0 +1,1386 @@
+# Live GUI hand-feel checklist (v3 Platform UX)
+
+> Use with **Guided simple** on (default). Goal: first-time operator can finish ①→②→③ without hunting controls.
+>
+> **#171/#188 status (2026-07-21):** **Code-audited** against current `src/gui/**` including cold-open #182–#192. All items below map to implementation evidence. Live pixel walkthrough remains optional when a desktop session is available.
+
+## First open (cold start)
+
+### Cold open walk (operator)
+1. **Welcome / Start** — one Daily line; hover recipe on Start ①
+2. **① Scan** — authorize phrase full; URL; strong Scan
+3. **② Findings** — Open filter; F/B/S; reopen/copy under ···
+4. **③ Export** — SARIF primary; success handoff · ①; folder under ···
+5. **Log (L)** — Event log; L closes; empty until Scan; tools under ···
+6. **API (Settings)** — optional Start; loopback tip on hover; health under ···
+
+- [x] Platform #2144: model_report.inc split (no domain change) · gates depth2144-*
+- [x] Platform #2143: tests_carriers fixtures/specialized split · gates depth2143-*
+- [x] Platform #2142: depth2 band D d1/d2 sub-split (no new peels) · gates depth2142-*
+- [x] Platform #2141: depth2 band A a1/a2 sub-split (no new peels) · gates depth2141-*
+- [x] Platform #2140: depth2 band B b1/b2 sub-split (no new peels) · gates depth2140-*
+- [x] Platform #2139: depth2 band C c1/c2 sub-split (no new peels) · gates depth2139-*
+- [x] Platform #2138: blacklist remote include + tests extract · gates depth2138-*
+- [x] Platform #2137: text_decode split from text.rs (no new peels) · gates depth2137-*
+- [x] Platform #2136: util test extract + tests html/carriers split · gates depth2136-*
+- [x] Platform #2135: model.rs test extraction (no domain change) · gates depth2135-*
+- [x] Platform #2134: text_server SRP + text_peels_core (no new peels) · gates depth2134-*
+- [x] Platform #2133: text_re_cache glob re-export (no new patterns) · gates depth2133-*
+- [x] Platform #2132: tests_stack band split (no new peels/fixtures) · gates depth2132-*
+- [x] Platform #2131: text_re_depth regex band split (no new patterns) · gates depth2131-*
+- [x] Platform #2130: Parser depth2 band split (maintainability, no new peels) · gates depth2130-*
+- [x] Platform #2129: API scan body shell parity (packs/safety) · gates depth2129-*
+- [x] Platform UX #2128: GUI SRP split app init/update · gates depth2128-*
+- [x] Platform UX #2127: GUI SRP split History library/active + Settings advanced · gates depth2127-*
+- [x] Platform UX #2124: Enterprise gates + residual-empty reaffirm · gates depth2124-*
+- [x] Platform UX #2122: Enterprise gates + residual-empty reaffirm · gates depth2122-*
+- [x] Platform UX #2120: Enterprise gates + residual-empty reaffirm · gates depth2120-*
+- [x] Platform UX #2118: Enterprise gates + residual-empty reaffirm · gates depth2118-*
+- [x] Platform UX #2116: Enterprise gates + residual-empty reaffirm · gates depth2116-*
+- [x] Platform UX #2114: Enterprise gates + residual-empty reaffirm · gates depth2114-*
+- [x] Platform UX #2112: Enterprise gates + residual-empty reaffirm · gates depth2112-*
+- [x] Platform UX #2110: Enterprise gates + residual-empty reaffirm · gates depth2110-*
+- [x] Platform UX #2108: Enterprise gates + residual-empty reaffirm · gates depth2108-*
+- [x] Platform UX #2106: Enterprise gates + residual-empty reaffirm · gates depth2106-*
+- [x] Platform UX #2104: Enterprise gates + residual-empty reaffirm · gates depth2104-*
+- [x] Platform UX #2102: Enterprise gates + residual-empty reaffirm · gates depth2102-*
+- [x] Platform UX #2100: Enterprise gates + residual-empty reaffirm · gates depth2100-*
+- [x] Platform UX #2098: Enterprise gates + residual-empty reaffirm · gates depth2098-*
+- [x] Platform UX #2096: Enterprise gates + residual-empty reaffirm · gates depth2096-*
+- [x] Platform UX #2094: Enterprise gates + residual-empty reaffirm · gates depth2094-*
+- [x] Platform UX #2092: Enterprise gates + residual-empty reaffirm · gates depth2092-*
+- [x] Platform UX #2090: Enterprise gates + residual-empty reaffirm · gates depth2090-*
+- [x] Platform UX #2088: Enterprise gates + residual-empty reaffirm · gates depth2088-*
+- [x] Platform UX #2086: Enterprise gates + residual-empty reaffirm · gates depth2086-*
+- [x] Platform UX #2084: Enterprise gates + residual-empty reaffirm · gates depth2084-*
+- [x] Platform UX #2082: Enterprise gates + residual-empty reaffirm · gates depth2082-*
+- [x] Platform UX #2080: Enterprise gates + residual-empty reaffirm · gates depth2080-*
+- [x] Platform UX #2078: Enterprise gates + residual-empty reaffirm · gates depth2078-*
+- [x] Platform UX #2076: Enterprise gates + residual-empty reaffirm · gates depth2076-*
+- [x] Platform UX #2074: Enterprise gates + residual-empty reaffirm · gates depth2074-*
+- [x] Platform UX #2072: Enterprise gates + residual-empty reaffirm · gates depth2072-*
+- [x] Platform UX #2070: Enterprise gates + residual-empty reaffirm · gates depth2070-*
+- [x] Platform UX #2068: Enterprise gates + residual-empty reaffirm · gates depth2068-*
+- [x] Platform UX #2066: Enterprise gates + residual-empty reaffirm · gates depth2066-*
+- [x] Platform UX #2064: Enterprise gates + residual-empty reaffirm · gates depth2064-*
+- [x] Platform UX #2062: Enterprise gates + residual-empty reaffirm · gates depth2062-*
+- [x] Platform UX #2060: Enterprise gates + residual-empty reaffirm · gates depth2060-*
+- [x] Platform UX #2058: Enterprise gates + residual-empty reaffirm · gates depth2058-*
+- [x] Platform UX #2056: Enterprise gates + residual-empty reaffirm · gates depth2056-*
+- [x] Platform UX #2054: Enterprise gates + residual-empty reaffirm · gates depth2054-*
+- [x] Platform UX #2052: Enterprise gates + residual-empty reaffirm · gates depth2052-*
+- [x] Platform UX #2050: Enterprise gates + residual-empty reaffirm · gates depth2050-*
+- [x] Platform UX #2048: Enterprise gates + residual-empty reaffirm · gates depth2048-*
+- [x] Platform UX #2046: Enterprise gates + residual-empty reaffirm · gates depth2046-*
+- [x] Platform UX #2044: Enterprise gates + residual-empty reaffirm · gates depth2044-*
+- [x] Platform UX #2042: Enterprise gates + residual-empty reaffirm · gates depth2042-*
+- [x] Platform UX #2040: Enterprise gates + residual-empty reaffirm · gates depth2040-*
+- [x] Platform UX #2038: Enterprise gates + residual-empty reaffirm · gates depth2038-*
+- [x] Platform UX #2036: Enterprise gates + residual-empty reaffirm · gates depth2036-*
+- [x] Platform UX #2034: Enterprise gates + residual-empty reaffirm · gates depth2034-*
+- [x] Platform UX #2032: Enterprise gates + residual-empty reaffirm · gates depth2032-*
+- [x] Platform UX #2030: Enterprise gates + residual-empty reaffirm · gates depth2030-*
+- [x] Platform UX #2028: Enterprise gates + residual-empty reaffirm · gates depth2028-*
+- [x] Platform UX #2026: Enterprise gates + residual-empty reaffirm · gates depth2026-*
+- [x] Platform UX #2024: Enterprise gates + residual-empty reaffirm · gates depth2024-*
+- [x] Platform UX #2022: Enterprise gates + residual-empty reaffirm · gates depth2022-*
+- [x] Platform UX #2020: Enterprise gates + residual-empty reaffirm · gates depth2020-*
+- [x] Platform UX #2018: Enterprise gates + residual-empty reaffirm · gates depth2018-*
+- [x] Platform UX #2016: Enterprise gates + residual-empty reaffirm · gates depth2016-*
+- [x] Platform UX #2014: Enterprise gates + residual-empty reaffirm · gates depth2014-*
+- [x] Platform UX #2012: Enterprise gates + residual-empty reaffirm · gates depth2012-*
+- [x] Platform UX #2010: Enterprise gates + residual-empty reaffirm · gates depth2010-*
+- [x] Platform UX #2008: Enterprise gates + residual-empty reaffirm · gates depth2008-*
+- [x] Platform UX #2006: Enterprise gates + residual-empty reaffirm · gates depth2006-*
+- [x] Platform UX #2004: Enterprise gates + residual-empty reaffirm · gates depth2004-*
+- [x] Platform UX #2002: Enterprise gates + residual-empty reaffirm · gates depth2002-*
+- [x] Platform UX #2000: Enterprise gates + residual-empty reaffirm · gates depth2000-*
+- [x] Platform UX #1998: Enterprise gates + residual-empty reaffirm · gates depth1998-*
+- [x] Platform UX #1996: Enterprise gates + residual-empty reaffirm · gates depth1996-*
+- [x] Platform UX #1994: Enterprise gates + residual-empty reaffirm · gates depth1994-*
+- [x] Platform UX #1992: Enterprise gates + residual-empty reaffirm · gates depth1992-*
+- [x] Platform UX #1990: Enterprise gates + residual-empty reaffirm · gates depth1990-*
+- [x] Platform UX #1988: Enterprise gates + residual-empty reaffirm · gates depth1988-*
+- [x] Platform UX #1986: Enterprise gates + residual-empty reaffirm · gates depth1986-*
+- [x] Platform UX #1984: Enterprise gates + residual-empty reaffirm · gates depth1984-*
+- [x] Platform UX #1982: Enterprise gates + residual-empty reaffirm · gates depth1982-*
+- [x] Platform UX #1980: Enterprise gates + residual-empty reaffirm · gates depth1980-*
+- [x] Platform UX #1978: Enterprise gates + residual-empty reaffirm · gates depth1978-*
+- [x] Platform UX #1976: Enterprise gates + residual-empty reaffirm · gates depth1976-*
+- [x] Platform UX #1974: Enterprise gates + residual-empty reaffirm · gates depth1974-*
+- [x] Platform UX #1972: Enterprise gates + residual-empty reaffirm · gates depth1972-*
+- [x] Platform UX #1970: Enterprise gates + residual-empty reaffirm · gates depth1970-*
+- [x] Platform UX #1968: Enterprise gates + residual-empty reaffirm · gates depth1968-*
+- [x] Platform UX #1966: Enterprise gates + residual-empty reaffirm · gates depth1966-*
+- [x] Platform UX #1964: Enterprise gates + residual-empty reaffirm · gates depth1964-*
+- [x] Platform UX #1962: Enterprise gates + residual-empty reaffirm · gates depth1962-*
+- [x] Platform UX #1960: Enterprise gates + residual-empty reaffirm · gates depth1960-*
+- [x] Platform UX #1958: Enterprise gates + residual-empty reaffirm · gates depth1958-*
+- [x] Platform UX #1956: Enterprise gates + residual-empty reaffirm · gates depth1956-*
+- [x] Platform UX #1954: Enterprise gates + residual-empty reaffirm · gates depth1954-*
+- [x] Platform UX #1952: Enterprise gates + residual-empty reaffirm · gates depth1952-*
+- [x] Platform UX #1950: Enterprise gates + residual-empty reaffirm · gates depth1950-*
+- [x] Platform UX #1948: Enterprise gates + residual-empty reaffirm · gates depth1948-*
+- [x] Platform UX #1946: Enterprise gates + residual-empty reaffirm · gates depth1946-*
+- [x] Platform UX #1944: Enterprise gates + residual-empty reaffirm · gates depth1944-*
+- [x] Platform UX #1942: Enterprise gates + residual-empty reaffirm · gates depth1942-*
+- [x] Platform UX #1940: Enterprise gates + residual-empty reaffirm · gates depth1940-*
+- [x] Platform UX #1938: Enterprise gates + residual-empty reaffirm · gates depth1938-*
+- [x] Platform UX #1936: Enterprise gates + residual-empty reaffirm · gates depth1936-*
+- [x] Platform UX #1934: Enterprise gates + residual-empty reaffirm · gates depth1934-*
+- [x] Platform UX #1932: Enterprise gates + residual-empty reaffirm · gates depth1932-*
+- [x] Platform UX #1930: Enterprise gates + residual-empty reaffirm · gates depth1930-*
+- [x] Platform UX #1928: Enterprise gates + residual-empty reaffirm · gates depth1928-*
+- [x] Platform UX #1926: Enterprise gates + residual-empty reaffirm · gates depth1926-*
+- [x] Platform UX #1924: Enterprise gates + residual-empty reaffirm · gates depth1924-*
+- [x] Platform UX #1922: Enterprise gates + residual-empty reaffirm · gates depth1922-*
+- [x] Platform UX #1920: Enterprise gates + residual-empty reaffirm · gates depth1920-*
+- [x] Platform UX #1918: Enterprise gates + residual-empty reaffirm · gates depth1918-*
+- [x] Platform UX #1916: Enterprise gates + residual-empty reaffirm · gates depth1916-*
+- [x] Platform UX #1914: Enterprise gates + residual-empty reaffirm · gates depth1914-*
+- [x] Platform UX #1912: Enterprise gates + residual-empty reaffirm · gates depth1912-*
+- [x] Platform UX #1910: Enterprise gates + residual-empty reaffirm · gates depth1910-*
+- [x] Platform UX #1908: Enterprise gates + residual-empty reaffirm · gates depth1908-*
+- [x] Platform UX #1906: Enterprise gates + residual-empty reaffirm · gates depth1906-*
+- [x] Platform UX #1904: Enterprise gates + residual-empty reaffirm · gates depth1904-*
+- [x] Platform UX #1902: Enterprise gates + residual-empty reaffirm · gates depth1902-*
+- [x] Platform UX #1900: Enterprise gates + residual-empty reaffirm · gates depth1900-*
+- [x] Platform UX #1898: Enterprise gates + residual-empty reaffirm · gates depth1898-*
+- [x] Platform UX #1896: Enterprise gates + residual-empty reaffirm · gates depth1896-*
+- [x] Platform UX #1894: Enterprise gates + residual-empty reaffirm · gates depth1894-*
+- [x] Platform UX #1892: Enterprise gates + residual-empty reaffirm · gates depth1892-*
+- [x] Platform UX #1890: Enterprise gates + residual-empty reaffirm · gates depth1890-*
+- [x] Platform UX #1888: Enterprise gates + residual-empty reaffirm · gates depth1888-*
+- [x] Platform UX #1886: Enterprise gates + residual-empty reaffirm · gates depth1886-*
+- [x] Platform UX #1884: Enterprise gates + residual-empty reaffirm · gates depth1884-*
+- [x] Platform UX #1882: Enterprise gates + residual-empty reaffirm · gates depth1882-*
+- [x] Platform UX #1880: Enterprise gates + residual-empty reaffirm · gates depth1880-*
+- [x] Platform UX #1878: Enterprise gates + residual-empty reaffirm · gates depth1878-*
+- [x] Platform UX #1876: Enterprise gates + residual-empty reaffirm · gates depth1876-*
+- [x] Platform UX #1874: Enterprise gates + residual-empty reaffirm · gates depth1874-*
+- [x] Platform UX #1872: Enterprise gates + residual-empty reaffirm · gates depth1872-*
+- [x] Platform UX #1870: Enterprise gates + residual-empty reaffirm · gates depth1870-*
+- [x] Platform UX #1868: Enterprise gates + residual-empty reaffirm · gates depth1868-*
+- [x] Platform UX #1866: Enterprise gates + residual-empty reaffirm · gates depth1866-*
+- [x] Platform UX #1864: Enterprise gates + residual-empty reaffirm · gates depth1864-*
+- [x] Platform UX #1862: Enterprise gates + residual-empty reaffirm · gates depth1862-*
+- [x] Platform UX #1860: Enterprise gates + residual-empty reaffirm · gates depth1860-*
+- [x] Platform UX #1858: Enterprise gates + residual-empty reaffirm · gates depth1858-*
+- [x] Platform UX #1856: Enterprise gates + residual-empty reaffirm · gates depth1856-*
+- [x] Platform UX #1854: Enterprise gates + residual-empty reaffirm · gates depth1854-*
+- [x] Platform UX #1852: Enterprise gates + residual-empty reaffirm · gates depth1852-*
+- [x] Platform UX #1850: Enterprise gates + residual-empty reaffirm · gates depth1850-*
+- [x] Platform UX #1848: Enterprise gates + residual-empty reaffirm · gates depth1848-*
+- [x] Platform UX #1846: Enterprise gates + residual-empty reaffirm · gates depth1846-*
+- [x] Platform UX #1844: Enterprise gates + residual-empty reaffirm · gates depth1844-*
+- [x] Platform UX #1842: Enterprise gates + residual-empty reaffirm · gates depth1842-*
+- [x] Platform UX #1840: Enterprise gates + residual-empty reaffirm · gates depth1840-*
+- [x] Platform UX #1838: Enterprise gates + residual-empty reaffirm · gates depth1838-*
+- [x] Platform UX #1836: Enterprise gates + residual-empty reaffirm · gates depth1836-*
+- [x] Platform UX #1834: Enterprise gates + residual-empty reaffirm · gates depth1834-*
+- [x] Platform UX #1832: Enterprise gates + residual-empty reaffirm · gates depth1832-*
+- [x] Platform UX #1830: Enterprise gates + residual-empty reaffirm · gates depth1830-*
+- [x] Platform UX #1828: Enterprise gates + residual-empty reaffirm · gates depth1828-*
+- [x] Platform UX #1826: Enterprise gates + residual-empty reaffirm · gates depth1826-*
+- [x] Platform UX #1824: Enterprise gates + residual-empty reaffirm · gates depth1824-*
+- [x] Platform UX #1822: Enterprise gates + residual-empty reaffirm · gates depth1822-*
+- [x] Platform UX #1820: Enterprise gates + residual-empty reaffirm · gates depth1820-*
+- [x] Platform UX #1818: Enterprise gates + residual-empty reaffirm · gates depth1818-*
+- [x] Platform UX #1816: Enterprise gates + residual-empty reaffirm · gates depth1816-*
+- [x] Platform UX #1814: Enterprise gates + residual-empty reaffirm · gates depth1814-*
+- [x] Platform UX #1812: Enterprise gates + residual-empty reaffirm · gates depth1812-*
+- [x] Platform UX #1810: Enterprise gates + residual-empty reaffirm · gates depth1810-*
+- [x] Platform UX #1808: Enterprise gates + residual-empty reaffirm · gates depth1808-*
+- [x] Platform UX #1806: Enterprise gates + residual-empty reaffirm · gates depth1806-*
+- [x] Platform UX #1804: Enterprise gates + residual-empty reaffirm · gates depth1804-*
+- [x] Platform UX #1802: Enterprise gates + residual-empty reaffirm · gates depth1802-*
+- [x] Platform UX #1800: Enterprise gates + residual-empty reaffirm · gates depth1800-*
+- [x] Platform UX #1798: Enterprise gates + residual-empty reaffirm · gates depth1798-*
+- [x] Platform UX #1796: Enterprise gates + residual-empty reaffirm · gates depth1796-*
+- [x] Platform UX #1794: Enterprise gates + residual-empty reaffirm · gates depth1794-*
+- [x] Platform UX #1792: Enterprise gates + residual-empty reaffirm · gates depth1792-*
+- [x] Platform UX #1790: Enterprise gates + residual-empty reaffirm · gates depth1790-*
+- [x] Platform UX #1788: Enterprise gates + residual-empty reaffirm · gates depth1788-*
+- [x] Platform UX #1786: Enterprise gates + residual-empty reaffirm · gates depth1786-*
+- [x] Platform UX #1784: Enterprise gates + residual-empty reaffirm · gates depth1784-*
+- [x] Platform UX #1782: Enterprise gates + residual-empty reaffirm · gates depth1782-*
+- [x] Platform UX #1780: Enterprise gates + residual-empty reaffirm · gates depth1780-*
+- [x] Platform UX #1778: Enterprise gates + residual-empty reaffirm · gates depth1778-*
+- [x] Platform UX #1776: Enterprise gates + residual-empty reaffirm · gates depth1776-*
+- [x] Platform UX #1774: Enterprise gates + residual-empty reaffirm · gates depth1774-*
+- [x] Platform UX #1772: Enterprise gates + residual-empty reaffirm · gates depth1772-*
+- [x] Platform UX #1770: Enterprise gates + residual-empty reaffirm · gates depth1770-*
+- [x] Platform UX #1768: Enterprise gates + residual-empty reaffirm · gates depth1768-*
+- [x] Platform UX #1766: Enterprise gates + residual-empty reaffirm · gates depth1766-*
+- [x] Platform UX #1764: Enterprise gates + residual-empty reaffirm · gates depth1764-*
+- [x] Platform UX #1762: Enterprise gates + residual-empty reaffirm · gates depth1762-*
+- [x] Platform UX #1760: Enterprise gates + residual-empty reaffirm · gates depth1760-*
+- [x] Platform UX #1758: Enterprise gates + residual-empty reaffirm · gates depth1758-*
+- [x] Platform UX #1756: Enterprise gates + residual-empty reaffirm · gates depth1756-*
+- [x] Platform UX #1754: Enterprise gates + residual-empty reaffirm · gates depth1754-*
+- [x] Platform UX #1752: Enterprise gates + residual-empty reaffirm · gates depth1752-*
+- [x] Platform UX #1750: Enterprise gates + residual-empty reaffirm · gates depth1750-*
+- [x] Platform UX #1748: Enterprise gates + residual-empty reaffirm · gates depth1748-*
+- [x] Platform UX #1746: Enterprise gates + residual-empty reaffirm · gates depth1746-*
+- [x] Platform UX #1744: Enterprise gates + residual-empty reaffirm · gates depth1744-*
+- [x] Platform UX #1742: Enterprise gates + residual-empty reaffirm · gates depth1742-*
+- [x] Platform UX #1740: Enterprise gates + residual-empty reaffirm · gates depth1740-*
+- [x] Platform UX #1738: Enterprise gates + residual-empty reaffirm · gates depth1738-*
+- [x] Platform UX #1736: Enterprise gates + residual-empty reaffirm · gates depth1736-*
+- [x] Platform UX #1734: Enterprise gates + residual-empty reaffirm · gates depth1734-*
+- [x] Platform UX #1732: Enterprise gates + residual-empty reaffirm · gates depth1732-*
+- [x] Platform UX #1730: Enterprise gates + residual-empty reaffirm · gates depth1730-*
+- [x] Platform UX #1728: Enterprise gates + residual-empty reaffirm · gates depth1728-*
+- [x] Platform UX #1726: Enterprise gates + residual-empty reaffirm · gates depth1726-*
+- [x] Platform UX #1724: Enterprise gates + residual-empty reaffirm · gates depth1724-*
+- [x] Platform UX #1722: Enterprise gates + residual-empty reaffirm · gates depth1722-*
+- [x] Platform UX #1720: Enterprise gates + residual-empty reaffirm · gates depth1720-*
+- [x] Platform UX #1718: Enterprise gates + residual-empty reaffirm · gates depth1718-*
+- [x] Platform UX #1716: Enterprise gates + residual-empty reaffirm · gates depth1716-*
+- [x] Platform UX #1714: Enterprise gates + residual-empty reaffirm · gates depth1714-*
+- [x] Platform UX #1712: Enterprise gates + residual-empty reaffirm · gates depth1712-*
+- [x] Platform UX #1710: Enterprise gates + residual-empty reaffirm · gates depth1710-*
+- [x] Platform UX #1708: Enterprise gates + residual-empty reaffirm · gates depth1708-*
+- [x] Platform UX #1706: Enterprise gates + residual-empty reaffirm · gates depth1706-*
+- [x] Platform UX #1704: Enterprise gates + residual-empty reaffirm · gates depth1704-*
+- [x] Platform UX #1702: Enterprise gates + residual-empty reaffirm · gates depth1702-*
+- [x] Platform UX #1700: Enterprise gates + residual-empty reaffirm · gates depth1700-*
+- [x] Platform UX #1698: Enterprise gates + residual-empty reaffirm · gates depth1698-*
+- [x] Platform UX #1696: Enterprise gates + residual-empty reaffirm · gates depth1696-*
+- [x] Platform UX #1694: Enterprise gates + residual-empty reaffirm · gates depth1694-*
+- [x] Platform UX #1692: Enterprise gates + residual-empty reaffirm · gates depth1692-*
+- [x] Platform UX #1690: Enterprise gates + residual-empty reaffirm · gates depth1690-*
+- [x] Platform UX #1688: Enterprise gates + residual-empty reaffirm · gates depth1688-*
+- [x] Platform UX #1686: Enterprise gates + residual-empty reaffirm · gates depth1686-*
+- [x] Platform UX #1684: Enterprise gates + residual-empty reaffirm · gates depth1684-*
+- [x] Platform UX #1682: Enterprise gates + residual-empty reaffirm · gates depth1682-*
+- [x] Platform UX #1680: Enterprise gates + residual-empty reaffirm · gates depth1680-*
+- [x] Platform UX #1678: Enterprise gates + residual-empty reaffirm · gates depth1678-*
+- [x] Platform UX #1676: Enterprise gates + residual-empty reaffirm · gates depth1676-*
+- [x] Platform UX #1674: Enterprise gates + residual-empty reaffirm · gates depth1674-*
+- [x] Platform UX #1672: Enterprise gates + residual-empty reaffirm · gates depth1672-*
+- [x] Platform UX #1670: Enterprise gates + residual-empty reaffirm · gates depth1670-*
+- [x] Platform UX #1668: Enterprise gates + residual-empty reaffirm · gates depth1668-*
+- [x] Platform UX #1666: Enterprise gates + residual-empty reaffirm · gates depth1666-*
+- [x] Platform UX #1664: Enterprise gates + residual-empty reaffirm · gates depth1664-*
+- [x] Platform UX #1662: Enterprise gates + residual-empty reaffirm · gates depth1662-*
+- [x] Platform UX #1660: Enterprise gates + residual-empty reaffirm · gates depth1660-*
+- [x] Platform UX #1658: Enterprise gates + residual-empty reaffirm · gates depth1658-*
+- [x] Platform UX #1656: Enterprise gates + residual-empty reaffirm · gates depth1656-*
+- [x] Platform UX #1654: Enterprise gates + residual-empty reaffirm · gates depth1654-*
+- [x] Platform UX #1652: Enterprise gates + residual-empty reaffirm · gates depth1652-*
+- [x] Platform UX #1650: Enterprise gates + residual-empty reaffirm · gates depth1650-*
+- [x] Platform UX #1648: Enterprise gates + residual-empty reaffirm · gates depth1648-*
+- [x] Platform UX #1646: Enterprise gates + residual-empty reaffirm · gates depth1646-*
+- [x] Platform UX #1644: Enterprise gates + residual-empty reaffirm · gates depth1644-*
+- [x] Platform UX #1642: Enterprise gates + residual-empty reaffirm · gates depth1642-*
+- [x] Platform UX #1640: Enterprise gates + residual-empty reaffirm · gates depth1640-*
+- [x] Platform UX #1638: Enterprise gates + residual-empty reaffirm · gates depth1638-*
+- [x] Platform UX #1636: Enterprise gates + residual-empty reaffirm · gates depth1636-*
+- [x] Platform UX #1634: Enterprise gates + residual-empty reaffirm · gates depth1634-*
+- [x] Platform UX #1632: Enterprise gates + residual-empty reaffirm · gates depth1632-*
+- [x] Platform UX #1630: Enterprise gates + residual-empty reaffirm · gates depth1630-*
+- [x] Platform UX #1628: Enterprise gates + residual-empty reaffirm · gates depth1628-*
+- [x] Platform UX #1626: Enterprise gates + residual-empty reaffirm · gates depth1626-*
+- [x] Platform UX #1624: Enterprise gates + residual-empty reaffirm · gates depth1624-*
+- [x] Platform UX #1622: Enterprise gates + residual-empty reaffirm · gates depth1622-*
+- [x] Platform UX #1620: Enterprise gates + residual-empty reaffirm · gates depth1620-*
+- [x] Platform UX #1618: Enterprise gates + residual-empty reaffirm · gates depth1618-*
+- [x] Platform UX #1616: Enterprise gates + residual-empty reaffirm · gates depth1616-*
+- [x] Platform UX #1614: Enterprise gates + residual-empty reaffirm · gates depth1614-*
+- [x] Platform UX #1612: Enterprise gates + residual-empty reaffirm · gates depth1612-*
+- [x] Platform UX #1610: Enterprise gates + residual-empty reaffirm · gates depth1610-*
+- [x] Platform UX #1608: Enterprise gates + residual-empty reaffirm · gates depth1608-*
+- [x] Platform UX #1606: Enterprise gates + residual-empty reaffirm · gates depth1606-*
+- [x] Platform UX #1604: Enterprise gates + residual-empty reaffirm · gates depth1604-*
+- [x] Platform UX #1602: Enterprise gates + residual-empty reaffirm · gates depth1602-*
+- [x] Platform UX #1600: Enterprise gates + residual-empty reaffirm · gates depth1600-*
+- [x] Platform UX #1598: Enterprise gates + residual-empty reaffirm · gates depth1598-*
+- [x] Platform UX #1596: Enterprise gates + residual-empty reaffirm · gates depth1596-*
+- [x] Platform UX #1594: Enterprise gates + residual-empty reaffirm · gates depth1594-*
+- [x] Platform UX #1592: Enterprise gates + residual-empty reaffirm · gates depth1592-*
+- [x] Platform UX #1590: Enterprise gates + residual-empty reaffirm · gates depth1590-*
+- [x] Platform UX #1588: Enterprise gates + residual-empty reaffirm · gates depth1588-*
+- [x] Platform UX #1586: Enterprise gates + residual-empty reaffirm · gates depth1586-*
+- [x] Platform UX #1584: Enterprise gates + residual-empty reaffirm · gates depth1584-*
+- [x] Platform UX #1582: Enterprise gates + residual-empty reaffirm · gates depth1582-*
+- [x] Platform UX #1580: Enterprise gates + residual-empty reaffirm · gates depth1580-*
+- [x] Platform UX #1578: Enterprise gates + residual-empty reaffirm · gates depth1578-*
+- [x] Platform UX #1576: Enterprise gates + residual-empty reaffirm · gates depth1576-*
+- [x] Platform UX #1574: Enterprise gates + residual-empty reaffirm · gates depth1574-*
+- [x] Platform UX #1572: Enterprise gates + residual-empty reaffirm · gates depth1572-*
+- [x] Platform UX #1570: Enterprise gates + residual-empty reaffirm · gates depth1570-*
+- [x] Platform UX #1568: Enterprise gates + residual-empty reaffirm · gates depth1568-*
+- [x] Platform UX #1566: Enterprise gates + residual-empty reaffirm · gates depth1566-*
+- [x] Platform UX #1564: Enterprise gates + residual-empty reaffirm · gates depth1564-*
+- [x] Platform UX #1562: Enterprise gates + residual-empty reaffirm · gates depth1562-*
+- [x] Platform UX #1560: Enterprise gates + residual-empty reaffirm · gates depth1560-*
+- [x] Platform UX #1558: Enterprise gates + residual-empty reaffirm · gates depth1558-*
+- [x] Platform UX #1556: Enterprise gates + residual-empty reaffirm · gates depth1556-*
+- [x] Platform UX #1554: Enterprise gates + residual-empty reaffirm · gates depth1554-*
+- [x] Platform UX #1552: Enterprise gates + residual-empty reaffirm · gates depth1552-*
+- [x] Platform UX #1550: Enterprise gates + residual-empty reaffirm · gates depth1550-*
+- [x] Platform UX #1548: Enterprise gates + residual-empty reaffirm · gates depth1548-*
+- [x] Platform UX #1546: Enterprise gates + residual-empty reaffirm · gates depth1546-*
+- [x] Platform UX #1544: Enterprise gates + residual-empty reaffirm · gates depth1544-*
+- [x] Platform UX #1542: Enterprise gates + residual-empty reaffirm · gates depth1542-*
+- [x] Platform UX #1540: Enterprise gates + residual-empty reaffirm · gates depth1540-*
+- [x] Platform UX #1538: Enterprise gates + residual-empty reaffirm · gates depth1538-*
+- [x] Platform UX #1536: Enterprise gates + residual-empty reaffirm · gates depth1536-*
+- [x] Platform UX #1534: Enterprise gates + residual-empty reaffirm · gates depth1534-*
+- [x] Platform UX #1532: Enterprise gates + residual-empty reaffirm · gates depth1532-*
+- [x] Platform UX #1530: Enterprise gates + residual-empty reaffirm · gates depth1530-*
+- [x] Platform UX #1528: Enterprise gates + residual-empty reaffirm · gates depth1528-*
+- [x] Platform UX #1526: Enterprise gates + residual-empty reaffirm · gates depth1526-*
+- [x] Platform UX #1524: Enterprise gates + residual-empty reaffirm · gates depth1524-*
+- [x] Platform UX #1522: Enterprise gates + residual-empty reaffirm · gates depth1522-*
+- [x] Platform UX #1520: Enterprise gates + residual-empty reaffirm · gates depth1520-*
+- [x] Platform UX #1518: Enterprise gates + residual-empty reaffirm · gates depth1518-*
+- [x] Platform UX #1516: Enterprise gates + residual-empty reaffirm · gates depth1516-*
+- [x] Platform UX #1514: Enterprise gates + residual-empty reaffirm · gates depth1514-*
+- [x] Platform UX #1512: Enterprise gates + residual-empty reaffirm · gates depth1512-*
+- [x] Platform UX #1510: Enterprise gates + residual-empty reaffirm · gates depth1510-*
+- [x] Platform UX #1508: Enterprise gates + residual-empty reaffirm · gates depth1508-*
+- [x] Platform UX #1506: Enterprise gates + residual-empty reaffirm · gates depth1506-*
+- [x] Platform UX #1504: Enterprise gates + residual-empty reaffirm · gates depth1504-*
+- [x] Platform UX #1502: Enterprise gates + residual-empty reaffirm · gates depth1502-*
+- [x] Platform UX #1500: Enterprise gates + residual-empty reaffirm · gates depth1500-*
+- [x] Platform UX #1498: Enterprise gates + residual-empty reaffirm · gates depth1498-*
+- [x] Platform UX #1496: Enterprise gates + residual-empty reaffirm · gates depth1496-*
+- [x] Platform UX #1494: Enterprise gates + residual-empty reaffirm · gates depth1494-*
+- [x] Platform UX #1492: Enterprise gates + residual-empty reaffirm · gates depth1492-*
+- [x] Platform UX #1490: Enterprise gates + residual-empty reaffirm · gates depth1490-*
+- [x] Platform UX #1488: Enterprise gates + residual-empty reaffirm · gates depth1488-*
+- [x] Platform UX #1486: Enterprise gates + residual-empty reaffirm · gates depth1486-*
+- [x] Platform UX #1484: Enterprise gates + residual-empty reaffirm · gates depth1484-*
+- [x] Platform UX #1482: Enterprise gates + residual-empty reaffirm · gates depth1482-*
+- [x] Platform UX #1480: Enterprise gates + residual-empty reaffirm · gates depth1480-*
+- [x] Platform UX #1478: Enterprise gates + residual-empty reaffirm · gates depth1478-*
+- [x] Platform UX #1476: Enterprise gates + residual-empty reaffirm · gates depth1476-*
+- [x] Platform UX #1474: Enterprise gates + residual-empty reaffirm · gates depth1474-*
+- [x] Platform UX #1472: Enterprise gates + residual-empty reaffirm · gates depth1472-*
+- [x] Platform UX #1470: Enterprise gates + residual-empty reaffirm · gates depth1470-*
+- [x] Platform UX #1468: Enterprise gates + residual-empty reaffirm · gates depth1468-*
+- [x] Platform UX #1466: Enterprise gates + residual-empty reaffirm · gates depth1466-*
+- [x] Platform UX #1464: Enterprise gates + residual-empty reaffirm · gates depth1464-*
+- [x] Platform UX #1462: Enterprise gates + residual-empty reaffirm · gates depth1462-*
+- [x] Platform UX #1460: Enterprise gates + residual-empty reaffirm · gates depth1460-*
+- [x] Platform UX #1458: Enterprise gates + residual-empty reaffirm · gates depth1458-*
+- [x] Platform UX #1456: Enterprise gates + residual-empty reaffirm · gates depth1456-*
+- [x] Platform UX #1454: Enterprise gates + residual-empty reaffirm · gates depth1454-*
+- [x] Platform UX #1452: Enterprise gates + residual-empty reaffirm · gates depth1452-*
+- [x] Platform UX #1450: Enterprise gates + residual-empty reaffirm · gates depth1450-*
+- [x] Platform UX #1448: Enterprise gates + residual-empty reaffirm · gates depth1448-*
+- [x] Platform UX #1446: Enterprise gates + residual-empty reaffirm · gates depth1446-*
+- [x] Platform UX #1444: Enterprise gates + residual-empty reaffirm · gates depth1444-*
+- [x] Platform UX #1442: Enterprise gates + residual-empty reaffirm · gates depth1442-*
+- [x] Platform UX #1440: Enterprise gates + residual-empty reaffirm · gates depth1440-*
+- [x] Platform UX #1438: Enterprise gates + residual-empty reaffirm · gates depth1438-*
+- [x] Platform UX #1436: Enterprise gates + residual-empty reaffirm · gates depth1436-*
+- [x] Platform UX #1434: Enterprise gates + residual-empty reaffirm · gates depth1434-*
+- [x] Platform UX #1432: Enterprise gates + residual-empty reaffirm · gates depth1432-*
+- [x] Platform UX #1430: Enterprise gates + residual-empty reaffirm · gates depth1430-*
+- [x] Platform UX #1428: Enterprise gates + residual-empty reaffirm · gates depth1428-*
+- [x] Platform UX #1426: Enterprise gates + residual-empty reaffirm · gates depth1426-*
+- [x] Platform UX #1424: Enterprise gates + residual-empty reaffirm · gates depth1424-*
+- [x] Platform UX #1422: Enterprise gates + residual-empty reaffirm · gates depth1422-*
+- [x] Platform UX #1420: Enterprise gates + residual-empty reaffirm · gates depth1420-*
+- [x] Platform UX #1418: Enterprise gates + residual-empty reaffirm · gates depth1418-*
+- [x] Platform UX #1416: Enterprise gates + residual-empty reaffirm · gates depth1416-*
+- [x] Platform UX #1414: Enterprise gates + residual-empty reaffirm · gates depth1414-*
+- [x] Platform UX #1412: Enterprise gates + residual-empty reaffirm · gates depth1412-*
+- [x] Platform UX #1410: Enterprise gates + residual-empty reaffirm · gates depth1410-*
+- [x] Platform UX #1408: Enterprise gates + residual-empty reaffirm · gates depth1408-*
+- [x] Platform UX #1406: Enterprise gates + residual-empty reaffirm · gates depth1406-*
+- [x] Platform UX #1404: Enterprise gates + residual-empty reaffirm · gates depth1404-*
+- [x] Platform UX #1402: Enterprise gates + residual-empty reaffirm · gates depth1402-*
+- [x] Platform UX #1400: Enterprise gates + residual-empty reaffirm · gates depth1400-*
+- [x] Platform UX #1398: Enterprise gates + residual-empty reaffirm · gates depth1398-*
+- [x] Platform UX #1396: Enterprise gates + residual-empty reaffirm · gates depth1396-*
+- [x] Platform UX #1394: Enterprise gates + residual-empty reaffirm · gates depth1394-*
+- [x] Platform UX #1392: Enterprise gates + residual-empty reaffirm · gates depth1392-*
+- [x] Platform UX #1390: Enterprise gates + residual-empty reaffirm · gates depth1390-*
+- [x] Platform UX #1388: Enterprise gates + residual-empty reaffirm · gates depth1388-*
+- [x] Platform UX #1386: Enterprise gates + residual-empty reaffirm · gates depth1386-*
+- [x] Platform UX #1384: Enterprise gates + residual-empty reaffirm · gates depth1384-*
+- [x] Platform UX #1382: Enterprise gates + residual-empty reaffirm · gates depth1382-*
+- [x] Platform UX #1380: Enterprise gates + residual-empty reaffirm · gates depth1380-*
+- [x] Platform UX #1378: Enterprise gates + residual-empty reaffirm · gates depth1378-*
+- [x] Platform UX #1376: Enterprise gates + residual-empty reaffirm · gates depth1376-*
+- [x] Platform UX #1374: Enterprise gates + residual-empty reaffirm · gates depth1374-*
+- [x] Platform UX #1372: Enterprise gates + residual-empty reaffirm · gates depth1372-*
+- [x] Platform UX #1370: Enterprise gates + residual-empty reaffirm · gates depth1370-*
+- [x] Platform UX #1368: Enterprise gates + residual-empty reaffirm · gates depth1368-*
+- [x] Platform UX #1366: Enterprise gates + residual-empty reaffirm · gates depth1366-*
+- [x] Platform UX #1364: Enterprise gates + residual-empty reaffirm · gates depth1364-*
+- [x] Platform UX #1362: Enterprise gates + residual-empty reaffirm · gates depth1362-*
+- [x] Platform UX #1360: Enterprise gates + residual-empty reaffirm · gates depth1360-*
+- [x] Platform UX #1358: Enterprise gates + residual-empty reaffirm · gates depth1358-*
+- [x] Platform UX #1356: Enterprise gates + residual-empty reaffirm · gates depth1356-*
+- [x] Platform UX #1354: Enterprise gates + residual-empty reaffirm · gates depth1354-*
+- [x] Platform UX #1352: Enterprise gates + residual-empty reaffirm · gates depth1352-*
+- [x] Platform UX #1350: Enterprise gates + residual-empty reaffirm · gates depth1350-*
+- [x] Platform UX #1348: Enterprise gates + residual-empty reaffirm · gates depth1348-*
+- [x] Platform UX #1346: Enterprise gates + residual-empty reaffirm · gates depth1346-*
+- [x] Platform UX #1344: Enterprise gates + residual-empty reaffirm · gates depth1344-*
+- [x] Platform UX #1342: Enterprise gates + residual-empty reaffirm · gates depth1342-*
+- [x] Platform UX #1340: Enterprise gates + residual-empty reaffirm · gates depth1340-*
+- [x] Platform UX #1338: Enterprise gates + residual-empty reaffirm · gates depth1338-*
+- [x] Platform UX #1336: Enterprise gates + residual-empty reaffirm · gates depth1336-*
+- [x] Platform UX #1334: Enterprise gates + residual-empty reaffirm · gates depth1334-*
+- [x] Platform UX #1332: Enterprise gates + residual-empty reaffirm · gates depth1332-*
+- [x] Platform UX #1330: Enterprise gates + residual-empty reaffirm · gates depth1330-*
+- [x] Platform UX #1328: Enterprise gates + residual-empty reaffirm · gates depth1328-*
+- [x] Platform UX #1326: Enterprise gates + residual-empty reaffirm · gates depth1326-*
+- [x] Platform UX #1324: Enterprise gates + residual-empty reaffirm · gates depth1324-*
+- [x] Platform UX #1322: Enterprise gates + residual-empty reaffirm · gates depth1322-*
+- [x] Platform UX #1320: Enterprise gates + residual-empty reaffirm · gates depth1320-*
+- [x] Platform UX #1318: Enterprise gates + residual-empty reaffirm · gates depth1318-*
+- [x] Platform UX #1316: Enterprise gates + residual-empty reaffirm · gates depth1316-*
+- [x] Platform UX #1314: Enterprise gates + residual-empty reaffirm · gates depth1314-*
+- [x] Platform UX #1312: Enterprise gates + residual-empty reaffirm · gates depth1312-*
+- [x] Platform UX #1310: Enterprise gates + residual-empty reaffirm · gates depth1310-*
+- [x] Platform UX #1308: Enterprise gates + residual-empty reaffirm · gates depth1308-*
+- [x] Platform UX #1306: Enterprise gates + residual-empty reaffirm · gates depth1306-*
+- [x] Platform UX #1304: Enterprise gates + residual-empty reaffirm · gates depth1304-*
+- [x] Platform UX #1302: Enterprise gates + residual-empty reaffirm · gates depth1302-*
+- [x] Platform UX #1300: Enterprise gates + residual-empty reaffirm · gates depth1300-*
+- [x] Platform UX #1298: Enterprise gates + residual-empty reaffirm · gates depth1298-*
+- [x] Platform UX #1296: Enterprise gates + residual-empty reaffirm · gates depth1296-*
+- [x] Platform UX #1294: Enterprise gates + residual-empty reaffirm · gates depth1294-*
+- [x] Platform UX #1292: Enterprise gates + residual-empty reaffirm · gates depth1292-*
+- [x] Platform UX #1290: Enterprise gates + residual-empty reaffirm · gates depth1290-*
+- [x] Platform UX #1288: Enterprise gates + residual-empty reaffirm · gates depth1288-*
+- [x] Platform UX #1286: Enterprise gates + residual-empty reaffirm · gates depth1286-*
+- [x] Platform UX #1284: Enterprise gates + residual-empty reaffirm · gates depth1284-*
+- [x] Platform UX #1282: Enterprise gates + residual-empty reaffirm · gates depth1282-*
+- [x] Platform UX #1280: Enterprise gates + residual-empty reaffirm · gates depth1280-*
+- [x] Platform UX #1278: Enterprise gates + residual-empty reaffirm · gates depth1278-*
+- [x] Platform UX #1276: Enterprise gates + residual-empty reaffirm · gates depth1276-*
+- [x] Platform UX #1274: Enterprise gates + residual-empty reaffirm · gates depth1274-*
+- [x] Platform UX #1272: Enterprise gates + residual-empty reaffirm · gates depth1272-*
+- [x] Platform UX #1270: Enterprise gates + residual-empty reaffirm · gates depth1270-*
+- [x] Platform UX #1268: Enterprise gates + residual-empty reaffirm · gates depth1268-*
+- [x] Platform UX #1266: Enterprise gates + residual-empty reaffirm · gates depth1266-*
+- [x] Platform UX #1264: Enterprise gates + residual-empty reaffirm · gates depth1264-*
+- [x] Platform UX #1262: Enterprise gates + residual-empty reaffirm · gates depth1262-*
+- [x] Platform UX #1260: Enterprise gates + residual-empty reaffirm · gates depth1260-*
+- [x] Platform UX #1258: Enterprise gates + residual-empty reaffirm · gates depth1258-*
+- [x] Platform UX #1256: Enterprise gates + residual-empty reaffirm · gates depth1256-*
+- [x] Platform UX #1254: Enterprise gates + residual-empty reaffirm · gates depth1254-*
+- [x] Platform UX #1252: Enterprise gates + residual-empty reaffirm · gates depth1252-*
+- [x] Platform UX #1250: Enterprise gates + residual-empty reaffirm · gates depth1250-*
+- [x] Platform UX #1248: Enterprise gates + residual-empty reaffirm · gates depth1248-*
+- [x] Platform UX #1246: Enterprise gates + residual-empty reaffirm · gates depth1246-*
+- [x] Platform UX #1244: Enterprise gates + residual-empty reaffirm · gates depth1244-*
+- [x] Platform UX #1242: Enterprise gates + residual-empty reaffirm · gates depth1242-*
+- [x] Platform UX #1240: Enterprise gates + residual-empty reaffirm · gates depth1240-*
+- [x] Platform UX #1238: Enterprise gates + residual-empty reaffirm · gates depth1238-*
+- [x] Platform UX #1236: Enterprise gates + residual-empty reaffirm · gates depth1236-*
+- [x] Platform UX #1234: Enterprise gates + residual-empty reaffirm · gates depth1234-*
+- [x] Platform UX #1232: Enterprise gates + residual-empty reaffirm · gates depth1232-*
+- [x] Platform UX #1230: Enterprise gates + residual-empty reaffirm · gates depth1230-*
+- [x] Platform UX #1228: Enterprise gates + residual-empty reaffirm · gates depth1228-*
+- [x] Platform UX #1226: Enterprise gates + residual-empty reaffirm · gates depth1226-*
+- [x] Platform UX #1224: Enterprise gates + residual-empty reaffirm · gates depth1224-*
+- [x] Platform UX #1222: Enterprise gates + residual-empty reaffirm · gates depth1222-*
+- [x] Platform UX #1220: Enterprise gates + residual-empty reaffirm · gates depth1220-*
+- [x] Platform UX #1218: Enterprise gates + residual-empty reaffirm · gates depth1218-*
+- [x] Platform UX #1216: Enterprise gates + residual-empty reaffirm · gates depth1216-*
+- [x] Platform UX #1214: Enterprise gates + residual-empty reaffirm · gates depth1214-*
+- [x] Platform UX #1212: Enterprise gates + residual-empty reaffirm · gates depth1212-*
+- [x] Platform UX #1210: Enterprise gates + residual-empty reaffirm · gates depth1210-*
+- [x] Platform UX #1208: Enterprise gates + residual-empty reaffirm · gates depth1208-*
+- [x] Platform UX #1206: Enterprise gates + residual-empty reaffirm · gates depth1206-*
+- [x] Platform UX #1204: Enterprise gates + residual-empty reaffirm · gates depth1204-*
+- [x] Platform UX #1202: Enterprise gates + residual-empty reaffirm · gates depth1202-*
+- [x] Platform UX #1200: Enterprise gates + residual-empty reaffirm · gates depth1200-*
+- [x] Platform UX #1198: Enterprise gates + residual-empty reaffirm · gates depth1198-*
+- [x] Platform UX #1196: Enterprise gates + residual-empty reaffirm · gates depth1196-*
+- [x] Platform UX #1194: Enterprise gates + residual-empty reaffirm · gates depth1194-*
+- [x] Platform UX #1192: Enterprise gates + residual-empty reaffirm · gates depth1192-*
+- [x] Platform UX #1190: Enterprise gates + residual-empty reaffirm · gates depth1190-*
+- [x] Platform UX #1188: Enterprise gates + residual-empty reaffirm · gates depth1188-*
+- [x] Platform UX #1186: Enterprise gates + residual-empty reaffirm · gates depth1186-*
+- [x] Platform UX #1184: Enterprise gates + residual-empty reaffirm · gates depth1184-*
+- [x] Platform UX #1182: Enterprise gates + residual-empty reaffirm · gates depth1182-*
+- [x] Platform UX #1180: Enterprise gates + residual-empty reaffirm · gates depth1180-*
+- [x] Platform UX #1178: Enterprise gates + residual-empty reaffirm · gates depth1178-*
+- [x] Platform UX #1176: Enterprise gates + residual-empty reaffirm · gates depth1176-*
+- [x] Platform UX #1174: Enterprise gates + residual-empty reaffirm · gates depth1174-*
+- [x] Platform UX #1172: Enterprise gates + residual-empty reaffirm · gates depth1172-*
+- [x] Platform UX #1170: Enterprise gates + residual-empty reaffirm · gates depth1170-*
+- [x] Platform UX #1168: Enterprise gates + residual-empty reaffirm · gates depth1168-*
+- [x] Platform UX #1166: Enterprise gates + residual-empty reaffirm · gates depth1166-*
+- [x] Platform UX #1164: Enterprise gates + residual-empty reaffirm · gates depth1164-*
+- [x] Platform UX #1162: Enterprise gates + residual-empty reaffirm · gates depth1162-*
+- [x] Platform UX #1160: Enterprise gates + residual-empty reaffirm · gates depth1160-*
+- [x] Platform UX #1158: Enterprise gates + residual-empty reaffirm · gates depth1158-*
+- [x] Platform UX #1156: Enterprise gates + residual-empty reaffirm · gates depth1156-*
+- [x] Platform UX #1154: Enterprise gates + residual-empty reaffirm · gates depth1154-*
+- [x] Platform UX #1152: Enterprise gates + residual-empty reaffirm · gates depth1152-*
+- [x] Platform UX #1150: Enterprise gates + residual-empty reaffirm · gates depth1150-*
+- [x] Platform UX #1148: Enterprise gates + residual-empty reaffirm · gates depth1148-*
+- [x] Platform UX #1146: Enterprise gates + residual-empty reaffirm · gates depth1146-*
+- [x] Platform UX #1144: Enterprise gates + residual-empty reaffirm · gates depth1144-*
+- [x] Platform UX #1142: Enterprise gates + residual-empty reaffirm · gates depth1142-*
+- [x] Platform UX #1140: Enterprise gates + residual-empty reaffirm · gates depth1140-*
+- [x] Platform UX #1138: Enterprise gates + residual-empty reaffirm · gates depth1138-*
+- [x] Platform UX #1136: Enterprise gates + residual-empty reaffirm · gates depth1136-*
+- [x] Platform UX #1134: Enterprise gates + residual-empty reaffirm · gates depth1134-*
+- [x] Platform UX #1132: Enterprise gates + residual-empty reaffirm · gates depth1132-*
+- [x] Platform UX #1130: Enterprise gates + residual-empty reaffirm · gates depth1130-*
+- [x] Platform UX #1128: Enterprise gates + residual-empty reaffirm · gates depth1128-*
+- [x] Platform UX #1126: Enterprise gates + residual-empty reaffirm · gates depth1126-*
+- [x] Platform UX #1124: Enterprise gates + residual-empty reaffirm · gates depth1124-*
+- [x] Platform UX #1122: Enterprise gates + residual-empty reaffirm · gates depth1122-*
+- [x] Platform UX #1120: Enterprise gates + residual-empty reaffirm · gates depth1120-*
+- [x] Platform UX #1118: Enterprise gates + residual-empty reaffirm · gates depth1118-*
+- [x] Platform UX #1116: Enterprise gates + residual-empty reaffirm · gates depth1116-*
+- [x] Platform UX #1114: Enterprise gates + residual-empty reaffirm · gates depth1114-*
+- [x] Platform UX #1112: Enterprise gates + residual-empty reaffirm · gates depth1112-*
+- [x] Platform UX #1110: Enterprise gates + residual-empty reaffirm · gates depth1110-*
+- [x] Platform UX #1108: Enterprise gates + residual-empty reaffirm · gates depth1108-*
+- [x] Platform UX #1105: Enterprise gates + residual-empty reaffirm · gates depth1105-*
+- [x] Platform UX #1102: Enterprise gates + residual-empty reaffirm · gates depth1102-*
+- [x] Platform UX #1100: Enterprise gates + residual-empty reaffirm · gates depth1100-*
+- [x] Platform UX #1098: Enterprise gates + residual-empty reaffirm · gates depth1098-*
+- [x] Platform UX #1096: Enterprise gates + residual-empty reaffirm · gates depth1096-*
+- [x] Platform UX #1094: Enterprise gates + residual-empty reaffirm · gates depth1094-*
+- [x] Platform UX #1092: Enterprise gates + residual-empty reaffirm · gates depth1092-*
+- [x] Platform UX #1090: Enterprise gates + residual-empty reaffirm · gates depth1090-*
+- [x] Platform UX #1088: Enterprise gates + residual-empty reaffirm · gates depth1088-*
+- [x] Platform UX #1085: Enterprise gates + residual-empty reaffirm · gates depth1085-*
+- [x] Platform UX #1082: Enterprise gates + residual-empty reaffirm · gates depth1082-*
+- [x] Platform UX #1079: Enterprise gates + residual-empty reaffirm · gates depth1079-*
+- [x] Platform UX #1076: Enterprise gates + residual-empty reaffirm · gates depth1076-*
+- [x] Platform UX #1073: Enterprise gates + residual-empty reaffirm · gates depth1073-*
+- [x] Platform UX #1070: Enterprise gates + residual-empty reaffirm · gates depth1070-*
+- [x] Platform UX #1067: Enterprise gates + residual-empty reaffirm · gates depth1067-*
+- [x] Platform UX #1064: Enterprise gates + residual-empty reaffirm · gates depth1064-*
+- [x] Platform UX #1062: Enterprise gates + residual-empty reaffirm · gates depth1062-*
+- [x] Platform UX #1059: Enterprise gates + residual-empty reaffirm · gates depth1059-*
+- [x] Platform UX #1056: Enterprise gates + residual-empty reaffirm · gates depth1056-*
+- [x] Platform UX #1053: CLI package auto-update ZH 状态 residual parity · gates depth1053-*
+- [x] Platform UX #1050: Enterprise gates + residual-empty reaffirm · gates depth1050-*
+- [x] Platform UX #1046: Enterprise gates + residual-empty reaffirm · gates depth1046-*
+- [x] Platform UX #1044: Enterprise gates + residual-empty reaffirm · gates depth1044-*
+- [x] Platform UX #1041: Enterprise gates + residual-empty reaffirm · gates depth1041-*
+- [x] Platform UX #1039: Enterprise gates + residual-empty reaffirm · gates depth1039-*
+- [x] Platform UX #1036: Enterprise gates + residual-empty reaffirm · gates depth1036-*
+- [x] Platform UX #1034: Enterprise gates + residual-empty reaffirm · gates depth1034-*
+- [x] Platform UX #1031: Enterprise gates + residual-empty reaffirm · gates depth1031-*
+- [x] Platform UX #1028: Enterprise gates + residual-empty reaffirm · gates depth1028-*
+- [x] Platform UX #1024: Enterprise gates + residual-empty reaffirm · gates depth1024-*
+- [x] Platform UX #1020: Enterprise gates + residual-empty reaffirm · gates depth1020-*
+- [x] Platform UX #1016: Enterprise gates + residual-empty reaffirm · gates depth1016-*
+- [x] Platform UX #1013: CLI auth-not-set + open-risk-findings Status residual · gates depth1013-*
+- [x] Platform UX #1012: CLI scan/package auto-update Status residual · gates depth1012-*
+- [x] Platform UX #1010: Enterprise gates + residual-empty reaffirm · gates depth1010-*
+- [x] Platform UX #1007: CLI Ctrl+C Hint + Payload SHA256 Label residual · gates depth1007-*
+- [x] Platform UX #1006: CLI operator Status/Label residual markers · gates depth1006-*
+- [x] Platform UX #1004: Enterprise gates + residual-empty reaffirm · gates depth1004-*
+- [x] Platform UX #999: Enterprise gates + residual-empty reaffirm · gates depth999-*
+- [x] Platform UX #995: Enterprise gates + residual-empty reaffirm · gates depth995-*
+- [x] Platform UX #992: Scan profile label_en Option residual markers · gates depth992-*
+- [x] Platform UX #990: Enterprise gates + residual-empty reaffirm · gates depth990-*
+- [x] Platform UX #985: Enterprise gates + residual-empty reaffirm · gates depth985-*
+- [x] Platform UX #983: i18n seed residual markers · gates depth983-*
+- [x] Platform UX #980: Enterprise gates + residual-empty reaffirm · gates depth980-*
+- [x] Platform UX #977: Enterprise gates + residual-empty reaffirm · gates depth977-*
+- [x] Platform UX #975: High+ Filter CLI Operator Path Examples Panel residual · gates depth975-*
+- [x] Platform UX #973: Enterprise gates + residual-empty reaffirm · gates depth973-*
+- [x] Platform UX #971: Jump to ② Option/Hint + Allowlist File Path Panel residual · gates depth971-*
+- [x] Platform UX #969: Enterprise gates + residual-empty reaffirm · gates depth969-*
+- [x] Platform UX #967: Finding Status Filter Panel + Criteria Label residual · gates depth967-*
+- [x] Platform UX #965: Select Action + Import Path Action + Refresh Hint residual · gates depth965-*
+- [x] Platform UX #963: Enterprise gates + residual-empty reaffirm · gates depth963-*
+- [x] Platform UX #961: Allowlist Required Status + shortcut Hint residual · gates depth961-*
+- [x] Platform UX #959: Status/Hint ZH 状态·提示 residual parity · gates depth959-*
+- [x] Platform UX #958: Multiword Status/Action/Hint/Option residual markers · gates depth958-*
+- [x] Platform UX #957: Empty/status/action/hint residual markers · gates depth957-*
+- [x] Platform UX #955: Enterprise gates + residual-empty reaffirm · gates depth955-*
+- [x] Platform UX #952: Large production module-doc resource/latency discoverability · gates depth952-*
+- [x] Platform UX #950: Library module-doc resource/latency discoverability · gates depth950-*
+- [x] Platform UX #948: Core/shell module-doc resource/latency discoverability · gates depth948-*
+- [x] Platform UX #947: service/main/lib resource/latency discoverability · gates depth947-*
+- [x] Platform UX #944: Enterprise gates + residual-empty reaffirm · gates depth944-*
+- [x] Platform UX #941: Build scripts resource/latency discoverability · gates depth941-*
+- [x] Platform UX #939: Remaining gate scripts resource/latency discoverability · gates depth939-*
+- [x] Platform UX #937: PACKS.md + offline gate scripts resource/latency discoverability · gates depth937-*
+- [x] Platform UX #935: Remaining living docs resource/latency discoverability · gates depth935-*
+- [x] Platform UX #934: Remaining operator docs resource/latency discoverability · gates depth934-*
+- [x] Platform UX #933: UX/MODULARITY/REDESIGN-v3 resource/latency discoverability parity · gates depth933-*
+- [x] Platform UX #932: Engineering docs resource/latency discoverability parity · gates depth932-*
+- [x] Platform UX #931: README/AGENTS resource/latency discoverability parity · gates depth931-*
+- [x] Platform UX #929: data.rs subcommand dual-help resource/latency parity · gates depth929-*
+- [x] Platform UX #927: tools.rs dual-body resource/latency leftover · gates depth927-*
+- [x] Platform UX #926: CLI help_text dual-body resource/latency parity · gates depth926-*
+- [x] Platform UX #924: Remaining small help_zh resource/latency one-liners · gates depth924-*
+- [x] Platform UX #923: Case sub-help resource/latency discoverability · gates depth923-*
+- [x] Platform UX #922: Remaining CLI help_zh resource/latency discoverability · gates depth922-*
+- [x] Platform UX #921: CLI help_zh resource/latency discoverability parity · gates depth921-*
+- [x] Platform UX #918: Enterprise gates + residual-empty reaffirm · gates depth918-*
+- [x] Platform UX #914: Resource/latency matrix recheck · gates depth914-*
+- [x] Platform UX #912: Field-label + advanced hover Hint residual parity · gates depth912-*
+- [x] Platform UX #911: Required/Only/IDs thin EN residual parity · gates depth911-*
+- [x] Platform UX #910: Package custom-rule D?/description + path residual parity · gates depth910-*
+- [x] Platform UX #909: Source-tag sample + module placeholder residual parity · gates depth909-*
+- [x] Platform UX #908: Operator TextEdit hint_text residual parity · gates depth908-*
+- [x] Platform UX #907: F1 help close residual parity (no bare X) · gates depth907-*
+- [x] Platform UX #906: Scan-controls depth/worker Hint ZH residual parity · gates depth906-*
+- [x] Platform UX #905: F1 simple + chrome Log Cap Simple120/Full400 matrix parity · gates depth905-*
+- [x] Platform UX #904: Settings compact/event-log Log Cap matrix parity · gates depth904-*
+- [x] Platform UX #903: Free-evidence logcap + help_zh resource discoverability · gates depth903-*
+- [x] Platform UX #902: Export helper EN Status detail residual neutralize · gates depth902-*
+- [x] Platform UX #901: Nav hover + background-thread Status residual parity · gates depth901-*
+- [x] Platform UX #900: Last settings authorized Status ZH residual parity · gates depth900-*
+- [x] Platform UX #899: Last short Status ZH residual parity leftover · gates depth899-*
+- [x] Platform UX #898: Final short Status ZH residual parity leftovers · gates depth898-*
+- [x] Platform UX #897: Remaining short Status ZH residual parity (non-chip) · gates depth897-*
+- [x] Platform UX #896: Remaining Status/Count dual-use ZH residual parity · gates depth896-*
+- [x] Platform UX #895: Remaining short operational ZH Status residual parity · gates depth895-*
+- [x] Platform UX #894: Intel pack + empty-path ZH Status residual parity · gates depth894-*
+- [x] Platform UX #893: Remaining operational ZH status residual parity · gates depth893-*
+- [x] Platform UX #892: Medium ZH status residual parity (toasts batch 2) · gates depth892-*
+- [x] Platform UX #891: Medium ZH status residual parity (history/inventory/package/findings) · gates depth891-*
+- [x] Platform UX #890: Medium ZH status residual parity (exports/api/rules) · gates depth890-*
+- [x] Platform UX #889: Live Scan / Event Log / F1 heading ZH residual parity · gates depth889-*
+- [x] Platform UX #888: ① Done Status ZH residual parity · gates depth888-*
+- [x] Platform UX #887: Live Scan Status Heading residual calm · gates depth887-*
+- [x] Platform UX #886: History bare Monitor residual calm · gates depth886-*
+- [x] Platform UX #885: Chrome shortcuts locked-path Status residual calm · gates depth885-*
+- [x] Platform UX #884: Bare Monitor + empty-state Path residual calm · gates depth884-*
+- [x] Platform UX #883: Full-console Start Scan Session Action residual calm · gates depth883-*
+- [x] Platform UX #882: Full-console Target URL Label residual calm · gates depth882-*
+- [x] Platform UX #881: Scan controls Mode hover residual calm · gates depth881-*
+- [x] Platform UX #880: Package verify hover / empty sources residual calm · gates depth880-*
+- [x] Platform UX #879: Package Local Package heading + Update Action residual calm · gates depth879-*
+- [x] Platform UX #878: Preparing Scan Session Runtime Status residual parity · gates depth878-*
+- [x] Platform UX #877: Stopping Status residual parity · gates depth877-*
+- [x] Platform UX #876: Posture scanning Status residual parity · gates depth876-*
+- [x] Platform UX #875: ZH ① Scanning Session Status residual parity · gates depth875-*
+- [x] Platform UX #874: ① Scanning Session Status residual parity · gates depth874-*
+- [x] Platform UX #873: Copied Sample Status + Apply IR Action residual calm · gates depth873-*
+- [x] Platform UX #872: Bare path hover residual calm · gates depth872-*
+- [x] Platform UX #871: Settings · Add Monitor Job + intel Dashboard hover residual calm · gates depth871-*
+- [x] Platform UX #870: History Cases hover Path residual calm · gates depth870-*
+- [x] Platform UX #869: Open Items Count display residual calm · gates depth869-*
+- [x] Platform UX #868: KPI Open Items / History Cases Count residual calm · gates depth868-*
+- [x] Platform UX #867: CollapsingHeader title residual calm · gates depth867-*
+- [x] Platform UX #866: UI Layout Settings Panel residual calm · gates depth866-*
+- [x] Platform UX #865: Free-evidence ZH Free Evidence discoverability parity · gates depth865-*
+- [x] Platform UX #864: Free-evidence Free Evidence discoverability parity · gates depth864-*
+- [x] Platform UX #863: Clear Finding/Inventory Filters Action residual calm · gates depth863-*
+- [x] Platform UX #862: More Actions / IOC Copy Menu residual calm · gates depth862-*
+- [x] Platform UX #861: F1 Path Help Panel + export handoff residual calm · gates depth861-*
+- [x] Platform UX #860: Dashboard F1 Path Help + export residual calm · gates depth860-*
+- [x] Platform UX #859: F1 ② Findings Path heading parity residual calm · gates depth859-*
+- [x] Platform UX #858: F1 Resources Label residual calm · gates depth858-*
+- [x] Platform UX #857: ZH rule update failed Status residual parity · gates depth857-*
+- [x] Platform UX #856: ZH format Status/Action residual parity · gates depth856-*
+- [x] Platform UX #855: F1 full-console ZH path/label residual calm · gates depth855-*
+- [x] Platform UX #854: ZH live status parity + F1 simple ZH path residual calm · gates depth854-*
+- [x] Platform UX #853: Live status Queue Length Count + pipeline empty residual calm · gates depth853-*
+- [x] Platform UX #852: N/A Status + F1 simple ③ Export Path residual calm · gates depth852-*
+- [x] Platform UX #851: Intel SHA-256 Label + Yes/No Status residual calm · gates depth851-*
+- [x] Platform UX #850: Package SHA-256 Label residual calm · gates depth850-*
+- [x] Platform UX #849: F1 ZH CLI bleed + package Verify Status residual calm · gates depth849-*
+- [x] Platform UX #848: Pipeline KPI + unit label residual calm · gates depth848-*
+- [x] Platform UX #847: High+ Severity KPI residual calm · gates depth847-*
+- [x] Platform UX #846: F/B/S Finding Triage action residual calm · gates depth846-*
+- [x] Platform UX #845: Active Case Label + ② Findings page header residual calm · gates depth845-*
+- [x] Platform UX #844: Settings/Host Inventory page header residual calm · gates depth844-*
+- [x] Platform UX #843: Monitor Jobs KPI/empty + History Cases header residual calm · gates depth843-*
+- [x] Platform UX #842: Settings monitor secondary path residual calm · gates depth842-*
+- [x] Platform UX #841: L Closes Event Log Action residual calm · gates depth841-*
+- [x] Platform UX #840: Chrome F1 Path Help + Clear Event Log residual calm · gates depth840-*
+- [x] Platform UX #839: F1 Global Keys / Secondary Under residual calm · gates depth839-*
+- [x] Platform UX #838: Authorized chip + welcome start + F1 CLI residual calm · gates depth838-*
+- [x] Platform UX #837: Open Items · F/B/S Finding Triage path residual calm · gates depth837-*
+- [x] Platform UX #836: Case context ② + export err path residual calm · gates depth836-*
+- [x] Platform UX #835: ①·② composite + simple-step path residual calm · gates depth835-*
+- [x] Platform UX #834: ② Finding Triage path residual calm · gates depth834-*
+- [x] Platform UX #833: ③ Retry Export Reports path residual calm · gates depth833-*
+- [x] Platform UX #832: ③ Export Done/Handoff path residual calm · gates depth832-*
+- [x] Platform UX #831: ③ Export path residual calm · gates depth831-*
+- [x] Platform UX #830: Finding Triage naming parity · gates depth830-*
+- [x] Platform UX #829: Composite Start ① Path residual calm · gates depth829-*
+- [x] Platform UX #828: Start ① Path empty-state residual calm · gates depth828-*
+- [x] Platform UX #827: Start Scan Session + Peel budget residual calm · gates depth827-*
+- [x] Platform UX #826: Empty Yet Status residual calm · gates depth826-*
+- [x] Platform UX #825: Inventory export empty Status residual calm · gates depth825-*
+- [x] Platform UX #824: ZH Next ③ path residual calm · gates depth824-*
+- [x] Platform UX #823: ZH post-scan path residual calm · gates depth823-*
+- [x] Platform UX #822: Next ③ Export path residual calm · gates depth822-*
+- [x] Platform UX #821: Global Keys L Event Log residual calm · gates depth821-*
+- [x] Platform UX #820: After Scan ③ SARIF residual calm · gates depth820-*
+- [x] Platform UX #819: F1 structure label residual calm · gates depth819-*
+- [x] Platform UX #818: F1 First open/CLI residual calm · gates depth818-*
+- [x] Platform UX #817: F1 body Esc/Nav residual calm · gates depth817-*
+- [x] Platform UX #816: F1 body residual calm · gates depth816-*
+- [x] Platform UX #815: Event Log chrome residual calm · gates depth815-*
+- [x] Platform UX #814: Optional path residual calm · gates depth814-*
+- [x] Platform UX #813: F1 title residual calm · gates depth813-*
+- [x] Platform UX #812: Ready for ③ residual calm · gates depth812-*
+- [x] Platform UX #811: Open Items path residual calm · gates depth811-*
+- [x] Platform UX #810: Bare Triage residual calm · gates depth810-*
+- [x] Platform UX #809: Compact Lowers wording parity · gates depth809-*
+- [x] Platform UX #808: Event Log Compact Layout parity · gates depth808-*
+- [x] Platform UX #807: Compact Layout discoverability parity · gates depth807-*
+- [x] Platform UX #806: Failed retry residual calm · gates depth806-*
+- [x] Platform UX #805: History tools residual calm · gates depth805-*
+- [x] Platform UX #804: Filter/List residual calm · gates depth804-*
+- [x] Platform UX #803: Compact Free Evidence parity · gates depth803-*
+- [x] Platform UX #802: Chrome residual calm · gates depth802-*
+- [x] Platform UX #801: API error Status parity · gates depth801-*
+- [x] Platform UX #800: Thin residual calm · gates depth800-*
+- [x] Platform UX #799: Residual parity cleanup · gates depth799-*
+- [x] Platform UX #798: Display stage residual calm · gates depth798-*
+- [x] Platform UX #797: Profile residual calm · gates depth797-*
+- [x] Platform UX #796: Monitor residual calm · gates depth796-*
+- [x] Platform UX #795: Scan residual calm · gates depth795-*
+- [x] Platform UX #794: Intel residual calm · gates depth794-*
+- [x] Platform UX #793: Findings residual calm · gates depth793-*
+- [x] Platform UX #792: History residual calm · gates depth792-*
+- [x] Platform UX #791: Inventory residual calm · gates depth791-*
+- [x] Platform UX #790: API/monitor residual calm · gates depth790-*
+- [x] Platform UX #789: Mid-Scan (~16) settings parity · gates depth789-*
+- [x] Platform UX #788: Pack catalog residual calm · gates depth788-*
+- [x] Platform UX #787: Language hardcodes residual calm · gates depth787-*
+- [x] Platform UX #786: Free-evidence latency parity · gates depth786-*
+- [x] Platform UX #785: Mid residual calm · gates depth785-*
+- [x] Platform UX #784: Scan/history residual calm · gates depth784-*
+- [x] Platform UX #783: Package residual calm · gates depth783-*
+- [x] Platform UX #782: Findings/exports residual calm · gates depth782-*
+- [x] Platform UX #781: Case/allowlist residual calm · gates depth781-*
+- [x] Platform UX #780: Dashboard/exports residual calm · gates depth780-*
+- [x] Platform UX #779: Empty/scan residual calm · gates depth779-*
+- [x] Platform UX #778: Free-evidence Progress Every parity · gates depth778-*
+- [x] Platform UX #777: Display/pack residual calm · gates depth777-*
+- [x] Platform UX #776: Empty/settings residual calm · gates depth776-*
+- [x] Platform UX #775: Empty residual calm · gates depth775-*
+- [x] Platform UX #774: Threat-type residual calm · gates depth774-*
+- [x] Platform UX #773: Thin-label residual calm · gates depth773-*
+- [x] Platform UX #772: Intel/inventory residual calm · gates depth772-*
+- [x] Platform UX #771: Scan/discovery residual calm · gates depth771-*
+- [x] Platform UX #770: Pipeline/scan residual calm · gates depth770-*
+- [x] Platform UX #769: Guidance-cap parity residual calm · gates depth769-*
+- [x] Platform UX #768: Guidance-cap residual calm · gates depth768-*
+- [x] Platform UX #767: F/B/S Finding Triage residual calm · gates depth767-*
+- [x] Platform UX #766: Open Items / Finding Triage residual calm · gates depth766-*
+- [x] Platform UX #765: F1 L/triage residual calm · gates depth765-*
+- [x] Platform UX #764: Finding-text-cap residual calm · gates depth764-*
+- [x] Platform UX #763: Post-scan/export residual calm · gates depth763-*
+- [x] Platform UX #762: Event-log chrome residual calm · gates depth762-*
+- [x] Platform UX #761: Snippet-cap residual calm · gates depth761-*
+- [x] Platform UX #760: Compact-cap residual calm · gates depth760-*
+- [x] Platform UX #759: Occurrences-cap residual calm · gates depth759-*
+- [x] Platform UX #758: Allowlist/settings residual calm · gates depth758-*
+- [x] Platform UX #757: Threat intel package status residual calm · gates depth757-*
+- [x] Platform UX #756: Threat intel naming residual calm · gates depth756-*
+- [x] Platform UX #755: Catalog/settings/export residual calm · gates depth755-*
+- [x] Platform UX #754: Package/export residual calm · gates depth754-*
+- [x] Platform UX #753: Pack/monitor/settings residual calm · gates depth753-*
+- [x] Platform UX #752: Rules/empty/resource residual calm · gates depth752-*
+- [x] Platform UX #751: Pack-enabled residual calm · gates depth751-*
+- [x] Platform UX #750: Resource active-repaint residual calm · gates depth750-*
+- [x] Platform UX #749: Case/filter/advanced residual calm · gates depth749-*
+- [x] Platform UX #748: Start/filter/resource residual calm · gates depth748-*
+- [x] Platform UX #747: Compact/resource residual calm · gates depth747-*
+- [x] Platform UX #746: Intel/shell residual calm · gates depth746-*
+- [x] Platform UX #745: Resource/depth residual calm · gates depth745-*
+- [x] Platform UX #744: Scan advanced/monitor residual calm · gates depth744-*
+- [x] Platform UX #743: Rules/update residual calm · gates depth743-*
+- [x] Platform UX #742: Package verify residual calm · gates depth742-*
+- [x] Platform UX #741: Package/verify residual calm · gates depth741-*
+- [x] Platform UX #740: Settings/empty residual calm · gates depth740-*
+- [x] Platform UX #739: Findings shortcut residual calm · gates depth739-*
+- [x] Platform UX #738: Pack-catalog hover residual calm · gates depth738-*
+- [x] Platform UX #737: Monitor residual calm · gates depth737-*
+- [x] Platform UX #736: Scan input/inventory residual calm · gates depth736-*
+- [x] Platform UX #735: Fail/status residual calm · gates depth735-*
+- [x] Platform UX #734: Case/monitor/resource residual calm · gates depth734-*
+- [x] Platform UX #733: API/settings resource residual calm · gates depth733-*
+- [x] Platform UX #732: Scan controls/nudge residual calm · gates depth732-*
+- [x] Platform UX #731: Package/inventory residual calm · gates depth731-*
+- [x] Platform UX #730: Resource/allowlist residual calm · gates depth730-*
+- [x] Platform UX #729: Export/settings residual calm · gates depth729-*
+- [x] Platform UX #728: Pipeline/status residual calm · gates depth728-*
+- [x] Platform UX #727: Intel/history residual calm · gates depth727-*
+- [x] Platform UX #726: Empty/status residual calm · gates depth726-*
+- [x] Platform UX #725: Discovery/scan residual calm · gates depth725-*
+- [x] Platform UX #724: Resource/rules residual calm · gates depth724-*
+- [x] Platform UX #723: Package path residual calm · gates depth723-*
+- [x] Platform UX #722: Pack/catalog residual calm · gates depth722-*
+- [x] Platform UX #721: Label residual calm · gates depth721-*
+- [x] Platform UX #720: Empty/export-ready residual calm · gates depth720-*
+- [x] Platform UX #719: Empty-state residual calm · gates depth719-*
+- [x] Platform UX #718: Monitor chip residual calm · gates depth718-*
+- [x] Platform UX #717: Triage/monitor residual calm · gates depth717-*
+- [x] Platform UX #716: Filter/evidence/scan residual calm · gates depth716-*
+- [x] Platform UX #715: Settings/live-status residual calm · gates depth715-*
+- [x] Platform UX #714: Profile/IOC residual calm · gates depth714-*
+- [x] Platform UX #713: Clear/package/CRUD residual calm · gates depth713-*
+- [x] Platform UX #712: Hits/copy residual calm · gates depth712-*
+- [x] Platform UX #711: Action/status residual calm · gates depth711-*
+- [x] Platform UX #710: Resource discoverability residual calm · gates depth710-*
+- [x] Platform UX #709: Chrome/copy residual calm · gates depth709-*
+- [x] Platform UX #708: Status/export residual calm · gates depth708-*
+- [x] Platform UX #707: Welcome/resource residual calm · gates depth707-*
+- [x] Platform UX #706: Dismiss/export residual calm · gates depth706-*
+- [x] Platform UX #705: Path label residual calm · gates depth705-*
+- [x] Platform UX #704: Post-export handoff residual calm · gates depth704-*
+- [x] Platform UX #703: Optional path residual calm · gates depth703-*
+- [x] Platform UX #702: Chrome/bulk/rules residual calm · gates depth702-*
+- [x] Platform UX #701: Export/status residual calm · gates depth701-*
+- [x] Platform UX #700: Path handoff residual calm · gates depth700-*
+- [x] Platform UX #699: Path handoff residual calm · gates depth699-*
+- [x] Platform UX #698: Handoff residual calm · gates depth698-*
+- [x] Platform UX #697: Status/action residual calm · gates depth697-*
+- [x] Platform UX #696: Intel pack / resource residual calm · gates depth696-*
+- [x] Platform UX #695: Authorize/monitor residual calm · gates depth695-*
+- [x] Platform UX #694: Packs/monitor residual calm · gates depth694-*
+- [x] Platform UX #693: Threat/intel residual calm · gates depth693-*
+- [x] Platform UX #692: Hover/title residual calm · gates depth692-*
+- [x] Platform UX #691: Inventory/monitor residual calm · gates depth691-*
+- [x] Platform UX #690: Secondary label residual calm · gates depth690-*
+- [x] Platform UX #689: Secondary chrome residual calm · gates depth689-*
+- [x] Platform UX #688: Advanced limits residual calm · gates depth688-*
+- [x] Platform UX #687: Allowlist/rules residual calm · gates depth687-*
+- [x] Platform UX #686: Discovery/inventory residual calm · gates depth686-*
+- [x] Platform UX #685: Short label residual calm · gates depth685-*
+- [x] Platform UX #684: API/health + evidence residual calm · gates depth684-*
+- [x] Platform UX #683: Pipeline/pack/compare residual calm · gates depth683-*
+- [x] Platform UX #682: Case compare residual calm · gates depth682-*
+- [x] Platform UX #681: Export success + evidence residual calm · gates depth681-*
+- [x] Platform UX #680: Inventory export + resource hover residual calm · gates depth680-*
+- [x] Platform UX #679: Verify/scan failure residual calm · gates depth679-*
+- [x] Platform UX #678: Prompt Title Case residual calm · gates depth678-*
+- [x] Platform UX #677: Package/history failure residual calm · gates depth677-*
+- [x] Platform UX #676: Auth/status residual calm · gates depth676-*
+- [x] Platform UX #675: Monitor/update/status residual calm · gates depth675-*
+- [x] Platform UX #674: Resource discoverability residual calm · gates depth674-*
+- [x] Platform UX #673: Jobs/monitor/export residual calm · gates depth673-*
+- [x] Platform UX #672: Cases/Intel residual calm · gates depth672-*
+- [x] Platform UX #671: Stage/welcome/KPI residual calm · gates depth671-*
+- [x] Platform UX #670: Remaining Open Items residual calm · gates depth670-*
+- [x] Platform UX #669: KPI Open Items + copy/stop residual calm · gates depth669-*
+- [x] Platform UX #668: IOC copy scope residual calm · gates depth668-*
+- [x] Platform UX #667: F/B/S triage tip residual calm · gates depth667-*
+- [x] Platform UX #666: Scan nudge F/B/S tip residual calm · gates depth666-*
+- [x] Platform UX #665: F1 help residual calm · gates depth665-*
+- [x] Platform UX #664: Residual short labels residual calm · gates depth664-*
+- [x] Platform UX #663: Repaint policy constants residual calm · gates depth663-*
+- [x] Platform UX #662: Latency/resource discoverability residual calm · gates depth662-*
+- [x] Platform UX #661: Log panel + memory free residual calm · gates depth661-*
+- [x] Platform UX #660: Pipeline stage residual calm · gates depth660-*
+- [x] Platform UX #659: Residual short labels residual calm · gates depth659-*
+- [x] Platform UX #658: Form/field residual calm · gates depth658-*
+- [x] Platform UX #657: Action/export residual calm · gates depth657-*
+- [x] Platform UX #656: Metric labels residual calm · gates depth656-*
+- [x] Platform UX #655: Scan profile chips residual calm · gates depth655-*
+- [x] Platform UX #654: Post-scan reclaim residual calm · gates depth654-*
+- [x] Platform UX #653: Live scan status residual calm · gates depth653-*
+- [x] Platform UX #652: Allowlist action residual calm · gates depth652-*
+- [x] Platform UX #651: Residual folds + intel handoff residual calm · gates depth651-*
+- [x] Platform UX #650: Residual section titles residual calm · gates depth650-*
+- [x] Platform UX #649: Settings/findings section residual calm · gates depth649-*
+- [x] Platform UX #648: Chrome full nav + settings sections residual calm · gates depth648-*
+- [x] Platform UX #647: Resource maintain residual calm · gates depth647-*
+- [x] Platform UX #646: Chrome nav + history monitor residual calm · gates depth646-*
+- [x] Platform UX #645: Monitor/hosts residual calm · gates depth645-*
+- [x] Platform UX #644: SARIF export + findings jump residual calm · gates depth644-*
+- [x] Platform UX #643: Export formats + nav jump residual calm · gates depth643-*
+- [x] Platform UX #642: History nav residual calm · gates depth642-*
+- [x] Platform UX #641: Notes/package freshness residual calm · gates depth641-*
+- [x] Platform UX #640: Intel/pack/editor residual calm · gates depth640-*
+- [x] Platform UX #639: History/monitor action residual calm · gates depth639-*
+- [x] Platform UX #638: Recovery path residual calm · gates depth638-*
+- [x] Platform UX #637: High+/history open residual calm · gates depth637-*
+- [x] Platform UX #636: Import residual + export reports residual calm · gates depth636-*
+- [x] Platform UX #635: Import/export package residual calm · gates depth635-*
+- [x] Platform UX #634: Clear/log residual calm · gates depth634-*
+- [x] Platform UX #633: Welcome/monitor/pipeline residual calm · gates depth633-*
+- [x] Platform UX #632: Monitor Running + Open Items residual calm · gates depth632-*
+- [x] Platform UX #631: API/monitor status residual calm · gates depth631-*
+- [x] Platform UX #630: History open-tip + dismiss residual calm · gates depth630-*
+- [x] Platform UX #629: F/B/S tip residual calm · gates depth629-*
+- [x] Platform UX #628: Fail/status residual calm · gates depth628-*
+- [x] Platform UX #627: Cold-label residual calm · gates depth627-*
+- [x] Platform UX #626: Welcome daily-loop residual calm · gates depth626-*
+- [x] Platform UX #625: Handoff middot residual calm · gates depth625-*
+- [x] Platform UX #624: History/monitor handoff residual calm · gates depth624-*
+- [x] Platform UX #623: First-open empty parity residual calm · gates depth623-*
+- [x] Platform UX #622: Operator residual calm · gates depth622-*
+- [x] Platform UX #621: Pack catalog residual calm · gates depth621-*
+- [x] Platform UX #620: Scan controls/advanced residual calm · gates depth620-*
+- [x] Platform UX #619: First-open chrome/settings residual calm · gates depth619-*
+- [x] Platform UX #618: First-open empty/chrome residual calm · gates depth618-*
+- [x] Platform UX #617: Empty-state + Shortcut residual calm · gates depth617-*
+- [x] Platform UX #616: Scan-start validation residual calm · gates depth616-*
+- [x] Platform UX #615: Welcome Start Scan + rules complete residual · gates depth615-*
+- [x] Platform UX #614: Scan summary + findings empty residual · gates depth614-*
+- [x] Platform UX #613: Intel/scan advanced residual calm · gates depth613-*
+- [x] Platform UX #612: Export format fail + log/pack residual · gates depth612-*
+- [x] Platform UX #611: Operator fail/status residual calm · gates depth611-*
+- [x] Platform UX #610: Export IOC Domains/URLs + package residual · gates depth610-*
+- [x] Platform UX #609: Extract/Heuristics Enabled + path residual · gates depth609-*
+- [x] Platform UX #608: Secondary · hover residual capital · gates depth608-*
+- [x] Platform UX #607: Hits/Steps/Ran/Skip residual calm · gates depth607-*
+- [x] Platform UX #606: Dashboard Critical + residual calm · gates depth606-*
+- [x] Platform UX #591: Policy Yes/No + Signature residual · gates depth591-*
+- [x] Platform UX #590: Pack enabled/disabled + Discovery residual · gates depth590-*
+- [x] Platform UX #589: Authorized + Export failed residual · gates depth589-*
+- [x] Platform UX #588: Monitor auth/errors + log limit residual · gates depth588-*
+- [x] Platform UX #587: Export failure labels residual · gates depth587-*
+- [x] Platform UX #586: F1 control + log toggle + open-folder residual · gates depth586-*
+- [x] Platform UX #585: IOC fail + case open/total residual · gates depth585-*
+- [x] Platform UX #584: History/Settings CLI map + log capacity residual · gates depth584-*
+- [x] Platform UX #583: Monitor status chip residual · gates depth583-*
+- [x] Platform UX #582: Pipeline stage label DRY + False positive residual · gates depth582-*
+- [x] Platform UX #581: Local API chip + failure log i18n residual · gates depth581-*
+- [x] Platform UX #580: Age/High+/Max severity residual · gates depth580-*
+- [x] Platform UX #579: Hidden KPI + severity + Open residual · gates depth579-*
+- [x] Platform UX #578: Monitor status + scan empty residual · gates depth578-*
+- [x] Platform UX #577: Scan summary Policy/Audit/Discovery residual · gates depth577-*
+- [x] Platform UX #576: Home stage i18n + History row residual · gates depth576-*
+- [x] Platform UX #575: Queue hits + scanning hover residual · gates depth575-*
+- [x] Platform UX #574: Pipeline stage chips i18n · gates depth574-*
+- [x] Platform UX #573: Peel pills + export ··· map · gates depth573-*
+- [x] Platform UX #572: Timeline chain legend readable · gates depth572-*
+- [x] Platform UX #571: Findings Details fold + Timeline steps · gates depth571-*
+- [x] Platform UX #570: Findings Guidance fold optional · gates depth570-*
+- [x] Platform UX #569: ··· hovers no bare Secondary · gates depth569-*
+- [x] Platform UX #568: ··· hovers content-specific · gates depth568-*
+- [x] Platform UX #567: Case context ··· hover ZH/EN · gates depth567-*
+- [x] Platform UX #566: Allowlist/Custom path chrome quiet · gates depth566-*
+- [x] Platform UX #565: Findings Export one ··· secondary · gates depth565-*
+- [x] Platform UX #564: Hosts bulk flat ··· + readable metrics · gates depth564-*
+- [x] Platform UX #563: Package Status metric labels · gates depth563-*
+- [x] Platform UX #562: Intel Update sole + path under ··· · gates depth562-*
+- [x] Platform UX #561: Settings profile CLI under ··· · gates depth561-*
+- [x] Platform UX #560: Settings Local API ··· no peer ! · gates depth560-*
+- [x] Platform UX #559: Scan advanced knobs hover (no ! wall) · gates depth559-*
+- [x] Platform UX #558: Scan secondary knobs hover (no ! wall) · gates depth558-*
+- [x] Platform UX #557: Package labels + Findings CLI under ··· · gates depth557-*
+- [x] Platform UX #556: Detection fold always closed residual · gates depth556-*
+- [x] Platform UX #555: Scan expert/depth + Scenarios under ··· · gates depth555-*
+- [x] Platform UX #554: Overview queue CLI under ··· residual · gates depth554-*
+- [x] Platform UX #553: Settings phase-short + Findings ② title · gates depth553-*
+- [x] Platform UX #552: Hosts/Intel header phase-short residual · gates depth552-*
+- [x] Platform UX #551: Full Overview phase primary residual · gates depth551-*
+- [x] Platform UX #550: Full Scan header phase-short residual · gates depth550-*
+- [x] Platform UX #549: More panels/Rule tools + monitor one ··· · gates depth549-*
+- [x] Platform UX #548: Status Open pill parity simple+full · gates depth548-*
+- [x] Platform UX #547: Full nav Stage quieting + sidebar log hover · gates depth547-*
+- [x] Platform UX #546: Chrome keys + Settings dual-More residual · gates depth546-*
+- [x] Platform UX #545: Log sidebar + Local API residual calm · gates depth545-*
+- [x] Platform UX #544: Export ③ full + monitor rows + welcome daily · gates depth544-*
+- [x] Platform UX #543: History Open + monitor list + open-case filter · gates depth543-*
+- [x] Platform UX #542: Full Findings density + IOC + History warm · gates depth542-*
+- [x] Platform UX #541: Findings Open first-touch + pipeline/case density · gates depth541-*
+- [x] Platform UX #540: Welcome + Monitor cold + full density · gates depth540-*
+- [x] Platform UX #539: Hosts/Intel cold + auth focus parity · gates depth539-*
+- [x] Platform UX #538: History cold + error recovery + full post-scan · gates depth538-*
+- [x] Platform UX #537: Live scan + post-scan status residual · gates depth537-*
+- [x] Platform UX #536: Post-scan nudge + F/B/S + ③→① · gates depth536-*
+- [x] Platform UX #535: Locked/cold residual language Start ① · gates depth535-*
+- [x] Platform UX #534: Auth step hand-feel + Settings cold language · gates depth534-*
+- [x] Platform UX #533: Scan header + Home ① path-language · gates depth533-*
+- [x] Platform UX #532: Welcome/cold status residual calm · gates depth532-*
+- [x] Platform UX #531: Chrome/nav/F1 hand-feel alignment · gates depth531-*
+- [x] Platform UX #530: Empty-state / hand-feel polish after tip-fold zero · gates depth530-*
+- [x] Platform UX #529: Full-console residual tip collapse (history/inventory/evidence/intel) · gates depth529-*
+- [x] Platform UX #528: Settings secondary / safety-API-monitor / intel full tip collapse · gates depth528-*
+- [x] Platform UX #527: Home warm / monitor / dashboard full / scan-advanced tip collapse · gates depth527-*
+- [x] Platform UX #526: Pack catalog / pipeline / filters / evidence CTA-owned tip collapse · gates depth526-*
+- [x] Platform UX #525: History/Intel/Inventory CTA-owned tip collapse · gates depth525-*
+- [x] Platform UX #524: Findings/Settings CTA-owned tip collapse · gates depth524-*
+- [x] Platform UX #523: Simple Home/Scan tip-fold collapse (CTA-owned next step) · gates depth523-*
+- [x] Platform UX #522: Helper/tip body residual across daily path · gates depth522-*
+- [x] Platform UX #521: Intel pack-status parity / history case / auth-step residual · gates depth521-*
+- [x] Platform UX #520: History/inventory/intel/pipeline/pack residual · gates depth520-*
+- [x] Platform UX #519: Status toasts / findings filter-evidence / export feedback residual · gates depth519-*
+- [x] Platform UX #518: Chrome/nav/scan results/settings windows residual · gates depth518-*
+- [x] Platform UX #517: Scan controls / findings evidence-filters / history-inventory residual · gates depth517-*
+- [x] Platform UX #516: Home/scan/history/intel/settings field residual chrome · gates depth516-*
+- [x] Platform UX #515: Monitor/pipeline/intel/pack/scan advanced residual chrome · gates depth515-*
+- [x] Platform UX #514: Settings / intel / package / history tips residual · gates depth514-*
+- [x] Platform UX #513: History / allowlist / scan-controls / evidence-findings tips residual · gates depth513-*
+- [x] Platform UX #512: Scan advanced nested CLI fold removal / filter-overview tips residual · gates depth512-*
+- [x] Platform UX #511: Full dashboard residual / findings first-tip simple / inventory-case title residual · gates depth511-*
+- [x] Platform UX #510: Scan error recovery / evidence tips simple / history tools residual progressive disclosure · gates depth510-*
+- [x] Platform UX #509: Cold optional Intel CTA-only early return / findings progress / monitor residual · gates depth509-*
+- [x] Platform UX #508: Export success / History handoff / evidence empty-select residual progressive disclosure · gates depth508-*
+- [x] Platform UX #507: Findings triage strip / F/B/S bar / case-context residual progressive disclosure · gates depth507-*
+- [x] Platform UX #506: Cold Home path-help / open-work triage residual progressive disclosure · gates depth506-*
+- [x] Platform UX #505: Cold Settings advanced fold / history count / inventory posture residual · gates depth505-*
+- [x] Platform UX #504: Cold Intel strip / findings filter strip / home KPI residual · gates depth504-*
+- [x] Platform UX #503: Cold scan-path chrome strip / post-scan tip fold removal · gates depth503-*
+- [x] Platform UX #502: Cold-open nav progressive disclosure / IR CTA residual · gates depth502-*
+- [x] Platform UX #501: Settings mode / inventory-monitor / history-tools / findings residual readability · gates depth501-*
+- [x] Platform UX #500: Settings safety-API / scan-advanced / exports / intel residual readability · gates depth500-*
+- [x] Platform UX #499: Package / findings-path / pipeline / settings residual readability · gates depth499-*
+- [x] Platform UX #498: Evidence / filters / exports / nudge / intel-pack residual readability · gates depth498-*
+- [x] Platform UX #497: Intel / dashboard / findings / history / case residual readability · gates depth497-*
+- [x] Platform UX #496: Settings / scan-controls / advanced / status residual readability · gates depth496-*
+- [x] Platform UX #495: History-tools / inventory / intel / advanced-scan residual readability · gates depth495-*
+- [x] Platform UX #494: Path/shortcuts / findings-filters / history-handoff residual readability · gates depth494-*
+- [x] Platform UX #493: Pack-catalog / intel-package / custom-rules / allowlist residual readability · gates depth493-*
+- [x] Platform UX #492: Log-chrome / dashboard-severity / scan-nudge / findings-queue residual readability · gates depth492-*
+- [x] Platform UX #491: Inventory/scan-options / case-export / chrome-help residual readability · gates depth491-*
+- [x] Platform UX #490: Scan-profile / settings-API / evidence-select / triage-filter residual readability · gates depth490-*
+- [x] Platform UX #489: Open-findings / export-chrome / case-package / intel residual readability · gates depth489-*
+- [x] Platform UX #488: Triage/monitor-settings / evidence-chrome / history residual readability · gates depth488-*
+- [x] Platform UX #487: Unlock/API / help-fold / export-status / evidence residual readability · gates depth487-*
+- [x] Platform UX #486: Home next-step / monitor residual / empty-state residual readability · gates depth486-*
+- [x] Platform UX #485: Welcome/status / case-chrome / pipeline-stage residual readability · gates depth485-*
+- [x] Platform UX #484: Case export / monitor-task / history-rules residual readability · gates depth484-*
+- [x] Platform UX #483: Findings filters-queue / live-status / scan-step residual readability · gates depth483-*
+- [x] Platform UX #482: Triage actions / evidence chrome / nav-handoff residual readability · gates depth482-*
+- [x] Platform UX #481: Dashboard actions / findings severity-evidence / package-window residual readability · gates depth481-*
+- [x] Platform UX #480: Welcome/monitor/export-notes / findings-status / settings residual readability · gates depth480-*
+- [x] Platform UX #479: Scan-input auth restore / CLI tips / advanced-heuristics residual readability · gates depth479-*
+- [x] Platform UX #478: Scan-advanced broken copy / intel-inventory / more-actions residual readability · gates depth478-*
+- [x] Platform UX #477: Dashboard/monitor/intel pack / help-chrome residual readability · gates depth477-*
+- [x] Platform UX #476: Full-console / progress-label / reclaim-history residual readability · gates depth476-*
+- [x] Platform UX #475: Pipeline progress / scan-controls advanced fold / pack-scenario residual readability — gates depth475-*
+- [x] Platform UX #474: Export feedback / threat-intel freshness / pack-scenario residual readability — gates depth474-*
+- [x] Platform UX #473: Settings depth-profile / package-intel / history-case / auth residual readability — gates depth473-*
+- [x] Platform UX #472: Inventory hosts / history-compare / chrome-log / scan-result residual readability — gates depth472-*
+- [x] Platform UX #471: Findings triage/evidence / first-open chrome / case residual readability — gates depth471-*
+- [x] Platform UX #470: Monitor/handoff consistency / export-secondary / controls-pack residual readability — gates depth470-*
+- [x] Platform UX #469: Dashboard/export-label / pack-status / evidence / inventory residual readability — gates depth469-*
+- [x] Platform UX #468: Advanced DNS/signing / intel pack / controls-dedup / Local API residual readability — gates depth468-*
+- [x] Platform UX #467: Scan-input / findings status / allowlist-rules / pack residual readability — gates depth467-*
+- [x] Platform UX #466: Settings/scan-result/export-filter/findings-actions residual readability — gates depth466-*
+- [x] Platform UX #465: Dashboard status / findings filters / inventory / pack catalog residual readability — gates depth465-*
+- [x] Platform UX #464: Chrome/log / scan-input / case-context / export residual readability — gates depth464-*
+- [x] Platform UX #463: Scan result / history / secondary export residual readability — gates depth463-*
+- [x] Platform UX #462: Settings API help / advanced scan / export residual readability — gates depth462-*
+- [x] Platform UX #461: Scan controls / advanced help / intel residual readability — gates depth461-*
+- [x] Platform UX #460: Status bar / path / live-scan residual readability — gates depth460-*
+- [x] Platform UX #459: Pack catalog / dashboard / case residual readability — gates depth459-*
+- [x] Platform UX #458: Findings evidence/filters + advanced scan residual readability — gates depth458-*
+- [x] Platform UX #457: Welcome / findings / case-context residual readability — gates depth457-*
+- [x] Platform UX #456: Settings / scan-controls / status residual readability — gates depth456-*
+- [x] Platform UX #455: Pipeline / scan-input / rules residual readability — gates depth455-*
+- [x] Platform UX #454: Findings / history-compare / package residual readability — gates depth454-*
+- [x] Platform UX #453: Case / scan / host residual readability — gates depth453-*
+- [x] Platform UX #452: Dashboard chips / handoff / intel pack residual readability — gates depth452-*
+- [x] Platform UX #451: Field-label / progress residual readability — gates depth451-*
+- [x] Platform UX #450: Status / More-menu residual readability — gates depth450-*
+- [x] Platform UX #449: Jargon expansion residual readability — gates depth449-*
+- [x] Platform UX #448: Dashboard home / filter / nudge residual readability — gates depth448-*
+- [x] Platform UX #447: Evidence badge / handoff / intel residual readability — gates depth447-*
+- [x] Platform UX #446: Cross-surface secondary residual readability — gates depth446-*
+- [x] Platform UX #445: Dashboard / evidence / status residual readability — gates depth445-*
+- [x] Platform UX #444: First-open chrome / scan residual readability — gates depth444-*
+- [x] Platform UX #443: Short-label residual readability — gates depth443-*
+- [x] Platform UX #442: Secondary action / status feedback residual readability — gates depth442-*
+- [x] Platform UX #441: Operator feedback / triage residual readability — gates depth441-*
+- [x] Platform UX #440: Help-fold / secondary residual readability — gates depth440-*
+- [x] Platform UX #439: Advanced scan field / pipeline / API residual readability — gates depth439-*
+- [x] Platform UX #438: Abbreviation / secondary chrome residual readability — gates depth438-*
+- [x] Platform UX #437: Empty-state residual readability — gates depth437-*
+- [x] Platform UX #436: Action verbs / search residual readability — gates depth436-*
+- [x] Platform UX #435: Welcome / status / settings residual readability — gates depth435-*
+- [x] Platform UX #434: Cold-open path bar / step residual readability — gates depth434-*
+- [x] Platform UX #433: Export format / CLI residual readability — gates depth433-*
+- [x] Platform UX #432: First-open More/Tip/chrome residual readability — gates depth432-*
+- [x] Platform UX #431: Findings / inventory / home residual readability — gates depth431-*
+- [x] Platform UX #430: History / monitor chrome residual readability — gates depth430-*
+- [x] Platform UX #429: Case context / nudge / evidence residual readability — gates depth429-*
+- [x] Platform UX #428: Allowlist / custom rules / inventory residual readability — gates depth428-*
+- [x] Platform UX #427: Live scan / chrome / package residual readability — gates depth427-*
+- [x] Platform UX #426: Welcome / API / filter residual readability — gates depth426-*
+- [x] Platform UX #425: History / handoff / path residual readability — gates depth425-*
+- [x] Platform UX #424: Scan start / monitor / hidden-injection residual readability — gates depth424-*
+- [x] Platform UX #423: Export / IOC / hosts residual readability — gates depth423-*
+- [x] Platform UX #422: First-open / nav / pack-status residual readability — gates depth422-*
+- [x] Platform UX #421: Operator status/log residual readability — gates depth421-*
+- [x] Platform UX #420: Package / custom rules / feature-help residual readability — gates depth420-*
+- [x] Platform UX #419: Rules update / welcome / pack-status residual readability — gates depth419-*
+- [x] Platform UX #418: Findings / Scan controls / Home residual readability — gates depth418-*
+- [x] Platform UX #417: Findings triage / evidence / filter residual readability — gates depth417-*
+- [x] Platform UX #416: Settings / Scan auth / Monitor residual readability — gates depth416-*
+- [x] Platform UX #415: Dashboard pipeline / bulk triage / Intel packs residual — gates depth415-*
+- [x] Platform UX #414: Home / Intel / chrome secondary readability — gates depth414-*
+- [x] Platform UX #413: Monitor / Intel / Findings secondary readability — gates depth413-*
+- [x] Platform UX #412: Package / scenario / pipeline secondary readability — gates depth412-*
+- [x] Platform UX #411: History list / compare secondary readability — gates depth411-*
+- [x] Platform UX #410: Findings evidence / queue density readability — gates depth410-*
+- [x] Platform UX #409: Findings triage / filter secondary readability — gates depth409-*
+- [x] Platform UX #408: Scan advanced / scenario fold readability — gates depth408-*
+- [x] Platform UX #407: Intel / Hosts unlock + secondary path readability — gates depth407-*
+- [x] Platform UX #406: Settings / monitor / API secondary path readability — gates depth406-*
+- [x] Platform UX #405: export fail / History handoff readability — gates depth405-*
+- [x] Platform UX #404: export success return-to-① / path-bar readability — gates depth404-*
+- [x] Platform UX #403: first-open walkthrough F1/welcome alignment — gates depth403-*
+- [x] Platform UX #402: post-scan nudge / cold-start path consistency — gates depth402-*
+- [x] Platform UX #370: History/Intel/Settings tip progressive disclosure — gates depth370-*
+
+- [x] Platform UX #369: evidence/scan/settings tip progressive disclosure — gates depth369-*
+
+- [x] Platform UX #368: more education tip progressive disclosure (Tip folds) — gates depth368-*
+
+- [x] Platform UX #367: education tip progressive disclosure (Tip folds) — gates depth367-*
+
+- [x] Platform UX #366: CLI tip progressive disclosure + residual quieter — gates depth366-*
+
+- [x] Platform UX #365: Chrome/Settings/Dashboard residual quieter — gates depth365-*
+
+- [x] Platform UX #364: Scan/Findings/Inventory residual quieter — gates depth364-*
+
+- [x] Platform UX #363: Findings/Intel/History/Dashboard/Scan residual quieter — gates depth363-*
+
+- [x] Platform UX #362: History/Intel/Inventory/Scan residual quieter — gates depth362-*
+
+- [x] Platform UX #361: status/helper residual quieter (dashboard/findings/scan/settings/pipeline) — gates depth361-*
+
+- [x] Platform UX #360: nav/label residual quieter (② Find · Hosts · Home · Allow · Base · scenario tips) — gates depth360-*
+
+- [x] Welcome is one line ①→②→③ + primary **① Start Scan** (Full console / Skip secondary) — `app_shell.rs` `show_welcome_wizard`
+- [x] Welcome offers 中文/English before Start; language remembered in gui-prefs (v3 #180)
+- [x] After dismiss: Scan page shows authorize → URL → Scan only (More options **hidden** on pure cold; returns after first scan) — `scan.rs` + `scan_controls.rs` (v3 #192)
+- [x] Scan step rail **1 Auth → 2 URL → 3 Scan** + URL autofocus after auth (v3 #173)
+- [x] Cold-start single-step focus: only current step prominent (v3 #182)
+- [x] Pure cold first-open: More options chrome fully hidden until after first scan/error (v3 #192)
+- [x] First-open chrome quieting: sidebar/status emphasize only ① until unlock (v3 #183)
+- [x] Home/Findings empty cold: single ① Go to Scan CTA; no History/F1 noise (v3 #184)
+- [x] Home ③ exported uses shared calm success row; Settings Daily ②/③ relevance-gated (v3 #197)
+- [x] Settings cold: only ① Go to Scan primary; more settings folded (v3 #185)
+- [x] History/Hosts cold empty: single ① CTA; no import/monitor noise (v3 #186)
+- [x] Intel cold: only ① Go to Scan; rule tools folded advanced (v3 #187)
+- [x] Welcome “only ① now” + Settings cold folds jump/log (v3 #188 hand-feel re-audit)
+- [x] During scan: calm live progress card (pages/queue/elapsed; no peel jargon) (v3 #175)
+- [x] Scan validation/failure shows recovery card: Retry / Edit URL / Dismiss (v3 #177)
+- [x] Sidebar primary: Home · ① Scan · ② Findings; others under **More tools** — `chrome.rs`
+- [x] Progressive unlock: Hosts/Rules/History after first scan/case; Settings always (v3 #172)
+- [x] Status bar shows clickable **① → ② → ③**; no Open pill / API:-- / Mon before work — `chrome.rs` + `chrome_path.rs`
+- [x] F1 shows short daily three-step map (not full SOC manual) — `api_ops.rs` `open_shortcuts_help`
+- [x] Log panel optional/quiet in simple: short ring + Copy recent (v3 #181)
+
+## ① Scan
+- [x] Authorization checkbox is obvious before first scan — accent stroke + `scan_focus_auth` (`scan.rs`)
+- [x] After scan, **one** next-step card (nudge): ② Findings or ③ Export — `scan_nudge.rs`
+- [x] No duplicate heading + case strip + summary + green banner while nudge open — `scan.rs` quiet path under `post_scan_nudge`
+- [x] Suspicious preview optional / closed under active nudge — `scan.rs` preview gated by open + nudge
+
+## ② Findings
+- [x] Open filter default when open>0 — `findings.rs` auto-set `finding_status_filter`
+- [x] Thin Open/All strip; search under More filters — `findings_filters.rs`
+- [x] Sticky bar prioritizes F/B/S; reopen/copy secondary — `findings_evidence.rs` simple triage bar
+- [x] Findings progress bar + remaining open count while triaging (v3 #174)
+- [x] open=0 leads with **③ Export** handoff — `findings.rs` export card + path/copy
+- [x] Clean scan (0 findings) shows ① Clean · ③ archive card (not empty onboarding) (v3 #178)
+- [x] Clean scan auto-jumps to Findings completion card when jump pref on (v3 #179)
+- [x] Case strip on Findings is provenance-only (no competing export CTA) — `case_context.rs` Findings surface
+
+## ③ Export / handoff
+- [x] Ctrl+Shift+E works; success shows path + copy — `chrome_shortcuts.rs` + `exports.rs` + Findings success UI
+- [x] Export success offers **Open folder** (OS reveal) next to Copy path (v3 #176)
+- [x] Guided simple export success: primary ① Scan next + Open folder; Copy path under More (v3 #195)
+- [x] History Open → Findings; handoff card ②/③ language — `history.rs` simple **② Open**
+- [x] History ③ handoff calm export row + relevance-gated next step; Intel tools always folded in simple (v3 #198)
+- [x] Post-export: status Open pill hidden; Scan strip shared export success + History under More (v3 #199)
+- [x] Findings/Home: residual History under More fold (v3 #200)
+- [x] Post-scan nudge: one strong next CTA by open/clean state (v3 #201)
+- [x] Findings simple triage: F/B/S primary; reopen/copy under More (v3 #202)
+- [x] Findings/Inventory empty: History under More after first case (v3 #203)
+- [x] Monitor handoff/scan error: single strong CTA; History under More (v3 #204)
+- [x] Hosts simple: Allow under More; monitor posture one primary CTA (v3 #205)
+- [x] Settings monitor: Add job primary; refresh/tick under More; History delete folded (v3 #206)
+- [x] Settings Daily path: one strong CTA by state; History refresh under More; Home History KPI count-only (v3 #207)
+- [x] Export success: only ① strong; Open folder under More; Intel cold no strip ①; Hosts simple no toolbar ② (v3 #208)
+- [x] Findings/Home ③ handoff: only export strong; rescan/History under More; History handoff alternate folded (v3 #209)
+- [x] Home open: only ② strong; History handoff .blcase under More; empty-state primary strong; Hosts CSV folded (v3 #210)
+- [x] Scan strip clean: ① primary; status-bar active step strong; simple log copy/clear under More (v3 #211)
+- [x] Post-scan nudge secondary under More; Scan rail active-only strong; F/B/S size 15; API probe folded (v3 #212)
+- [x] Scan failure: Retry only; History open size 15 when open>0; simple profile fold; Hosts Clear gated (v3 #213)
+- [x] Intel skip: only ① strong; monitor auth CTA when unauthorized; welcome Full/Skip under More (v3 #214)
+- [x] History export ② under More; Findings Clear gated; Scan Change auth under More; Add job size 15 (v3 #215)
+- [x] Scan More profile fold; cold hide sidebar ?; open=0 pill Export ready (v3 #216)
+- [x] Settings Daily path: ②/③ only strong; ① under More; Appearance jump always folded; open=0 no Export-ready pill (v3 #217)
+- [x] Settings one recovery More (rescan·Home·help); Appearance only Guided simple inline; History open strong only open>0 + ··· delete (v3 #218)
+- [x] Hosts Allow ···; History refresh/handoff ② ···; log copy/clear ···; Hosts ② size 15 (v3 #219)
+- [x] Findings/Home/Scan strip/nudge secondary handoff via ··· menus (v3 #220)
+- [x] Export success/History handoff/scan fail/Intel/API/Hosts CSV secondaries via ··· (v3 #221)
+- [x] Welcome full/skip ···; Scan change auth ···; Hosts empty History ···; Settings profile menu; History monitor filter ··· (v3 #222)
+- [x] Findings reopen/copy ···; Home monitor ops ···; Settings recovery/monitor tick ···; Hosts bulk ··· (v3 #223)
+- [x] History handoff formats/case pack ···; Scan profile Change…; History case compare ··· (v3 #224)
+- [x] Intel monitor/pack secondaries ···; Scan details ···; History cold import ··· (v3 #225)
+- [x] Full-console multi-export walls: SARIF primary + formats/IOC/History ··· (v3 #226)
+- [x] Full-console next-actions/nudge/bulk/host-row ··· residual (v3 #227)
+- [x] History/Findings empty/Intel/Scan/Chrome ··· residual (v3 #228)
+- [x] Hosts empty/Settings monitor/Intel handoff/History CLI ··· residual (v3 #229)
+- [x] Findings full triage/Settings profile/Scan clean/Dashboard/Hosts export ··· residual (v3 #230)
+- [x] Settings API/Appearance/Scan preview/Dashboard packs/advanced toggle ··· residual (v3 #231)
+- [x] History row/Intel strip/Findings reclaim/Dashboard monitor ··· residual (v3 #232)
+- [x] Dialog toolbars/pack catalog/History compare ··· residual (v3 #233)
+- [x] Scan advanced multi-card collapse (topics default closed) · residual (v3 #234)
+- [x] Findings full filters + Settings more-cards collapse · residual (v3 #235)
+- [x] Dashboard priority/export + Inventory posture collapse · residual (v3 #236)
+- [x] History library/import + Intel packs/ops collapse · residual (v3 #237)
+- [x] Findings evidence density/timeline + Scan readiness collapse · residual (v3 #238)
+- [x] Post-scan nudge/failure fold + package secondary folds · residual (v3 #239)
+- [x] Welcome language fold + sidebar shortcuts + Settings language collapse · residual (v3 #240)
+- [x] Full status-bar idle chrome quieting · residual (v3 #241)
+- [x] Full log panel Copy/Clear under ··· residual calm (v3 #242)
+- [x] History case-pack Import + Intel package pop-out under ··· residual (v3 #243)
+- [x] Intel pack secondary (Dashboard/SEO) under ··· + CLI tips fold · residual (v3 #244)
+- [x] Findings full Status collapse + Settings Safety nested collapse · residual (v3 #245)
+- [x] History full handoff SARIF-first + case pack / CLI folds · residual (v3 #246)
+- [x] Findings keyboard tips fold + Inventory allow notes + History compare CLI fold · residual (v3 #247)
+- [x] Intel/pack/scan/filters CLI tip folds · residual (v3 #248)
+- [x] Findings handoff/export tips + Scan advanced intro + evidence/settings log folds · residual (v3 #249)
+- [x] Scan Advanced CLI folds + Scan Tab notes + Intel overview/scenario folds · residual (v3 #250)
+- [x] Findings filters / case context / Settings / timeline / export tips folds · residual (v3 #251)
+- [x] History handoff / triage / Findings export / Inventory / Settings language folds · residual (v3 #252)
+- [x] Scan depth/auth notes + Findings evidence tips + History monitor/compare folds · residual (v3 #253)
+- [x] Monitor / History handoff / Intel cold / Inventory / Scan recovery tips folds · residual (v3 #254)
+- [x] Home path / full-console unlock / Findings open=0 / Scan unlocked / Welcome detail folds · residual (v3 #255)
+- [x] Settings shortcuts / case binding / Dashboard queue / F1 full-help / Findings empty how-to folds · residual (v3 #256)
+- [x] History list / Settings density / Dashboard empty queue / Findings first tip / Scan expert notes folds · residual (v3 #257)
+- [x] Settings safety/profile/API/monitor nested notes + Scan advanced topic map fold · residual (v3 #258)
+- [x] Findings empty dead-code cleanup + Settings monitor help fold · residual (v3 #259)
+- [x] Dashboard pack path fold + Settings Appearance indent polish · residual (v3 #260)
+- [x] Settings More-settings map fold + Safety card indent polish · residual (v3 #261)
+- [x] Cold-start helper folds + Settings profile/API/monitor primary-first · residual (v3 #262)
+- [x] History handoff/compare primary-first + Intel pack notes fold · residual (v3 #263)
+- [x] History import primary-first + Findings filter notes after controls · residual (v3 #264)
+- [x] Case context export primary-first + Scan advanced notes after topics · residual (v3 #265)
+- [x] History list / Intel overview / Dashboard queue / Inventory host notes after controls · residual (v3 #266)
+- [x] Settings more-map after cards + Intel scenario notes after actions + Dashboard monitor notes after jobs · residual (v3 #267)
+- [x] Findings export tip after ③ + Scan pack notes after fields + Inventory posture notes after toolbar + Timeline notes after steps · residual (v3 #268)
+- [x] Scan step notes after controls + Findings filter notes after advanced + History monitor tip after row + Intel overview notes after panels · residual (v3 #269)
+- [x] Home CTA before recipe + Dashboard monitor notes after primary + Case binding notes after export + empty_state CTA-first · residual (v3 #270)
+- [x] Settings daily CTA first + Intel cold CTA first + Scan nudge CTA before status + Export success CTA first · residual (v3 #271)
+- [x] Welcome CTA first + Findings clean CTA first + Home clean/export-fail CTA first + Scan failure Retry first · residual (v3 #272)
+- [x] Findings/History export-fail Retry first + Home open CTA before posture + Inventory host actions before samples · residual (v3 #273)
+- [x] Findings empty shorter + allowlist path fold + quieter monitor/export hovers + scenario tip shorter + evidence CLI under fold · residual (v3 #281)
+- [x] Scan empty quieter + clean muted + Intel monitor fold closed CTA-first + History/Inventory empty shorter + case notes shorter · residual (v3 #280)
+- [x] Home empty quieter + fill-posture fold + clean status fold + package Update-first + simple empty bodies shorter · residual (v3 #279)
+- [x] Home state-aware header + Settings warm map fold + post-scan status fold + clean handoff fold + empty log quieter · residual (v3 #278)
+- [x] Settings/Intel cold notes fold + empty_state multi-body fold + Scan case strip CTA first · residual (v3 #277)
+- [x] Home recipe under fold + sidebar scan quiet + Findings density fold + Scan header quieter · residual (v3 #276)
+- [x] Welcome recipe under fold + live scan metrics under fold + scenario chips first + simple recommendation muted · residual (v3 #275)
+- [x] History handoff case-id after CTAs + Inventory metrics after actions + Home scanning muted + cold subtitles quieter · residual (v3 #274)
+- [x] Hosts page secondary: red border → ②; bulk/export under More — `inventory.rs`
+- [x] Hosts simple: provenance-only strip; ② toolbar only when open hosts; Allow demoted (v3 #196)
+
+## Optional surfaces
+- [x] Status/helper residual quieter (v3 #359)
+- [x] Findings/Dashboard/Settings residual quieter (v3 #358)
+- [x] Export/Inventory/Intel residual quieter (v3 #357)
+- [x] Findings/Dashboard/Chrome residual quieter (v3 #356)
+- [x] Settings/Intel/History residual quieter (v3 #355)
+- [x] Dashboard/Scan/Package residual quieter (v3 #354)
+- [x] Case/Intel/History residual quieter (v3 #353)
+- [x] Scan/History/Findings residual quieter (v3 #352)
+- [x] Dashboard/Inventory/Settings residual quieter (v3 #351)
+- [x] Export/Scan/Findings residual quieter (v3 #350)
+- [x] Settings/History/allowlist residual quieter (v3 #349)
+- [x] History handoff + Export/empty residual quieter (v3 #348)
+- [x] Dashboard posture + Export/monitor residual quieter (v3 #347)
+- [x] Chrome/log + Findings triage residual quieter (v3 #346)
+- [x] Optional-header strip + residual quieter (v3 #345)
+- [x] Findings/export + Scan controls residual quieter (v3 #344)
+- [x] Settings/package + Findings/welcome residual quieter (v3 #343)
+- [x] Home/export + Scan advanced residual quieter (v3 #342)
+- [x] Scan input/recovery + Findings/Intel residual quieter (v3 #341)
+- [x] Dashboard/export + Scan advanced residual quieter (v3 #340)
+- [x] Scan controls/advanced + Settings/Intel residual quieter (v3 #339)
+- [x] Scan advanced/controls + Settings/history residual quieter (v3 #338)
+- [x] scan_advanced baseline/DNS + status residual quieter (v3 #337)
+- [x] Scan input auth + Settings/monitor residual quieter (v3 #336)
+- [x] Findings/Inventory empty + scan_advanced residual quieter (v3 #335)
+- [x] Chrome/export + scan_advanced residual quieter (v3 #334)
+- [x] Settings shortcuts + post-scan/chrome residual quieter (v3 #333)
+- [x] History/case + Scan auth residual quieter (v3 #332)
+- [x] Home/status + scan_advanced residual quieter (v3 #331)
+- [x] Scan advanced/Settings + nudge/export residual quieter (v3 #330)
+- [x] Dashboard/History/Findings residual quieter (v3 #329)
+- [x] Settings API/monitor + package/scan residual quieter (v3 #328)
+- [x] Scan controls + Settings API/monitor residual quieter (v3 #327)
+- [x] Scan advanced help + auth/CLI residual quieter (v3 #326)
+- [x] Auth/CLI + Findings/History residual quieter (v3 #325)
+- [x] Welcome/status + mid-long residual quieter (v3 #324)
+- [x] Chrome status + mid-long residual quieter (v3 #323)
+- [x] Mid-long residual + empty_state quieter (v3 #322)
+- [x] Display nav + mid-long residual quieter (v3 #321)
+- [x] F1 shortcuts + rules/handoff residual quieter (v3 #320)
+- [x] API/monitor + History tools + Scan auth residual quieter (v3 #319)
+- [x] Settings/Intel + Findings filters residual quieter (v3 #318)
+- [x] Welcome/empty Findings + residual page tips quieter (v3 #317)
+- [x] Exports/case/pack/pipeline residual quieter (v3 #316)
+- [x] Dashboard/Home + chrome status residual quieter (v3 #315)
+- [x] Scan path/advanced + History residual quieter (v3 #314)
+- [x] Settings/Intel/Findings residual quieter (v3 #313)
+- [x] Inventory host-list/bulk + Dashboard open-queue quieter (v3 #312)
+- [x] Inventory posture + Dashboard monitor/More quieter (v3 #311)
+- [x] Settings More settings unify + History import/library quieter (v3 #310)
+- [x] Scan readiness quieter + Intel tools/packs titles (v3 #309)
+- [x] Scan expert/advanced quieter + Findings triaged list rename (v3 #308)
+- [x] Dashboard packs single fold + History note handoff quieter (v3 #307)
+- [x] Dashboard ③ export promote + pack path + cold chrome quieter (v3 #306)
+- [x] Welcome first-open + empty_state single helper + Findings triage path flat (v3 #305)
+- [x] Scan path/history/filter/export + Offline CLI flat (v3 #304)
+- [x] Intel rule/pack/scenario + Dashboard no-report/fill-posture flat (v3 #303)
+- [x] History list/handoff + Findings export + Inventory priority/export flat (v3 #302)
+- [x] Settings appearance/API/monitor + Findings triage/reading/keyboard flat (v3 #301)
+- [x] Home path/triage/export + Findings how-to + Settings daily-path flat (v3 #300)
+- [x] Scan Advanced CLI/pack/signature/map notes flat after controls (v3 #299)
+- [x] Dashboard monitor tips flat; Intel CLI/overview helpers; Home export-fail quieter (v3 #298)
+- [x] Settings safety/profile nested notes flat; Dashboard pack tip after catalog; Export next-step shorter (v3 #297)
+- [x] Findings filters nested notes flat; scan failure tip short; dashboard queue quieter (v3 #296)
+- [x] History list notes shorter; pipeline live tip flat; chrome shortcuts one-liner (v3 #295)
+- [x] Settings appearance nested notes flattened; more-settings map short helper (v3 #294)
+- [x] History import tip no nested fold; Scan more-options notes single after Load IR (v3 #293)
+- [x] Inventory host-priority single after rows; export notes aligned; Intel scenario notes single fold (v3 #292)
+- [x] Findings export notes single after ③; Dashboard export handoff controls-first; filters export quieter (v3 #291)
+- [x] Case notes single fold; History handoff education single; Scan full notes single fold (v3 #290)
+- [x] Settings monitor notes single fold after Add job; Findings empty how-to+keys merged (v3 #289)
+- [x] CLI `gui --help` is calm daily path (no residual changelog wall); Scan Pack notes single fold (v3 #288)
+- [x] F1 simple help is daily path only (no changelog wall); handoff/import notes merged (v3 #287)
+- [x] Settings safety shorter; readiness/advanced pack tips quieter; compare notes merged (v3 #286)
+- [x] Home full empty shorter; offline CLI wall trimmed; quieter nudge/handoff (v3 #285)
+- [x] Full empty SOC maps shorter; quieter Scan/Findings headers; Intel scenario CLI merged (v3 #284)
+- [x] Intel monitor notes folded; live-scan tip folded; Findings empty how-to merged (v3 #283)
+- [x] Custom rules path chrome folded; History case-pack controls-first; export notes shorter (v3 #282)
+- [x] Rules (Intel): top **① Go to Scan** skip strip; not required for daily IR — `intel.rs`
+- [x] Settings: Daily path CTAs only; More settings (optional) folded — `settings.rs`
+- [x] Inventory empty → ① Scan; list calm when clean — `inventory.rs`
+
+## Full console (optional check)
+- [x] Settings → turn off Guided simple restores SOC density — `settings.rs` `ui_simple` toggle
+- [x] Scan rule-library tools sit under collapsed **More tools (rules / allowlist)** — `scan.rs` (#167)
+- [x] Sidebar language/log under collapsed **Display** (`L` still toggles log) — `chrome.rs` (#167)
+- [x] F1 full map is short daily loop + keys (not a multi-page SOC manual) — `api_ops.rs` (#167)
+- [x] History full empty is short; import under fold; CLI not primary chrome — `history.rs` (#168)
+- [x] Intel full shows ① Go to Scan skip strip; monitor under More fold — `intel.rs` (#168)
+- [x] Dashboard full KPIs stay quiet when idle; packs/pipeline under More fold — `dashboard*.rs` (#169)
+- [x] Settings full keeps safety/API/monitor under More settings (optional) — `settings.rs` (#169)
+- [x] Inventory full uses thin search toolbar; bulk/export under More fold — `inventory.rs` (#170)
+
+## Prefs defaults (cold start)
+| Pref | Default | File |
+|------|---------|------|
+| `ui_simple` | `true` | `gui_prefs.rs` |
+| `show_log_panel` | `false` | `gui_prefs.rs` |
+| `post_scan_jump_findings` | `true` | `gui_prefs.rs` |
+| `welcome_seen` | `false` | `gui_prefs.rs` |
+
+## Gate recipe (slice)
+```
+cargo check --offline
+cargo test --offline contracts:: -- --test-threads=1
+cargo test --offline catalog_ -- --test-threads=1
+cargo test --offline monitor_case_note -- --test-threads=1
+pwsh -NoProfile -File scripts/check-file-sizes.ps1
+cargo build --offline
+pwsh -NoProfile -File scripts/offline-pack-smoke.ps1 -SkipMultiStack
+```
+
+Waterline note: Platform UX residual calm through #605 (monitor Active/Tasks); earlier #127-#359 closed (incl. Settings more-map / Intel scenario / Dashboard monitor notes-after-controls #267). Live desktop walkthrough still valuable but not blocking for progressive-disclosure correctness.

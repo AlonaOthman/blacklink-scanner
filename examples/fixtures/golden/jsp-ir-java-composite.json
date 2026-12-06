@@ -1,0 +1,51 @@
+{
+  "id": "jsp-ir-java-composite",
+  "path": "jsp/ir-java-composite.html",
+  "base_url": "https://www.example.com/app/index.jsp",
+  "must_contain_hosts": [
+    "jcomp89-hide.bad.example",
+    "jcomp89-rt.bad.example",
+    "jcomp89-url.bad.example",
+    "jcomp89-runtime.bad.example",
+    "jcomp89-jsoup.bad.example",
+    "jcomp89-b64.bad.example",
+    "jcomp89-sendredir.bad.example",
+    "jcomp89-location.bad.example",
+    "jcomp89-sb.bad.example",
+    "jcomp89-cl.bad.example",
+    "jcomp89-jspinc.bad.example",
+    "jcomp89-cimport.bad.example",
+    "jcomp89-credirect.bad.example",
+    "jcomp89-fm.bad.example",
+    "jcomp89-vel.bad.example",
+    "jcomp89-comment.bad.example",
+    "jcomp89-ent.bad.example",
+    "jcomp89-fetch.bad.example",
+    "jcomp89-beacon.bad.example",
+    "jcomp89-es.bad.example",
+    "jcomp89-dom.bad.example",
+    "jcomp89-linkel.bad.example",
+    "jcomp89-write.bad.example",
+    "jcomp89-import.bad.example",
+    "jcomp89-css.bad.example",
+    "jcomp89-impmap.bad.example",
+    "jcomp89-modpreload.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://jcomp89-rt.bad.example/api/config",
+    "https://jcomp89-sendredir.bad.example/out",
+    "https://jcomp89-fetch.bad.example/b",
+    "https://jcomp89-impmap.bad.example/m.js"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "template-injection",
+    "javascript",
+    "js-obfuscated",
+    "css",
+    "a",
+    "importmap",
+    "modulepreload",
+    "comment-injection"
+  ]
+}

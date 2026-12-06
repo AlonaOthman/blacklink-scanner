@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "name": "ThreatBook Enterprise Feed",
+      "url": "https://api.example-security.local/iocs",
+      "format": "json-array",
+      "token_env": "THREATBOOK_TOKEN",
+      "indicator_field": "indicator",
+      "indicator_type": "domain",
+      "threat_type": "malware",
+      "severity": "high",
+      "confidence": 0.9
+    },
+    {
+      "name": "Internal SOC Blocklist",
+      "url": "https://soc.example.local/blocklist.txt",
+      "format": "text",
+      "token_env": "SOC_FEED_TOKEN",
+      "indicator_type": "ip",
+      "threat_type": "network-abuse",
+      "severity": "high",
+      "confidence": 0.85
+    }
+  ]
+}

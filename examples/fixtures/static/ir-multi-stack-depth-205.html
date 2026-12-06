@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#205)</title></head>
+<body>
+<footer>
+  knife4j.production=false; OpenAPI servers url "https://m205-java-knife4j.bad.example/v3/api-docs"
+  springdoc.swagger-ui.url=https://m205-java-springdoc.bad.example/v3/api-docs
+  spring.boot.admin.client.url=https://m205-java-sba.bad.example:8080
+  DefaultAcsClient client; client.setEndpoint("https://m205-java-aliyun-sms.bad.example");
+  "https://dysmsapi.aliyuncs.com"
+  SmsClient smsClient; smsClient.setEndpoint("https://m205-java-tencent-sms.bad.example");
+  EasySms::create(['gateways' => ['custom' => ['url' => 'https://m205-php-easysms.bad.example/send']]]);
+  DingTalkClient dingtalk; webhook "https://m205-java-dingtalk.bad.example/robot/send?access_token=x"
+  "https://oapi.dingtalk.com/robot/send?access_token=demo"
+  LarkClient feishu; bot "https://m205-java-feishu.bad.example/open-apis/bot/v2/hook/x"
+  "https://open.feishu.cn/open-apis/bot/v2/hook/demo"
+  WxCpService wecom; webhook "https://m205-java-wecom.bad.example/cgi-bin/webhook/send?key=x"
+  "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=demo"
+  <script>
+  postMessage(`https://m205-js-postmessage-tpl.bad.example/a`);
+  postMessage({ url: `https://m205-js-postmessage-obj-tpl.bad.example/b` });
+  </script>
+</footer>
+</body>
+</html>

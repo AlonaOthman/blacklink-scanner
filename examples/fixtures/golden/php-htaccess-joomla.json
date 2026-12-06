@@ -1,0 +1,17 @@
+{
+  "id": "php-htaccess-joomla",
+  "path": "php/htaccess-joomla.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-rewrite.bad.example",
+    "php-redirect.bad.example",
+    "php-redmatch.bad.example",
+    "php-nginx.bad.example",
+    "php-juri.bad.example",
+    "php-jhttp.bad.example",
+    "php-jfactory.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

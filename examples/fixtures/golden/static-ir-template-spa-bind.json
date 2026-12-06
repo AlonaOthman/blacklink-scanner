@@ -1,0 +1,14 @@
+{
+  "id": "static-ir-template-spa-bind",
+  "path": "static/ir-template-spa-bind.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "tpl82-thyme.bad.example",
+    "tpl82-vue.bad.example",
+    "tpl82-ng.bad.example"
+  ],
+  "must_source_tags_any": [
+    "template-injection",
+    "a"
+  ]
+}

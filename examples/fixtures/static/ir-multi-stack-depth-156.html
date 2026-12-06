@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#156)</title></head>
+<body>
+<footer>
+  <?php
+  $dom = str_get_html("https://m156-php-str-get-html.bad.example/page");
+  ?>
+  // Java AWT Toolkit leftover
+  Toolkit.getDefaultToolkit().createImage("https://m156-java-createimage.bad.example/p.png");
+  // .NET Process.Start leftover
+  Process.Start("https://m156-dotnet-process-start.bad.example/open");
+  Process.Start(new ProcessStartInfo("https://m156-dotnet-process-startinfo.bad.example/o"));
+  <script>
+  importScripts(`https://m156-js-importscripts-tpl.bad.example/sw.js`);
+  new Worker(`https://m156-js-worker-tpl.bad.example/w.js`);
+  </script>
+</footer>
+</body>
+</html>

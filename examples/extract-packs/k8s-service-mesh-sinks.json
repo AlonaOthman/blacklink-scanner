@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "k8s-service-mesh-sinks",
+  "description": "Defensive absolute-URL peels for Kubernetes control-plane / service-mesh / ingress admin UIs (dashboard, Argo, Istio, Linkerd, Traefik, APISIX). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "k8s-dashboard-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|src|action)\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/api/v1/namespaces|/api/v1/pods|/kubernetes-dashboard|/dashboard/#)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "argo-cd-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/api/v1/applications|/api/v1/session|/argo(?:cd)?|/applications\\?)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "istio-kiali-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/kiali|/api/namespaces/istio|/jaeger|/grafana/d/istio)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "linkerd-viz-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/linkerd|/api/v1/namespaces/linkerd|/viz/)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "ingress-controller-ui",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/dashboard/#/ingress|/traefik|/apisix|/kong/|/nginx-ingress)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "helm-harbor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/harbor|/chartmuseum|/api/chartrepo|/helm)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "json-k8s-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](?:cluster_url|kube_api|k8s_api|dashboard_url|mesh_url)[\\\"']\\s*:\\s*[\\\"'](https?://[^\\\"']{8,400})[\\\"']"
+    },
+    {
+      "id": "iframe-k8s-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/kubernetes|/dashboard|/k9s|/lens)[^\\\"']*)[\\\"']"
+    }
+  ]
+}

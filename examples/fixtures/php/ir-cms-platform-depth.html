@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><title>CMS multi-platform IR depth (#78)</title></head>
+<body>
+<?php
+// Magento / Laminas
+$client = new \Laminas\Http\Client();
+$client->setUri("https://cms78-laminas.bad.example/l");
+ObjectManager::get("https://cms78-om.bad.example/o");
+Mage::getModel("core/x")->load("https://cms78-mage.bad.example/m");
+// ThinkPHP
+\think\facade\Http::get("https://cms78-tp.bad.example/t");
+$this->redirect("https://cms78-redir.bad.example/r");
+// PrestaShop
+Tools::redirect("https://cms78-ps.bad.example/p");
+// Woo / WP remote
+wp_remote_get("https://cms78-woo.bad.example/w");
+?>
+<script>
+Shopify.loadScript("https://cms78-shop.bad.example/s.js");
+</script>
+</body></html>

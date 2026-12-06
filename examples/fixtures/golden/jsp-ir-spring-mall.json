@@ -1,0 +1,30 @@
+{
+  "id": "jsp-ir-spring-mall",
+  "path": "jsp/ir-spring-mall.html",
+  "base_url": "https://www.example.com/mall/index.jsp",
+  "must_contain_hosts": [
+    "spring-rt-get.bad.example",
+    "spring-rt-ex.bad.example",
+    "spring-wc-create.bad.example",
+    "spring-wc-uri.bad.example",
+    "spring-okhttp.bad.example",
+    "spring-feign.bad.example",
+    "spring-httpclient.bad.example",
+    "spring-mav.bad.example",
+    "spring-sendredir.bad.example",
+    "spring-location.bad.example",
+    "spring-fetch.bad.example",
+    "spring-import.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://spring-rt-get.bad.example/api/config",
+    "https://spring-okhttp.bad.example/sku",
+    "https://spring-mav.bad.example/promo"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-chunk"
+  ]
+}

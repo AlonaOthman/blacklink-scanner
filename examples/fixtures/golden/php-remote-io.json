@@ -1,0 +1,38 @@
+{
+  "id": "php-remote-io",
+  "path": "php/remote-io.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-fopen.bad.example",
+    "php-readfile.bad.example",
+    "php-file.bad.example",
+    "php-fsock.bad.example",
+    "php-curlopt.bad.example",
+    "php-hex.bad.example",
+    "php-pack.bad.example",
+    "php-gzunc.bad.example",
+    "php-jq.bad.example",
+    "php-ajax.bad.example",
+    "php-axios.bad.example",
+    "php-dynscript.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-fopen.bad.example/p.php",
+    "https://php-readfile.bad.example/r.txt",
+    "https://php-file.bad.example/list.txt",
+    "https://php-fsock.bad.example/",
+    "https://php-curlopt.bad.example/c",
+    "https://php-hex.bad.example/h",
+    "https://php-pack.bad.example/p",
+    "https://php-gzunc.bad.example/g",
+    "https://php-jq.bad.example/j",
+    "https://php-ajax.bad.example/a",
+    "https://php-axios.bad.example/x",
+    "https://php-dynscript.bad.example/s.js"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

@@ -1,0 +1,22 @@
+批量分诊案件中的 findings
+
+用法:
+  blacklink-scanner case bulk-triage <CASE_ID> --status <STATUS> [选项]
+
+选项:
+  --status <STATUS>       open|confirmed|false_positive|suppressed（别名 fp/c/s/o）
+  --note <TEXT>           写入分析师备注
+  --only-status <STATUS>  仅匹配当前状态
+  --contains <TEXT>       域名/规则/指纹/类型包含过滤
+  --hidden-only           仅包含至少一处隐藏出现位置的发现
+  --injection-only        仅包含注入/混淆来源的发现
+  --min-severity <SEV>    最低严重级别 low|medium|high|critical
+  --from-file <PATH>      每行一个指纹或域名（# 注释）
+  --fp <SELECTOR>         显式选择器（可重复）
+
+资源与延迟（GUI 对齐；详见 features / case）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存
+
+示例:
+  blacklink-scanner case bulk-triage CASE123 --status fp --only-status open
+  blacklink-scanner case bulk-triage CASE123 --status confirmed --from-file fps.txt
+  blacklink-scanner case bulk-triage CASE123 --status confirmed --min-severity high --hidden-only

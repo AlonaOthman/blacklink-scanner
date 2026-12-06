@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#134)</title></head>
+<body>
+<footer>
+  <?php
+  Http::stubUrl("https://m134-stuburl.bad.example/s");
+  ?>
+  // Java leftover (kong.unirest)
+  Unirest.get("https://m134-unirest-get.bad.example/g");
+  Unirest.post("https://m134-unirest-post.bad.example/p");
+  // .NET leftover
+  await client.GetJsonAsync("https://m134-getjson.bad.example/j");
+  await client.PostJsonAsync("https://m134-postjson.bad.example/o", body);
+  <script>
+  navigator.serviceWorker.register("https://m134-swreg.bad.example/sw.js");
+  import.meta.url = "https://m134-importmeta.bad.example/m";
+  </script>
+</footer>
+</body>
+</html>

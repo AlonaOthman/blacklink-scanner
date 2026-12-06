@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "web-compromise-sinks",
+  "description": "Defensive absolute-URL peels for common web compromise carriers (SEO inject, hidden iframe, redirect hooks, fake CDN). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "hidden-iframe-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "js-location-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:location\\.(?:href|replace|assign)\\s*=\\s*|window\\.open\\s*\\(\\s*)[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "meta-refresh-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)http-equiv\\s*=\\s*[\"']refresh[\"'][^>]+content\\s*=\\s*[\"'][^\"']*url\\s*=\\s*(https?://[^\"'\\s;>]{8,400})"
+    },
+    {
+      "id": "script-src-external",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<script[^>]+src\\s*=\\s*[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "link-prefetch-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<link[^>]+href\\s*=\\s*[\"'](https?://[^\"']{8,400})[\"'][^>]+rel\\s*=\\s*[\"'](?:dns-prefetch|preconnect|prefetch)[\"']"
+    },
+    {
+      "id": "json-cdn-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\"'](?:cdn|static|assets|beacon|track|pixel|collect)[\"']\\s*:\\s*[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "php-remote-include",
+      "source_tag": "server-injection",
+      "pattern": "(?i)(?:curl_exec|file_get_contents|fopen|include|require)(?:\\s*\\(|\\s+)[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "wp-option-siteurl",
+      "source_tag": "cms-injection",
+      "pattern": "(?i)(?:siteurl|home|upload_url_path)\\s*[=:]\\s*[\"'](https?://[^\"']{8,400})[\"']"
+    }
+  ]
+}

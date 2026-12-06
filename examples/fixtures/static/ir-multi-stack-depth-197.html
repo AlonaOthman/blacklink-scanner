@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#197)</title></head>
+<body>
+<footer>
+  new Predis\Client("redis://m197-php-predis.bad.example:6379/0");
+  $redis = new Redis(); $redis->connect("rediss://m197-php-redis-connect.bad.example:6380");
+  Redis::connect("redis://m197-php-redis-static.bad.example:6379");
+  new Jedis("redis://m197-java-jedis.bad.example:6379");
+  RedisURI.create("redis://m197-java-redisuri.bad.example:6379");
+  RedisClient.create("redis://m197-java-lettuce.bad.example:6379");
+  RestClient.builder(HttpHost.create("https://m197-java-es-rest.bad.example:9200"));
+  new RestHighLevelClient(RestClient.builder(HttpHost.create("https://m197-java-es-hlc.bad.example:9200")));
+  CqlSession.builder().withCloudSecureConnectBundle(new URL("https://m197-java-cassandra.bad.example/secure.zip"));
+  new SolrClient("https://m197-php-solr.bad.example/solr/core");
+  redis-cli -u redis://m197-native-redis-cli.bad.example:6379/0
+  Cluster.connect("couchbase://m197-java-couchbase.bad.example");
+  $m = new Memcached(); $m->addServer("tcp://m197-php-memcached.bad.example:11211");
+  <script>
+  import.meta.resolve(`https://m197-js-import-meta-resolve-tpl.bad.example/a.js`);
+  URL.parse(`https://m197-js-url-parse-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

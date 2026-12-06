@@ -1,0 +1,76 @@
+扫描目标 URL
+
+用法:
+  blacklink-scanner scan [选项] <URL>
+
+选项:
+  -d, --depth <N>               最大爬取深度，默认 5
+  -c, --concurrency <N>         并发数，默认 20
+  -t, --timeout <SEC>           单页请求超时秒数，默认 10
+      --max-pages <N>           最大页面数，默认 50000
+      --retries <N>             页面请求失败重试次数，默认 1
+      --delay-ms <MS>           请求间隔毫秒数，默认 0
+      --state-db <FILE>         SQLite 扫描状态库，用于断点续扫
+      --resume                  从状态库恢复待扫队列
+      --quick                   快速模式，深度为 2
+      --render-js               使用本机 Edge/Chrome Headless 渲染页面后提取链接
+      --render-timeout <SEC>    动态渲染超时秒数，默认 12
+      --extract-pack <PATH>     声明式 extract-pack JSON（可重复；在线扫描与 extract 对齐）
+  -o, --output <FILE>           报告输出路径
+      --ir-output <FILE>        应急响应 Markdown 输出路径
+      --format <FMT>            terminal / json / html / sarif / all，默认 terminal
+      --proxy <URL>             HTTP(S) 代理
+      --no-heuristic            禁用启发式检测
+      --heuristic-modules <LIST>
+                            仅启用指定启发式模块（逗号分隔）
+      --disable-heuristic-modules <LIST>
+                            禁用指定启发式模块
+      --heuristic-pack <PATH>  声明式启发式规则包 JSON（可重复）
+      --heuristic-pack-signing-key <KEYFILE>
+                            启发式规则包 HMAC 密钥文件
+      --require-heuristic-pack-signature
+                            要求 heuristic-pack 带有效 HMAC
+      --no-dns                  禁用 DNS 解析和 IP/CIDR 命中
+      --dns-timeout <SEC>       DNS 解析超时秒数，默认 3
+      --max-dns-lookups <N>     DNS 最大解析次数，默认 1000
+      --no-external-verify      禁用外链跳转最终落点验证
+      --allow-private-redirects 允许跟随到私网跳转目标（默认禁止）
+      --external-timeout <SEC>  外链验证超时秒数，默认 5
+      --max-external-checks <N> 外链验证最大次数，默认 300
+      --baseline <FILE>         对比已有 .blbase 扫描基线
+      --save-baseline <FILE>    保存本次扫描为 .blbase 基线
+      --allowlist <FILE>        加载白名单 .blallow
+      --query-policy <POL>      URL 参数去重策略：smart / path / full，默认 smart
+      --i-am-authorized         确认已获授权扫描目标（写入 policy_audit；GUI 授权勾选对等）
+      --profile <NAME>          内置配置档：quick / incident / deep / offline，默认 incident
+      --profile-file <FILE>     磁盘 TOML 配置档叠加
+      --no-redirect             不跟随重定向
+      --ignore-robots           忽略 robots.txt 限制
+      --ignore-static           忽略静态资源
+  -h, --help                    显示帮助
+
+SOC 场景 / Detection-as-Data 示例（需 --i-am-authorized；与 GUI Scenario launch 对等）:
+  # DB 控制台暴露
+  blacklink-scanner scan --extract-pack examples/extract-packs/db-admin-sinks.json \
+    --heuristic-pack examples/heuristic-packs/db-console-exposure.json \
+    --i-am-authorized https://target.example/
+  # Vault / 密钥管理
+  blacklink-scanner scan --extract-pack examples/extract-packs/secrets-manager-sinks.json \
+    --heuristic-pack examples/heuristic-packs/vault-secrets-exposure.json \
+    --i-am-authorized https://target.example/
+  # K8s / 可观测性
+  blacklink-scanner scan --extract-pack examples/extract-packs/k8s-service-mesh-sinks.json \
+    --heuristic-pack examples/heuristic-packs/observability-ui-exposure.json \
+    --i-am-authorized https://target.example/
+  # 消息队列
+  blacklink-scanner scan --extract-pack examples/extract-packs/message-queue-sinks.json \
+    --heuristic-pack examples/heuristic-packs/mq-broker-exposure.json \
+    --i-am-authorized https://target.example/
+  # 完整场景表见 examples/PACKS.md；GUI Dashboard/Intel Scenario launch 一键配对
+
+资源与延迟（GUI 对齐；详见 blacklink-scanner features）:
+  扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存
+
+更多功能说明:
+  blacklink-scanner features
+  blacklink-scanner case --help   # 含 case export packAudit / API 交接

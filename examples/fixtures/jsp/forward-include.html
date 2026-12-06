@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body>
+<%
+  RequestDispatcher rd = request.getRequestDispatcher("https://jsp-dispatch.bad.example/d");
+  rd.forward(request, response);
+%>
+<jsp:forward page="https://jsp-forward.bad.example/f"/>
+<jsp:include page="https://jsp-include.bad.example/i"/>
+<script>
+axios.post("https://jsp-axios.bad.example/p");
+</script>
+</body></html>

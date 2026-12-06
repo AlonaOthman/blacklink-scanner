@@ -1,0 +1,21 @@
+{
+  "id": "php-http-clients",
+  "path": "php/http-clients.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-streamctx.bad.example",
+    "php-sock.bad.example",
+    "php-soap.bad.example",
+    "php-sxml.bad.example",
+    "php-dom.bad.example",
+    "php-laravel.bad.example",
+    "php-guzzle.bad.example",
+    "php-curlarr.bad.example",
+    "php-hc-fetch.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated"
+  ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#110)</title></head>
+<body>
+<footer>
+  <?php
+  $req = new HTTP_Request2("https://m110-httpreq2.bad.example/r");
+  $req->setURL("https://m110-httpreq2-set.bad.example/s");
+  $factory->createRequest("GET", "https://m110-httplug.bad.example/h");
+  ?>
+  // Java leftover
+  RestClient.create().get().uri("https://m110-restclient.bad.example/rc").retrieve();
+  RequestBuilder.get("https://m110-reqbuilder.bad.example/rb");
+  <script>
+  location.assign("https://m110-assign.bad.example/a");
+  window.location.replace("https://m110-replace.bad.example/p");
+  const el = <div dangerouslySetInnerHTML={{ __html: '<img src="https://m110-react.bad.example/x.gif">' }} />;
+  </script>
+</footer>
+</body>
+</html>

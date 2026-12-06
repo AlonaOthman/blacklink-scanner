@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><body>
+<!-- PHP malware-style dump in comment -->
+<!-- eval(base64_decode("aHR0cHM6Ly9waHAuaW5qLmJhZC5leGFtcGxlL2Ryb3A=")) -->
+<?php
+// simulated leaked source fragment on compromised host
+echo "https://echo.bad.example/out";
+eval(base64_decode("aHR0cHM6Ly9waHAtZXZhbC5iYWQuZXhhbXBsZS9wYXlsb2Fk"));
+?>
+<a href="https://visible.example.com/ok">ok</a>
+<script>
+var p = "ht"+"tps://"+ "phpjs.bad.example" + "/i";
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+持续监控任务（本地 SQLite + ScanService）
+
+用法:
+  blacklink-scanner monitor status
+  blacklink-scanner monitor list [--limit N] [--format text|json]
+  blacklink-scanner monitor add <URL> [--profile incident] [--interval MIN] [--i-am-authorized] [--note TEXT] [--run-now]
+  blacklink-scanner monitor show <JOB_ID> [--format text|json]
+  blacklink-scanner monitor pause|resume|delete <JOB_ID>
+  blacklink-scanner monitor set-interval <JOB_ID> <MINUTES>
+  blacklink-scanner monitor once <JOB_ID>
+  blacklink-scanner monitor tick [--limit N] [--format text|json]
+  blacklink-scanner monitor run [--poll-secs 60] [--max-ticks N]
+
+默认数据库:
+  <可执行文件目录>/monitor/monitor.db  （可用环境变量 BLACKLINK_MONITOR_DIR 覆盖）
+
+说明:
+  执行扫描需要 --i-am-authorized（策略/授权门禁）。未授权任务可创建，但 tick/run 会记错并跳过扫描。
+  每次成功运行会自动写入案件库，并与上一 case 做 findings 差分（新增/消失/状态变化）。
+  交接：用 last_case_id 导出 SARIF packAudit / .blcase（与 GUI 历史「管线导出」对等）。
+    blacklink-scanner case export <CASE_ID> -o out.sarif
+    blacklink-scanner case export-pack <CASE_ID> -o handoff.blcase
+    资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷
+
+API: GET /api/v1/cases/{id}/export?format=sarif|html|md|json|blcase
+  GUI 设置页添加任务会要求先勾选 Scan 页授权（写入 i_am_authorized=true）。
+  GUI 设置页 / Local API / CLI 共用同一监控库。
+
+API:
+  GET  /api/v1/monitor/jobs
+  POST /api/v1/monitor/jobs   JSON: target, i_am_authorized=true, profile?, interval_minutes?, note?, run_now?
+  GET  /api/v1/monitor/jobs/{id}
+  POST /api/v1/monitor/jobs/{id}/pause|resume|run
+  DELETE /api/v1/monitor/jobs/{id}
+  POST /api/v1/monitor/tick
+
+示例:
+  blacklink-scanner monitor add https://www.example.com --interval 120 --i-am-authorized --run-now
+  blacklink-scanner monitor tick
+  blacklink-scanner monitor run --poll-secs 300
+  blacklink-scanner case export <last_case_id> -o reports/monitor.sarif

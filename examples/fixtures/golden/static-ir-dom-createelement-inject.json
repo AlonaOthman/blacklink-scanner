@@ -1,0 +1,21 @@
+{
+  "id": "static-ir-dom-createelement-inject",
+  "path": "static/ir-dom-createelement-inject.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "dom86-script.bad.example",
+    "dom86-link.bad.example",
+    "dom86-anchor.bad.example",
+    "dom86-iframe.bad.example",
+    "dom86-img.bad.example",
+    "dom86-write.bad.example",
+    "dom86-cloak.bad.example",
+    "dom86-scale.bad.example",
+    "dom86-visible.bad.example"
+  ],
+  "must_source_tags_any": [
+    "javascript",
+    "js-obfuscated",
+    "a"
+  ]
+}

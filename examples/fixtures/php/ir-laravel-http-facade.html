@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><title>Laravel Http facade IR (#79)</title></head>
+<body>
+<?php
+use Illuminate\Support\Facades\Http;
+Http::withToken("x")->get("https://laravel-token.bad.example/t");
+Http::get("https://laravel-get.bad.example/g");
+file_get_contents("https://laravel-fget.bad.example/f");
+?>
+</body></html>

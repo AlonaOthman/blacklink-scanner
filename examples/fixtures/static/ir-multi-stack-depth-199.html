@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#199)</title></head>
+<body>
+<footer>
+  Client.builder().endpoints("https://m199-java-etcd.bad.example:2379").build();
+  io.etcd.jetcd.Client.builder().endpoints("https://m199-java-jetcd.bad.example:2379");
+  NacosFactory.createConfigService("https://m199-java-nacos.bad.example:8848");
+  NamingService naming = NacosFactory.createNamingService("https://m199-java-nacos-naming.bad.example:8848");
+  System.setProperty("apollo.meta", "https://m199-java-apollo.bad.example");
+  ConfigService.setMetaDomain("https://m199-java-apollo-meta.bad.example");
+  CuratorFrameworkFactory.newClient("zk://m199-java-zk.bad.example:2181", retry);
+  new ZooKeeper("zookeeper://m199-java-zookeeper.bad.example:2181", 3000, watcher);
+  spring.cloud.config.uri=https://m199-java-spring-config.bad.example
+  "spring.cloud.config.uri": "https://m199-java-spring-config-json.bad.example"
+  etcdctl --endpoints=https://m199-native-etcdctl.bad.example:2379 get /x
+  new NacosClient("https://m199-php-nacos.bad.example:8848");
+  Consul.builder().withUrl("https://m199-java-consul.bad.example:8500").build();
+  <script>
+  new Worker(`https://m199-js-worker-tpl.bad.example/a.js`);
+  new SharedWorker(`https://m199-js-sharedworker-tpl.bad.example/b.js`);
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><title>Double entity + spaced entity IR (#87)</title></head>
+<body>
+<!-- CMS double-escaped numeric entities (no plain &# substring for first payload alone - amp form) -->
+<div style="display:none">&amp;#104;&amp;#116;&amp;#116;&amp;#112;&amp;#115;&amp;#58;&amp;#47;&amp;#47;&amp;#101;&amp;#110;&amp;#116;&amp;#56;&amp;#55;&amp;#45;&amp;#97;&amp;#109;&amp;#112;&amp;#46;&amp;#98;&amp;#97;&amp;#100;&amp;#46;&amp;#101;&amp;#120;&amp;#97;&amp;#109;&amp;#112;&amp;#108;&amp;#101;&amp;#47;&amp;#97;</div>
+<!-- Spaced entity run (wrap-friendly SEO dump) -->
+<div class="seo">&#104; &#116; &#116; &#112; &#115; &#58; &#47; &#47; &#101; &#110; &#116; &#56; &#55; &#45; &#119; &#115; &#46; &#98; &#97; &#100; &#46; &#101; &#120; &#97; &#109; &#112; &#108; &#101; &#47; &#119;</div>
+<!-- Control plain entity (existing path) -->
+<div>&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#101;&#110;&#116;&#56;&#55;&#45;&#112;&#108;&#97;&#105;&#110;&#46;&#98;&#97;&#100;&#46;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#47;&#112;</div>
+</body></html>

@@ -1,0 +1,20 @@
+{
+  "id": "jsp-jstl-like",
+  "path": "jsp/jstl-like.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "jsp-jstl.bad.example",
+    "jsp-sethdr.bad.example",
+    "jsp-tpl.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://jsp-jstl.bad.example/go",
+    "https://jsp-sethdr.bad.example/h",
+    "https://jsp-tpl.bad.example/t"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#176)</title></head>
+<body>
+<footer>
+  my $m = WWW::Mechanize->new; $m->get("https://m176-perl-mechanize.bad.example/a");
+  Typhoeus.get("https://m176-ruby-typhoeus.bad.example/b");
+  c.setopt(pycurl.URL, "https://m176-py-pycurl.bad.example/c");
+  http = httplib2.Http(); http.request("https://m176-py-httplib2.bad.example/d");
+  workbox.routing.registerRoute("https://m176-js-workbox.bad.example/e", handler);
+  cordova.plugin.http.get("https://m176-mobile-cordova.bad.example/f", {}, {}, ok, err);
+  Linking.openURL("https://m176-mobile-rn-linking.bad.example/g");
+  <script>
+  Linking.openURL(`https://m176-js-rn-linking-tpl.bad.example/h`);
+  unsafeWindow.location = `https://m176-js-unsafewindow-tpl.bad.example/i`;
+  unsafeWindow.location = "https://m176-js-unsafewindow.bad.example/j";
+  </script>
+</footer>
+</body>
+</html>

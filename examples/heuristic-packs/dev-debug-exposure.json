@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "dev-debug-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed developer/debug surfaces (Swagger/OpenAPI, Actuator, GraphQL IDE, phpinfo, .git/.env, Spring Boot, Kibana, RabbitMQ). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "swagger-openapi-ui",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:swagger-ui|swagger-ui\\.html|api-docs|openapi(?:\\.json|/v3)|v2/api-docs)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Swagger/OpenAPI UI or schema path. External API docs often leak endpoints; confirm intentional exposure."
+    },
+    {
+      "id": "spring-actuator",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/actuator(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Spring Boot Actuator path. Unauthenticated actuators can leak env/health/heap; verify network policy."
+    },
+    {
+      "id": "graphql-ide",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:graphql|graphiql|playground|altair)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "GraphQL endpoint or IDE path. Check introspection and authn during authorized IR."
+    },
+    {
+      "id": "phpinfo-debug",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:phpinfo\\.php|info\\.php|test\\.php|debug\\.php|_profiler)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Debug/phpinfo-style path. High risk if public; prioritize removal and log review."
+    },
+    {
+      "id": "git-env-leak",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:\\.git(?:/|\\b)|\\.env(?:\\.|$|\\?)|\\.svn(?:/|\\b)|web\\.config)(?:[^\\s\"']*)?",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "VCS or env file path shape. Source/config leak is critical; confirm web root hygiene offline."
+    },
+    {
+      "id": "kibana-elastic",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:app/kibana|kibana|_plugin/kibana|elasticsearch)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Kibana/Elasticsearch console path. Confirm authn and whether logs contain secrets."
+    },
+    {
+      "id": "rabbitmq-mgmt",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(?::15672|/api/overview|/rabbitmq)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "RabbitMQ management-style path/port. External broker admin is high risk."
+    },
+    {
+      "id": "django-flask-debug",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:__debug__|django-admin|flask-admin|silk|debugtoolbar)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Python framework debug/admin path. Ensure DEBUG is off and admin is not public."
+    }
+  ]
+}

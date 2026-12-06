@@ -1,0 +1,10 @@
+{
+  "id": "static-robots-meta-pack",
+  "path": "static/robots-meta-pack.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "robots-visible.bad.example",
+    "robots-dump.bad.example"
+  ],
+  "must_source_tags_any": ["robots-meta", "a"]
+}

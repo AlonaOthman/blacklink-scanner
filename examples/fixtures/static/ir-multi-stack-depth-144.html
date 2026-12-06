@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#144)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withDefaultHeaders(['X-Trace' => '1'])->get("https://m144-defhdr-get.bad.example/g");
+  Http::withDefaultHeaders(['Accept' => 'application/json'])->post("https://m144-defhdr-post.bad.example/o");
+  ?>
+  // Java leftover
+  ResteasyClientBuilder.newBuilder().build().target("https://m144-resteasy.bad.example/t");
+  // .NET leftovers
+  await client.DeleteFromJsonAsync("https://m144-deletefromjson.bad.example/d");
+  <script>
+  requestIdleCallback(() => fetch("https://m144-idle-fetch.bad.example/i"));
+  scheduler.postTask(() => fetch("https://m144-posttask-fetch.bad.example/p"));
+  </script>
+</footer>
+</body>
+</html>

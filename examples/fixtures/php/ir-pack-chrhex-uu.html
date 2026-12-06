@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><title>PHP pack / chr-hex / uudecode IR sample</title></head>
+<body>
+<?php
+// sanitized multi-stack carrier depth (#76)
+// pack C* rebuild of https://php-packc.bad.example/c
+$a = pack("C*", 104,116,116,112,115,58,47,47,112,104,112,45,112,97,99,107,99,46,98,97,100,46,101,120,97,109,112,108,101,47,99);
+// pack H* of https://php-packh.bad.example/h
+$b = pack("H*", "68747470733a2f2f7068702d7061636b682e6261642e6578616d706c652f68");
+// chr hex concat of https://php-chrhex.bad.example/x
+$c = chr(0x68).chr(0x74).chr(0x74).chr(0x70).chr(0x73).chr(0x3a).chr(0x2f).chr(0x2f).chr(0x70).chr(0x68).chr(0x70).chr(0x2d).chr(0x63).chr(0x68).chr(0x72).chr(0x68).chr(0x65).chr(0x78).chr(0x2e).chr(0x62).chr(0x61).chr(0x64).chr(0x2e).chr(0x65).chr(0x78).chr(0x61).chr(0x6d).chr(0x70).chr(0x6c).chr(0x65).chr(0x2f).chr(0x78);
+// convert_uudecode carrier with embedded absolute URL in payload text (IR dump style)
+$d = convert_uudecode("begin 644 x\nhttps://php-uu.bad.example/u\n`\nend");
+?>
+<!-- static zero-width cloaked SEO (carrier for analyst evidence) -->
+<span style="font-size:0">https://static-zw.bad.example/z</span>
+</body></html>

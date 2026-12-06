@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html><body>
+<%
+// Sanitized Java IR: URL.openStream / HttpURLConnection style leftovers
+java.net.URL u = new URL("https://jsp-openstream.bad.example/o");
+u.openStream();
+HttpURLConnection c = (HttpURLConnection) new URL("https://jsp-huc.bad.example/h").openConnection();
+%>
+</body></html>

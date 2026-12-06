@@ -1,0 +1,16 @@
+{
+  "id": "asp-ir-aspnet-enterprise",
+  "path": "asp/ir-aspnet-enterprise.html",
+  "base_url": "https://www.example.com/page.aspx",
+  "must_contain_hosts": [
+    "asp84-transfer.bad.example",
+    "asp84-execute.bad.example",
+    "asp84-htmlraw.bad.example",
+    "asp84-reginc.bad.example",
+    "asp84-resolve.bad.example",
+    "asp84-nav.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

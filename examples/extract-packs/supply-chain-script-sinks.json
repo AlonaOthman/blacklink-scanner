@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "supply-chain-script-sinks",
+  "description": "Defensive absolute-URL peels for supply-chain / third-party script injection carriers (script src, import maps, modulepreload, service worker, webpack publicPath, dynamic import). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "script-src-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<script[^>]+src\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "modulepreload-href",
+      "source_tag": "modulepreload",
+      "pattern": "(?i)<link[^>]+rel\\s*=\\s*['\"]modulepreload['\"][^>]+href\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "importmap-remote",
+      "source_tag": "importmap",
+      "pattern": "(?i)[\"'][^\"']{1,80}[\"']\\s*:\\s*[\"'](https?://[^\"']{8,400})[\"']"
+    },
+    {
+      "id": "service-worker-register",
+      "source_tag": "sw-worker",
+      "pattern": "(?i)navigator\\.serviceWorker\\.register\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "webpack-public-path",
+      "source_tag": "js-chunk",
+      "pattern": "(?i)__webpack_public_path__\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "dynamic-import-url",
+      "source_tag": "js-chunk",
+      "pattern": "(?i)import\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]\\s*\\)"
+    },
+    {
+      "id": "assign-script-src",
+      "source_tag": "js-obfuscated",
+      "pattern": "(?i)(?:script|s|el)\\.src\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "fetch-remote-module",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)fetch\\s*\\(\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    }
+  ]
+}

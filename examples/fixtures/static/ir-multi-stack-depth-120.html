@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#120)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withHeaders(['X-Token' => 't'])->get("https://m120-withheaders.bad.example/h");
+  $u = add_query_arg('x', '1', "https://m120-addquery.bad.example/q");
+  ?>
+  // Java leftover
+  webClient.mutate().baseUrl("https://m120-mutate.bad.example/m").build();
+  // .NET leftover
+  var uri = new Uri("https://m120-newuri.bad.example/u");
+  <script>
+  document.location.href = "https://m120-lochref.bad.example/l";
+  el.setAttributeNS(null, "href", "https://m120-setattrns.bad.example/s");
+  </script>
+</footer>
+</body>
+</html>

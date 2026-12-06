@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#219)</title></head>
+<body>
+<footer>
+  PulsarAdmin pulsar.adminUrl=https://m219-java-pulsar.bad.example
+  ClickHouse clickhouse.url=https://m219-java-clickhouse.bad.example:8123
+  Neo4j spring.neo4j.uri=bolt://m219-java-neo4j.bad.example:7687
+  InfluxDB influx.url=https://m219-java-influx.bad.example
+  think\view template_url=https://m219-php-thinkphp.bad.example/tpl
+  xxl.job.admin.addresses=https://m219-java-xxljob.bad.example/xxl-job-admin
+  csp.sentinel.dashboard.server=https://m219-java-sentinel.bad.example:8080
+  analytics.load; cdn "https://m219-js-segment.bad.example/analytics.js"
+  <script>
+  structuredClone(`https://m219-js-structuredclone-tpl.bad.example/a`);
+  queueMicrotask(() => `https://m219-js-queuemicrotask-arrow-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

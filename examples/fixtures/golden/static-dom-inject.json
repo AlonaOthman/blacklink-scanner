@@ -1,0 +1,21 @@
+{
+  "id": "static-dom-inject",
+  "path": "static/dom-inject.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "dom-create.bad.example",
+    "dom-insert.bad.example",
+    "dom-inner.bad.example",
+    "dom-script.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://dom-create.bad.example/a",
+    "https://dom-insert.bad.example/i",
+    "https://dom-inner.bad.example/f",
+    "https://dom-script.bad.example/s.js"
+  ],
+  "must_source_tags_any": [
+    "js-obfuscated",
+    "javascript"
+  ]
+}

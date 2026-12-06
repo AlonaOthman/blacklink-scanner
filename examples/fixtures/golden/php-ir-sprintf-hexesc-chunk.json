@@ -1,0 +1,21 @@
+{
+  "id": "php-ir-sprintf-hexesc-chunk",
+  "path": "php/ir-sprintf-hexesc-chunk.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-sprintf.bad.example",
+    "php-vsprintf.bad.example",
+    "php-hexesc.bad.example",
+    "php-chunk.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-sprintf.bad.example/s",
+    "https://php-hexesc.bad.example/h",
+    "https://php-chunk.bad.example/c"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection",
+    "javascript"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "tracking-beacon-sinks",
+  "description": "Defensive absolute-URL peels for tracking/pixel/beacon carriers (gtag, fbq, collect, pixel img, analytics endpoints, third-party track). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "img-pixel-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<img[^>]+(?:width|height)\\s*=\\s*['\\\"]?1['\\\"]?[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "img-pixel-src-alt",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<img[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"][^>]*(?:width|height)\\s*=\\s*['\\\"]?1['\\\"]?"
+    },
+    {
+      "id": "gtag-config-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:gtag\\s*\\(\\s*['\\\"]config['\\\"]|ga\\s*\\(\\s*['\\\"]create['\\\"])[^;]{0,200}['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "fbq-init-pixel",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)fbq\\s*\\(\\s*['\\\"]init['\\\"][^;]{0,120}['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "collect-beacon-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)['\\\"](?:collect|beacon|pixel|track|telemetry|analytics)['\\\"]\\s*:\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "new-image-tracker",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:new\\s+Image\\s*\\(\\s*\\)\\s*\\.src\\s*=\\s*|Image\\s*\\(\\s*\\)\\s*;?\\s*\\w+\\.src\\s*=\\s*)['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "script-analytics-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<script[^>]+src\\s*=\\s*['\\\"](https?://[^'\\\"]*(?:google-analytics|googletagmanager|hotjar|clarity|segment\\.io|mixpanel|amplitude)[^'\\\"]{0,200})['\\\"]"
+    },
+    {
+      "id": "data-track-attr",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)data-(?:track|pixel|beacon|analytics|collect)(?:-url)?\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    }
+  ]
+}

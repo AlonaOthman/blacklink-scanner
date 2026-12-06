@@ -1,0 +1,11 @@
+{
+  "id": "static-base-hijack",
+  "path": "static/base-hijack.html",
+  "base_url": "https://www.example.com/index.html",
+  "must_contain_hosts": [
+    "base-hijack.bad.example"
+  ],
+  "must_source_tags_any": [
+    "base-hijack"
+  ]
+}

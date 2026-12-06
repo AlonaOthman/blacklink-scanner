@@ -1,0 +1,27 @@
+{
+  "id": "static-ir-multilang-remote-io",
+  "path": "static/ir-multilang-remote-io.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "py-requests.bad.example",
+    "py-urllib.bad.example",
+    "py-httpx.bad.example",
+    "py-aiohttp.bad.example",
+    "node-fetch79.bad.example",
+    "node-got.bad.example",
+    "go-httpget.bad.example",
+    "ruby-nethttp.bad.example",
+    "laravel-http.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://py-requests.bad.example/r",
+    "https://node-got.bad.example/g",
+    "https://go-httpget.bad.example/g",
+    "https://laravel-http.bad.example/l"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "raw-url",
+    "javascript"
+  ]
+}

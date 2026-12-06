@@ -1,0 +1,21 @@
+{
+  "id": "jsp-ir-java-b64-decoder",
+  "path": "jsp/ir-java-b64-decoder.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "java-b64dec.bad.example",
+    "java-datatype.bad.example",
+    "static-loc76.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://java-b64dec.bad.example/d",
+    "https://java-datatype.bad.example/t",
+    "https://static-loc76.bad.example/l"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-redirect",
+    "javascript",
+    "js-obfuscated"
+  ]
+}

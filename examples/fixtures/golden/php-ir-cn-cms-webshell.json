@@ -1,0 +1,32 @@
+{
+  "id": "php-ir-cn-cms-webshell",
+  "path": "php/ir-cn-cms-webshell.html",
+  "base_url": "https://www.example.com/forum.php",
+  "must_contain_hosts": [
+    "dz-dfsock.bad.example",
+    "dz-ucfopen.bad.example",
+    "dz-loadscript.bad.example",
+    "dz-dajax.bad.example",
+    "dede-downimg.bad.example",
+    "dede-httpdown.bad.example",
+    "phpcms-es.bad.example",
+    "empire-eapi.bad.example",
+    "ws-fput-fget.bad.example",
+    "ws-calluser.bad.example",
+    "ws-syscurl.bad.example",
+    "ws-curlopt.bad.example",
+    "ws-wprg.bad.example",
+    "typecho-req.bad.example",
+    "cncms-fetch.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://dz-dfsock.bad.example/d",
+    "https://dede-downimg.bad.example/i.jpg",
+    "https://ws-calluser.bad.example/c"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection",
+    "javascript"
+  ]
+}

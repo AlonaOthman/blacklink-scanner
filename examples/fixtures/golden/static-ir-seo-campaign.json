@@ -1,0 +1,48 @@
+{
+  "id": "static-ir-seo-campaign",
+  "path": "static/ir-seo-campaign.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "ir54-goff.bad.example",
+    "ir54-gbot.bad.example",
+    "ir54-base.bad.example",
+    "ir54-alt.bad.example",
+    "ir54-amp.bad.example",
+    "ir54-ld-img.bad.example",
+    "ir54-hide.bad.example",
+    "ir54-iframe.bad.example",
+    "ir54-filter.bad.example",
+    "ir54-comment.bad.example",
+    "ir54-sw.bad.example",
+    "ir54-import.bad.example",
+    "ir54-fetch.bad.example",
+    "ir54-beacon.bad.example",
+    "ir54-pixel.bad.example",
+    "ir54-atob.bad.example",
+    "ir54-tpl.bad.example",
+    "ir54-dom.bad.example",
+    "ir54-hist.bad.example",
+    "ir54-svg.bad.example",
+    "ir54-cssimp.bad.example",
+    "ir54-css.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://ir54-sw.bad.example/sw.js",
+    "https://ir54-fetch.bad.example/b",
+    "https://ir54-hide.bad.example/seo",
+    "https://ir54-ld-img.bad.example/og.jpg"
+  ],
+  "must_source_tags_any": [
+    "sw-worker",
+    "robots-meta",
+    "base-hijack",
+    "css-import",
+    "spa-router",
+    "structured-data"
+  ],
+  "must_source_tags_all": [
+    "sw-worker",
+    "base-hijack",
+    "robots-meta"
+  ]
+}

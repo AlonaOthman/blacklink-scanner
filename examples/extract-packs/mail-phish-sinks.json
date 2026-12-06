@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "mail-phish-sinks",
+  "description": "Defensive absolute-URL peels for mail/phishing carriers (mailto traps, form action exfil, oauth authorize, data-email, click-tracking, unsubscribe). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "form-action-mail",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<form[^>]+action\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"][^>]*(?:login|signin|password|credential|verify|account)"
+    },
+    {
+      "id": "a-href-phish-path",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<a[^>]+href\\s*=\\s*['\\\"](https?://[^'\\\"]*(?:verify-account|account-verify|secure-login|webmail|owa|sso/login|password-reset)[^'\\\"]{0,200})['\\\"]"
+    },
+    {
+      "id": "oauth-authorize-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|url|redirect_uri|action)\\s*=\\s*['\\\"](https?://[^'\\\"]*/(?:oauth|authorize|signin/oauth|auth/realms)[^'\\\"]{0,300})['\\\"]"
+    },
+    {
+      "id": "click-track-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:click|track|utm_redirect|r\\.php|redirect\\.php)\\s*[=:]\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "data-email-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)data-(?:email|mail|login|sso|auth)-?(?:url|href|link)?\\s*=\\s*['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    },
+    {
+      "id": "meta-refresh-mail",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)http-equiv\\s*=\\s*['\\\"]refresh['\\\"][^>]+content\\s*=\\s*['\\\"][^'\\\"]*url\\s*=\\s*(https?://[^'\\\"\\s;>]{8,400})"
+    },
+    {
+      "id": "js-window-open-login",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)window\\.open\\s*\\(\\s*['\\\"](https?://[^'\\\"]*(?:login|signin|webmail|owa|passport)[^'\\\"]{0,200})['\\\"]"
+    },
+    {
+      "id": "unsubscribe-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:unsubscribe|list-unsubscribe|optout|opt-out)[^'\\\"\\n]{0,60}['\\\"](https?://[^'\\\"]{8,400})['\\\"]"
+    }
+  ]
+}

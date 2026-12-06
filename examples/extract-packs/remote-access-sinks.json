@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "remote-access-sinks",
+  "description": "Defensive absolute-URL peels for remote-access / tunnel / bastion admin carriers (VPN portals, RDP gateways, Guacamole-style, WireGuard UI). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "vpn-portal-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|src|action)\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/vpn|/remote|/sslvpn|/global-protect|/dana-na|/f5-w-|/citrix|/netscaler)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "rdp-gateway-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/rdweb|/rdp|/remoteDesktop|/tsweb|/guacamole|/webclient)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "wireguard-ui-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/wg-easy|/wireguard|/ui/wireguard|/api/wireguard)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "ssh-bastion-link",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|src)\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/wetty|/ttyd|/shellinabox|/webssh|/ssh/web)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "zerotier-headscale",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/zerotier|/headscale|/netbird|/firezone|/tailscale)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "anydesk-teamviewer-portal",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/anydesk|/teamviewer|/rustdesk|/meshcentral|/nomachine)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "json-remote-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](?:remote_url|vpn_url|gateway_url|bastion_url|rdp_url)[\\\"']\\s*:\\s*[\\\"'](https?://[^\\\"']{8,400})[\\\"']"
+    },
+    {
+      "id": "iframe-remote-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/console|/remote|/vpn|/guacamole)[^\\\"']*)[\\\"']"
+    }
+  ]
+}

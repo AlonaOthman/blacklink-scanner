@@ -1,0 +1,33 @@
+{
+  "id": "php-ir-webshell-stack",
+  "path": "php/ir-webshell-stack.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "ir54-phploc.bad.example",
+    "ir54-wprg.bad.example",
+    "ir54-fget.bad.example",
+    "ir54-curl.bad.example",
+    "ir54-inc.bad.example",
+    "ir54-phpb64.bad.example",
+    "ir54-drupal.bad.example",
+    "ir54-laravel.bad.example",
+    "ir54-py.bad.example",
+    "ir54-go.bad.example",
+    "ir54-node.bad.example",
+    "ir54-rb.bad.example",
+    "ir54-rewrite.bad.example",
+    "ir54-axios.bad.example",
+    "ir54-jq.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://ir54-phploc.bad.example/r",
+    "https://ir54-wprg.bad.example/g",
+    "https://ir54-py.bad.example/p"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ],
+  "must_source_tags_all": [
+    "server-injection"
+  ]
+}

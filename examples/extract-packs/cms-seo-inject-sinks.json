@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "cms-seo-inject-sinks",
+  "description": "Defensive absolute-URL peels for CMS/SEO injection carriers (WordPress options, theme enqueue, document.write, hidden anchors, Joomla declarations). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "wp-home-siteurl",
+      "source_tag": "cms-injection",
+      "pattern": "(?i)(?:siteurl|home)\\s*[=:]\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "wp-enqueue-remote",
+      "source_tag": "cms-injection",
+      "pattern": "(?i)wp_enqueue_(?:script|style)\\s*\\([^;]{0,200}['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "document-write-url",
+      "source_tag": "js-obfuscated",
+      "pattern": "(?i)document\\.write(?:ln)?\\s*\\(\\s*(?:'[^']{0,120}|\"[^\"]{0,120})(https?://[^'\"\\s<>]{8,400})"
+    },
+    {
+      "id": "hidden-style-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|font-size\\s*:\\s*0(?:px)?|opacity\\s*:\\s*0)[^>]{0,220}href\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "href-then-hidden",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)href\\s*=\\s*['\"](https?://[^'\"]{8,400})['\"][^>]{0,220}(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|font-size\\s*:\\s*0(?:px)?)"
+    },
+    {
+      "id": "joomla-script-declaration",
+      "source_tag": "cms-injection",
+      "pattern": "(?i)addScriptDeclaration\\s*\\([^\\)]{0,80}['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "theme-footer-inject",
+      "source_tag": "cms-injection",
+      "pattern": "(?i)(?:wp_footer|get_footer|theme_mod)[^\\n]{0,120}['\"](https?://[^'\"]{8,400})['\"]"
+    },
+    {
+      "id": "base64-data-url-hint",
+      "source_tag": "js-obfuscated",
+      "pattern": "(?i)(?:atob|base64_decode)\\s*\\(\\s*['\"][A-Za-z0-9+/=]{16,}['\"]\\s*\\)[^\\n]{0,80}['\"](https?://[^'\"]{8,400})['\"]"
+    }
+  ]
+}

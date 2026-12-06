@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Sanitized IR: external base hijack rewrites relative assets/links -->
+  <base href="https://base-hijack.bad.example/cdn/">
+  <title>ok</title>
+</head>
+<body>
+  <a href="promo/deal.html">deal</a>
+  <script src="js/track.js"></script>
+  <img src="pixel.gif" alt="">
+  <a href="https://visible.example.com/ok">ok</a>
+</body>
+</html>

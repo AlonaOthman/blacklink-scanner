@@ -1,0 +1,48 @@
+{
+  "id": "static-ir-static-composite",
+  "path": "static/ir-static-composite.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "scomp91-hide.bad.example",
+    "scomp91-refresh.bad.example",
+    "scomp91-og.bad.example",
+    "scomp91-ld.bad.example",
+    "scomp91-ldc.bad.example",
+    "scomp91-impmap.bad.example",
+    "scomp91-modpreload.bad.example",
+    "scomp91-cssbg.bad.example",
+    "scomp91-css.bad.example",
+    "scomp91-cloak.bad.example",
+    "scomp91-comment.bad.example",
+    "scomp91-ent.bad.example",
+    "scomp91-a.bad.example",
+    "scomp91-ping.bad.example",
+    "scomp91-srcdoc.bad.example",
+    "scomp91-sw.bad.example",
+    "scomp91-fetch.bad.example",
+    "scomp91-beacon.bad.example",
+    "scomp91-es.bad.example",
+    "scomp91-pixel.bad.example",
+    "scomp91-dom.bad.example",
+    "scomp91-linkel.bad.example",
+    "scomp91-write.bad.example",
+    "scomp91-import.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://scomp91-refresh.bad.example/r",
+    "https://scomp91-fetch.bad.example/b",
+    "https://scomp91-impmap.bad.example/m.js"
+  ],
+  "must_source_tags_any": [
+    "javascript",
+    "js-obfuscated",
+    "css",
+    "a",
+    "importmap",
+    "modulepreload",
+    "comment-injection",
+    "meta-refresh",
+    "srcdoc",
+    "structured-data"
+  ]
+}

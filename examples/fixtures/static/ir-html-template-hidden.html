@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>html template hidden IR</title></head>
+<body>
+  <p>Visible content only.</p>
+  <a href="https://tpl83-visible.bad.example/ok">visible</a>
+  <!-- Hidden from live layout; crawlers that skip template miss SEO spam -->
+  <template id="seo-spam">
+    <div style="display:none">
+      <a href="https://tpl83-tmpl.bad.example/hidden-a">x</a>
+      <iframe src="https://tpl83-tmpl-iframe.bad.example/frame"></iframe>
+      <script>new EventSource("https://tpl83-es.bad.example/events")</script>
+    </div>
+  </template>
+  <script>
+    // Live-page EventSource beacon (NET_SINKS)
+    new EventSource("https://tpl83-es-live.bad.example/stream");
+  </script>
+</body>
+</html>

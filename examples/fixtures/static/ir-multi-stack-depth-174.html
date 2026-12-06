@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#174)</title></head>
+<body>
+<footer>
+  minreq::get("https://m174-rust-minreq.bad.example/a")
+  attohttpc::get("https://m174-rust-attohttpc.bad.example/b")
+  Desktop.getDesktop().browse(new URI("https://m174-java-desktop-browse.bad.example/c"));
+  xdg-open https://m174-native-xdg-open.bad.example/d
+  start "" "https://m174-native-cmd-start.bad.example/e"
+  open "https://m174-native-mac-open.bad.example/f"
+  ProcessStartInfo psi = new ProcessStartInfo(); psi.FileName = "https://m174-dotnet-processstartinfo.bad.example/g";
+  UseShellExecute = true;
+  FileName = "https://m174-dotnet-processstartinfo.bad.example/g2";
+  new StringRequest(Request.Method.GET, "https://m174-android-volley-string.bad.example/h", null, null);
+  reqwest::blocking::get("https://m174-rust-minreq.bad.example/blocking");
+  <script>
+  http.request(`https://m174-js-http-request.bad.example/i`);
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+校验 .bltip 规则库包完整性与可选 HMAC 签名
+
+用法:
+  blacklink-scanner data verify [-f <FILE.bltip>] [--signing-key <KEYFILE>] [--require-signature]
+
+说明:
+  不指定 -f 时校验本地 blacklist.bltip
+  始终检查 payload_sha256；提供密钥时校验 HMAC-SHA256
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

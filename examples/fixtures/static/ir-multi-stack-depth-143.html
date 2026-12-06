@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#143)</title></head>
+<body>
+<footer>
+  <?php
+  Http::fakeSequence("https://m143-fakeseq.bad.example/s");
+  ?>
+  // Java leftover
+  Unirest.patch("https://m143-upatch.bad.example/p");
+  // .NET leftovers
+  await "https://m143-withclient.bad.example/w".WithClient(client).GetAsync();
+  <script>
+  const ch = new MessageChannel();
+  ch.port1.postMessage("https://m143-msgport.bad.example/m");
+  fetch("https://m143-keepalive.bad.example/k", {keepalive: true});
+  </script>
+</footer>
+</body>
+</html>

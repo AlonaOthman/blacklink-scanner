@@ -1,0 +1,18 @@
+{
+  "id": "static-ir-html-template-eventsource",
+  "path": "static/ir-html-template-hidden.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "tpl83-tmpl.bad.example",
+    "tpl83-tmpl-iframe.bad.example",
+    "tpl83-es.bad.example",
+    "tpl83-es-live.bad.example"
+  ],
+  "must_source_tags_any": [
+    "html-template",
+    "javascript",
+    "js-obfuscated",
+    "iframe",
+    "a"
+  ]
+}

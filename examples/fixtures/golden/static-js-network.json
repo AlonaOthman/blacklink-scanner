@@ -1,0 +1,21 @@
+{
+  "id": "static-js-network",
+  "path": "static/js-network-sinks.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "html-fetch.bad.example",
+    "html-beacon.bad.example",
+    "html-xhr.bad.example",
+    "html-ws.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://html-fetch.bad.example/a",
+    "https://html-beacon.bad.example/b",
+    "https://html-xhr.bad.example/d",
+    "wss://html-ws.bad.example/e"
+  ],
+  "must_source_tags_any": [
+    "js-obfuscated",
+    "javascript"
+  ]
+}

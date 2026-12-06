@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#132)</title></head>
+<body>
+<footer>
+  <?php
+  Http::globalOptions(['base_uri' => 'https://m132-globalopts.bad.example/g']);
+  ?>
+  // Java leftover
+  HttpUrl.parse("https://m132-httpurl-parse.bad.example/p");
+  HttpUrl.get("https://m132-httpurl-get.bad.example/q");
+  RestAssured.basePath = "https://m132-basepath.bad.example/b";
+  // .NET leftover
+  client.OpenRead("https://m132-openread.bad.example/r");
+  await client.OpenReadAsync("https://m132-openreadasync.bad.example/a");
+  <script>
+  URL.canParse("https://m132-canparse.bad.example/c");
+  location.hash = "https://m132-lohash.bad.example/h";
+  location.search = "https://m132-losearch.bad.example/s";
+  </script>
+</footer>
+</body>
+</html>

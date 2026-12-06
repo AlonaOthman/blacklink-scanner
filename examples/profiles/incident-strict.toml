@@ -1,0 +1,16 @@
+# BlackLink on-disk profile overlay (partial)
+name = "incident-strict"
+base = "incident"
+max_depth = 4
+concurrency = 12
+timeout = 12
+request_delay_ms = 20
+render_js = false
+enable_dns = true
+verify_external = true
+respect_robots = true
+
+# Named heuristic modules (Phase 4). Empty omit = all enabled when enable_heuristic=true.
+# enable_heuristic = true
+# heuristic_modules = "placement,direct_ip,suspicious_tld,url_obfuscation"
+# disable_heuristic_modules = "high_entropy,suspicious_keywords"

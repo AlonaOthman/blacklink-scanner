@@ -1,0 +1,20 @@
+{
+  "id": "asp-addheader",
+  "path": "asp/addheader-location.html",
+  "base_url": "https://www.example.com/page.asp",
+  "must_contain_hosts": [
+    "asp-addhdr.bad.example",
+    "asp-apphdr.bad.example",
+    "asp-dynamic-import.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://asp-addhdr.bad.example/l",
+    "https://asp-apphdr.bad.example/a",
+    "https://asp-dynamic-import.bad.example/m.js"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

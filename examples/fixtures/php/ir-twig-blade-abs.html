@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><body>
+<!-- Twig / Blade absolute string leftovers in compromised templates -->
+{{ 'https://tpl82-twig.bad.example/twig-path' }}
+{{ "https://tpl82-blade.bad.example/blade-path" }}
+<?php
+// not a real template engine call — marker for server path
+echo "clean";
+?>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "id": "static-ir-entity-obfuscation",
+  "path": "static/ir-entity-obfuscation.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static-entity.bad.example",
+    "static-entity2.bad.example",
+    "static-pct.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static-entity.bad.example/s",
+    "https://static-entity2.bad.example/a",
+    "https://static-pct.bad.example/p"
+  ],
+  "must_source_tags_any": ["server-injection", "javascript", "js-obfuscated", "js-redirect", "percent-encoded", "a-href"]
+}

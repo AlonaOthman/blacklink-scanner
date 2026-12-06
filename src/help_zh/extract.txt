@@ -1,0 +1,25 @@
+离线链接提取（无网络）
+
+用法:
+  blacklink-scanner extract <PATH> [--base-url URL] [--format text|json] [--external-only] [--source-tag TAG] [--extract-pack PATH]
+
+说明:
+  对本地 HTML/JS fixture 运行与扫描相同的提取器（含 JS 去混淆 / 注入还原）。
+  适合应急样本离线研判与回归验证，不发起网络请求。
+
+示例:
+  blacklink-scanner extract examples/fixtures/static/hidden-seo.html --external-only
+  blacklink-scanner extract examples/fixtures/js/obfuscated.js --format json
+  blacklink-scanner extract examples/fixtures/php/comment-inject.html --base-url https://victim.example/
+  blacklink-scanner extract examples/fixtures/php/http-clients.html --external-only
+  blacklink-scanner extract examples/fixtures/asp/webclient-httpclient.html --external-only
+  blacklink-scanner extract examples/fixtures/asp/powershell-download.html --source-tag server-injection --external-only
+  blacklink-scanner extract examples/fixtures/static/base-hijack.html --external-only
+  blacklink-scanner extract examples/fixtures/php/htaccess-joomla.html --source-tag server-injection
+  blacklink-scanner extract examples/fixtures/static/cloaking-seo.html --external-only
+  blacklink-scanner extract examples/fixtures/php/drupal-http-ua.html --external-only
+  blacklink-scanner extract examples/fixtures/js/spa-router-hooks.js --external-only
+  blacklink-scanner extract examples/fixtures/static/alternate-hreflang.html --external-only
+  blacklink-scanner extract examples/fixtures/static/robots-meta-pack.html --extract-pack examples/extract-packs/demo-seo-sinks.json --external-only
+
+资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷

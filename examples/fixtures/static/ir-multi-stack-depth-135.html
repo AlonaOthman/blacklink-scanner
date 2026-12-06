@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#135)</title></head>
+<body>
+<footer>
+  <?php
+  Http::assertSent(fn ($r) => $r->url() === "https://m135-assertsent.bad.example/a");
+  Http::assertNotSent(fn ($r) => $r->url() === "https://m135-assertnot.bad.example/n");
+  ?>
+  // Java leftover
+  Unirest.config().defaultBaseUrl("https://m135-defaultbase.bad.example/b");
+  // .NET leftover
+  await client.PatchAsJsonAsync("https://m135-patchjson.bad.example/p", body);
+  <script>
+  caches.match("https://m135-cachematch.bad.example/c");
+  document.domain = "https://m135-docdomain.bad.example/d";
+  </script>
+</footer>
+</body>
+</html>

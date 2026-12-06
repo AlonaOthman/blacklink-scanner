@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#138)</title>
+<link rel="prefetch" href="https://m138-prefetch.bad.example/p">
+<link rel="preload" as="script" href="https://m138-preload.bad.example/l">
+</head>
+<body>
+<footer>
+  <?php
+  Http::withOptions(['timeout' => 5])->get("https://m138-opts-get.bad.example/g");
+  Http::withOptions(['verify' => false])->post("https://m138-opts-post.bad.example/o");
+  ?>
+  // Java leftover
+  Unirest.request("GET", "https://m138-ureq-get.bad.example/u");
+  Unirest.request(HttpMethod.POST, "https://m138-ureq-post.bad.example/p");
+  // .NET leftovers
+  FlurlHttp.ConfigureClient("https://m138-flurlcfg.bad.example/c", c => {});
+  await "https://m138-oauth.bad.example/a".WithOAuthBearerToken(token).GetAsync();
+  <script>
+  link.rel = "prefetch";
+  link.href = "https://m138-js-prefetch.bad.example/j";
+  el.rel = "preload";
+  el.href = "https://m138-js-preload.bad.example/s";
+  </script>
+</footer>
+</body>
+</html>

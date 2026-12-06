@@ -1,0 +1,22 @@
+{
+  "id": "static-css-content",
+  "path": "static/css-content-url.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "css-content.bad.example",
+    "css-import.bad.example",
+    "css-bg.bad.example",
+    "css-behavior.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://css-content.bad.example/after",
+    "https://css-import.bad.example/x.css",
+    "https://css-bg.bad.example/b.png",
+    "https://css-behavior.bad.example/ie.htc"
+  ],
+  "must_source_tags_any": [
+    "css",
+    "css-import",
+    "inline-style"
+  ]
+}

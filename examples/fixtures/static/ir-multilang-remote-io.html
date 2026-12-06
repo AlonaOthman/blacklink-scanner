@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><title>Multi-lang remote I/O IR dump (#79)</title></head>
+<body>
+<pre>
+# Python webshell leftovers (sanitized)
+import requests
+requests.get("https://py-requests.bad.example/r")
+import urllib.request
+urllib.request.urlopen("https://py-urllib.bad.example/u")
+import httpx
+httpx.get("https://py-httpx.bad.example/h")
+import aiohttp
+async with aiohttp.ClientSession() as session:
+    await session.get("https://py-aiohttp.bad.example/a")
+
+# Node
+const fetch = require("node-fetch");
+node-fetch("https://node-fetch79.bad.example/n");
+got("https://node-got.bad.example/g");
+axios.get("https://node-axios79.bad.example/a");
+
+# Go
+http.Get("https://go-httpget.bad.example/g")
+http.Post("https://go-httppost.bad.example/p", "text/plain", nil)
+
+# Ruby
+Net::HTTP.get("https://ruby-nethttp.bad.example/r")
+
+# Laravel
+\Illuminate\Support\Facades\Http::get("https://laravel-http.bad.example/l");
+\Http::post("https://laravel-facade.bad.example/f");
+</pre>
+</body></html>

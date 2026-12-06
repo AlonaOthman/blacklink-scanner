@@ -1,0 +1,6 @@
+清理过期规则
+
+用法:
+  blacklink-scanner data cleanup
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

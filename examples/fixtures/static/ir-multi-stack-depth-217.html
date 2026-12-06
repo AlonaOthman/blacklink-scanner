@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#217)</title></head>
+<body>
+<footer>
+  FlinkCDC MySqlSource "https://m217-java-flinkcdc.bad.example/cdc"
+  jOOQ DSLContext "jdbc:postgresql://m217-java-jooq.bad.example:5432/app"
+  spring.security.oauth2.resourceserver.jwt.issuer-uri=https://m217-java-oauth2.bad.example/auth
+  OpenResty proxy_pass https://m217-java-openresty.bad.example/upstream;
+  Caddy reverse_proxy https://m217-java-caddy.bad.example
+  Activiti RuntimeService "https://m217-java-activiti.bad.example/activiti-rest"
+  yii\httpclient\Client get("https://m217-php-yii.bad.example/api")
+  HikariConfig jdbcUrl=jdbc:mysql://m217-java-hikari.bad.example:3306/db
+  plausible script "https://m217-js-plausible.bad.example/js/script.js"
+  <script>
+  document.adoptedStyleSheets = [`https://m217-js-adopted-sheets-tpl.bad.example/a.css`];
+  new CSSStyleSheet({ baseURL: `https://m217-js-cssstylesheet-tpl.bad.example/b` });
+  </script>
+</footer>
+</body>
+</html>

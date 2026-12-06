@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>WP-like compromised footer</title></head>
+<body>
+  <footer id="colophon">
+    <div class="site-info">
+      <a href="https://legit.example.com/">Company</a>
+    </div>
+    <!-- wp malware: eval(base64_decode("aHR0cHM6Ly93cC5pbmouYmFkLmV4YW1wbGUvZg==")) -->
+    <div style="display:none;height:0;overflow:hidden">
+      <a href="https://wp-seo.bad.example/casino">seo</a>
+      <a href="https%3A%2F%2Fwp-percent.bad.example%2Fx">pct</a>
+    </div>
+    <script>
+    document.write(atob("PGgxPmh0dHBzOi8vd3Atd3JpdGUuYmFkLmV4YW1wbGUvdzwvaDE+"));
+    </script>
+  </footer>
+</body>
+</html>

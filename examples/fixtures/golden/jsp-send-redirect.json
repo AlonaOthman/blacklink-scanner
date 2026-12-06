@@ -1,0 +1,20 @@
+{
+  "id": "jsp-send-redirect",
+  "path": "jsp/send-redirect.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "jsp-redir.bad.example",
+    "jsp-fetch.bad.example",
+    "jsp-beacon.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://jsp-redir.bad.example/out",
+    "https://jsp-fetch.bad.example/beacon",
+    "https://jsp-beacon.bad.example/hit"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

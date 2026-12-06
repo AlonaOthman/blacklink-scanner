@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "message-queue-sinks",
+  "description": "Defensive absolute-URL peels for message-queue / stream / broker admin UIs (RabbitMQ, Kafka UI, NATS, Pulsar, EMQX, ActiveMQ, Celery Flower, RedisInsight streams). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "rabbitmq-management-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|src|action)\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/api/queues|/api/exchanges|/rabbitmq|/mgmt)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "kafka-ui-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/ui/clusters|/kafka-ui|/kafdrop|/akhq|/redpanda)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "nats-monitoring-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/varz|/connz|/routez|/gatewayz|/leafz|/jsz|/nats)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "pulsar-admin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/admin/v2|/pulsar-manager|/pulsar/)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "emqx-dashboard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/emqx|/api/v5/clients|/dashboard/auth)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "activemq-console-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/admin/queues\\.jsp|/admin/topics\\.jsp|/hawtio|/activemq)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "json-mq-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](?:broker_url|mq_url|amqp_url|kafka_bootstrap|nats_url|queue_url)[\\\"']\\s*:\\s*[\\\"'](https?://[^\\\"']{8,400})[\\\"']"
+    },
+    {
+      "id": "iframe-mq-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/rabbitmq|/kafka|/flower|/emqx|/pulsar)[^\\\"']*)[\\\"']"
+    }
+  ]
+}

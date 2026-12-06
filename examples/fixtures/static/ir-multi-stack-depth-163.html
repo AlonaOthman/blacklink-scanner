@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#163)</title></head>
+<body>
+<footer>
+  <pre>
+  import webbrowser, requests
+  webbrowser.open("https://m163-py-webbrowser-open.bad.example/a")
+  webbrowser.open_new("https://m163-py-webbrowser-opennew.bad.example/b")
+  requests.get("https://m163-py-requests-get.bad.example/g")
+  requests.post("https://m163-py-requests-post.bad.example/p")
+  </pre>
+  // JavaFX WebEngine leftover
+  WebEngine engine = new WebEngine();
+  engine.load("https://m163-java-webengine-load.bad.example/page");
+  WebEngine we = new WebEngine(); we.load("https://m163-java-webengine-load2.bad.example/x");
+  // PowerShell leftover
+  Start-Process "https://m163-ps-start-process.bad.example/open"
+  Start-Process -FilePath "https://m163-ps-start-process-fp.bad.example/f"
+  <script>
+  navigator.registerProtocolHandler("web+bl", `https://m163-js-rph-tpl.bad.example/h?%s`);
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+校验启发式规则包
+
+用法:
+  blacklink-scanner data heuristic-pack verify <FILE.json> [--signing-key <KEYFILE>] [--require-signature]
+
+说明:
+  有 payload_sha256 时校验完整性；提供密钥时校验 HMAC
+  --require-signature 拒绝未签名或签名无效的包
+
+资源与延迟（GUI 对齐）: 约 4FPS/500ms/3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存

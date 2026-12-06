@@ -1,0 +1,22 @@
+{
+  "id": "php-remote-include",
+  "path": "php/remote-include.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-include.bad.example",
+    "php-require.bad.example",
+    "php-fgc.bad.example",
+    "php-curl.bad.example",
+    "php-assert.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-include.bad.example/payload.php",
+    "https://php-require.bad.example/x.php",
+    "https://php-fgc.bad.example/cfg",
+    "https://php-curl.bad.example/c2",
+    "https://php-assert.bad.example/a"
+  ],
+  "must_source_tags_any": [
+    "server-injection"
+  ]
+}

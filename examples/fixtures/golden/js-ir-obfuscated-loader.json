@@ -1,0 +1,23 @@
+{
+  "id": "js-ir-obfuscated-loader",
+  "path": "js/ir-obfuscated-loader.js",
+  "base_url": "https://www.example.com/assets/app.js",
+  "must_contain_hosts": [
+    "ir54-fchar.bad.example",
+    "ir54-jsatob.bad.example",
+    "ir54-jstpl.bad.example",
+    "ir54-jsfetch.bad.example",
+    "ir54-jsimport.bad.example",
+    "ir54-wpp.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://ir54-fchar.bad.example/x",
+    "https://ir54-jsfetch.bad.example/f",
+    "https://ir54-wpp.bad.example/static/"
+  ],
+  "must_source_tags_any": [
+    "js-obfuscated",
+    "js-chunk",
+    "js-bundle"
+  ]
+}

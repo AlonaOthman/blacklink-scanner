@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-seo-maxheight-scale",
+  "path": "static/ir-seo-maxheight-scale.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static-maxh.bad.example",
+    "static-scale0.bad.example",
+    "static-visible77.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static-maxh.bad.example/m",
+    "https://static-scale0.bad.example/s",
+    "https://static-visible77.bad.example/v"
+  ],
+  "must_source_tags_any": [
+    "a",
+    "raw-url"
+  ]
+}

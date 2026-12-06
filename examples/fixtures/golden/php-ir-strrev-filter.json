@@ -1,0 +1,36 @@
+{
+  "id": "php-ir-strrev-filter",
+  "path": "php/ir-strrev-filter.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-strrev.bad.example",
+    "php-filter.bad.example",
+    "php-filter2.bad.example",
+    "php-join.bad.example",
+    "php-enqueue.bad.example",
+    "php-register.bad.example",
+    "php-strrep.bad.example",
+    "static-loc.bad.example",
+    "static-open.bad.example",
+    "static-docloc.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-strrev.bad.example/s",
+    "https://php-filter.bad.example/f.php",
+    "https://php-filter2.bad.example/i",
+    "https://php-join.bad.example/j",
+    "https://php-enqueue.bad.example/e.js",
+    "https://php-register.bad.example/r.css",
+    "https://php-strrep.bad.example/r",
+    "https://static-loc.bad.example/l",
+    "https://static-open.bad.example/o",
+    "https://static-docloc.bad.example/d"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript",
+    "spa-router",
+    "js-redirect"
+  ]
+}

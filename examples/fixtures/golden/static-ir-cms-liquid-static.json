@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-cms-liquid-static",
+  "path": "static/ir-cms-liquid-static.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static78-liquid.bad.example",
+    "static78-hide.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static78-liquid.bad.example/x.js",
+    "https://static78-hide.bad.example/h"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection",
+    "javascript",
+    "a"
+  ]
+}

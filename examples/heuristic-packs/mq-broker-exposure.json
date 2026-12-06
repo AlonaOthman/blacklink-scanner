@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "mq-broker-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed message-broker / queue admin surfaces. Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "rabbitmq-mgmt-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:rabbitmq|mgmt|api/queues)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "RabbitMQ management-style path. External broker UIs often hold credentials and topology; verify auth and network placement offline."
+    },
+    {
+      "id": "kafka-ui-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:kafka-ui|kafdrop|akhq|redpanda|ui/clusters)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Kafka UI path. Topic data and consumer groups may be sensitive; confirm exposure scope offline."
+    },
+    {
+      "id": "nats-monitor-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:varz|connz|routez|jsz|nats-server)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "NATS monitoring endpoint path. Confirm whether metrics endpoints are intentionally public."
+    },
+    {
+      "id": "pulsar-admin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:pulsar-manager|admin/v2|pulsar)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Pulsar admin/manager path. Validate tenant isolation and authentication offline."
+    },
+    {
+      "id": "emqx-dashboard-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:emqx|dashboard/#/|api/v5/clients)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "EMQX/MQTT dashboard path. Broker consoles can expose device fleets; review access controls offline."
+    },
+    {
+      "id": "activemq-hawtio-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:activemq|hawtio|admin/queues\\.jsp)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "ActiveMQ/Hawtio console path. Legacy consoles are frequent IR findings when internet-facing."
+    },
+    {
+      "id": "celery-flower-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:flower|/tasks|/workers|/broker)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Celery Flower-style task UI path. May reveal job payloads and internal hosts; confirm auth offline."
+    },
+    {
+      "id": "sqs-asb-console-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:sqs|servicebus|queues\\.amazonaws|azure-service-bus)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Cloud queue console path shape. Validate whether console URLs belong to authorized cloud accounts."
+    }
+  ]
+}

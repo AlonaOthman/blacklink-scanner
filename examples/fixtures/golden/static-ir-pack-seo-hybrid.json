@@ -1,0 +1,24 @@
+{
+  "id": "static-ir-pack-seo-hybrid",
+  "path": "static/ir-pack-seo-hybrid.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static-css76.bad.example",
+    "static-ent76.bad.example",
+    "static-pct76.bad.example",
+    "static-rev76.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static-css76.bad.example/c",
+    "https://static-ent76.bad.example/e",
+    "https://static-pct76.bad.example/p"
+  ],
+  "must_source_tags_any": [
+    "css",
+    "server-injection",
+    "percent-encoded",
+    "js-obfuscated",
+    "javascript",
+    "raw-url"
+  ]
+}

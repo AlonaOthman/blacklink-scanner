@@ -1,0 +1,30 @@
+//! Multi-stack IR depth peels (#120+) — modular split for file-size / maintainability.
+//!
+//! #2130: former monolith split into depth bands (`text_peels_depth2_{a,b,c,d}.rs`).
+//! This module is the **single orchestration surface**: re-exports every peel so
+//! `text_server` / generated PEELS table keep one import path (product integrity).
+//!
+//! Keyword-gated, budgeted via `resource::MAX_PEEL_MATCHES`. Defensive absolute-URL
+//! recovery only (no host mutation / no exploits). **No new peels in this slice.**
+
+#[path = "text_peels_depth2_a.rs"]
+mod a;
+#[path = "text_peels_depth2_b.rs"]
+mod b;
+#[path = "text_peels_depth2_c.rs"]
+mod c;
+#[path = "text_peels_depth2_d.rs"]
+mod d;
+
+// Depth 120–159
+pub(super) use a::{peel_php_java_js_depth_120_urls, peel_php_java_js_depth_121_urls, peel_php_java_js_depth_122_urls, peel_php_java_js_depth_123_urls, peel_php_java_js_depth_124_urls, peel_php_java_js_depth_125_urls, peel_php_java_js_depth_126_urls, peel_php_java_js_depth_127_urls, peel_php_java_js_depth_128_urls, peel_php_java_js_depth_129_urls, peel_php_java_js_depth_130_urls, peel_php_java_js_depth_131_urls, peel_php_java_js_depth_132_urls, peel_php_java_js_depth_133_urls, peel_php_java_js_depth_134_urls, peel_php_java_js_depth_135_urls, peel_php_java_js_depth_136_urls, peel_php_java_js_depth_137_urls, peel_php_java_js_depth_138_urls, peel_php_java_js_depth_139_urls, peel_php_java_js_depth_140_urls, peel_php_java_js_depth_141_urls, peel_php_java_js_depth_142_urls, peel_php_java_js_depth_143_urls, peel_php_java_js_depth_144_urls, peel_php_java_js_depth_145_urls, peel_php_java_js_depth_146_urls, peel_php_java_js_depth_147_urls, peel_php_java_js_depth_148_urls, peel_php_java_js_depth_149_urls, peel_php_java_js_depth_150_urls, peel_php_java_js_depth_151_urls, peel_php_java_js_depth_152_urls, peel_php_java_js_depth_153_urls, peel_php_java_js_depth_154_urls, peel_php_java_js_depth_155_urls, peel_php_java_js_depth_156_urls, peel_php_java_js_depth_157_urls, peel_php_java_js_depth_158_urls, peel_php_java_js_depth_159_urls};
+
+// Depth 160–199
+pub(super) use b::{peel_php_java_js_depth_160_urls, peel_php_java_js_depth_161_urls, peel_php_java_js_depth_162_urls, peel_php_java_js_depth_163_urls, peel_php_java_js_depth_164_urls, peel_php_java_js_depth_165_urls, peel_php_java_js_depth_166_urls, peel_php_java_js_depth_167_urls, peel_php_java_js_depth_168_urls, peel_php_java_js_depth_171_urls, peel_php_java_js_depth_172_urls, peel_php_java_js_depth_173_urls, peel_php_java_js_depth_174_urls, peel_php_java_js_depth_175_urls, peel_php_java_js_depth_176_urls, peel_php_java_js_depth_177_urls, peel_php_java_js_depth_178_urls, peel_php_java_js_depth_179_urls, peel_php_java_js_depth_180_urls, peel_php_java_js_depth_181_urls, peel_php_java_js_depth_182_urls, peel_php_java_js_depth_183_urls, peel_php_java_js_depth_184_urls, peel_php_java_js_depth_185_urls, peel_php_java_js_depth_186_urls, peel_php_java_js_depth_187_urls, peel_php_java_js_depth_188_urls, peel_php_java_js_depth_189_urls, peel_php_java_js_depth_190_urls, peel_php_java_js_depth_191_urls, peel_php_java_js_depth_192_urls, peel_php_java_js_depth_193_urls, peel_php_java_js_depth_194_urls, peel_php_java_js_depth_195_urls, peel_php_java_js_depth_196_urls, peel_php_java_js_depth_197_urls, peel_php_java_js_depth_198_urls, peel_php_java_js_depth_199_urls};
+
+// Depth 200–239
+pub(super) use c::{peel_php_java_js_depth_200_urls, peel_php_java_js_depth_201_urls, peel_php_java_js_depth_202_urls, peel_php_java_js_depth_203_urls, peel_php_java_js_depth_204_urls, peel_php_java_js_depth_205_urls, peel_php_java_js_depth_206_urls, peel_php_java_js_depth_207_urls, peel_php_java_js_depth_208_urls, peel_php_java_js_depth_209_urls, peel_php_java_js_depth_210_urls, peel_php_java_js_depth_211_urls, peel_php_java_js_depth_212_urls, peel_php_java_js_depth_213_urls, peel_php_java_js_depth_214_urls, peel_php_java_js_depth_215_urls, peel_php_java_js_depth_216_urls, peel_php_java_js_depth_217_urls, peel_php_java_js_depth_218_urls, peel_php_java_js_depth_219_urls, peel_php_java_js_depth_220_urls, peel_php_java_js_depth_221_urls, peel_php_java_js_depth_222_urls, peel_php_java_js_depth_223_urls, peel_php_java_js_depth_224_urls, peel_php_java_js_depth_225_urls, peel_php_java_js_depth_226_urls, peel_php_java_js_depth_227_urls, peel_php_java_js_depth_228_urls, peel_php_java_js_depth_229_urls, peel_php_java_js_depth_230_urls, peel_php_java_js_depth_231_urls, peel_php_java_js_depth_232_urls, peel_php_java_js_depth_233_urls, peel_php_java_js_depth_234_urls, peel_php_java_js_depth_235_urls, peel_php_java_js_depth_236_urls, peel_php_java_js_depth_237_urls, peel_php_java_js_depth_238_urls, peel_php_java_js_depth_239_urls};
+
+// Depth 240–269
+pub(super) use d::{peel_php_java_js_depth_251_urls, peel_php_java_js_depth_252_urls, peel_php_java_js_depth_253_urls, peel_php_java_js_depth_254_urls, peel_php_java_js_depth_255_urls, peel_php_java_js_depth_256_urls, peel_php_java_js_depth_257_urls, peel_php_java_js_depth_258_urls, peel_php_java_js_depth_259_urls, peel_php_java_js_depth_260_urls, peel_php_java_js_depth_261_urls, peel_php_java_js_depth_262_urls, peel_php_java_js_depth_263_urls, peel_php_java_js_depth_264_urls, peel_php_java_js_depth_265_urls, peel_php_java_js_depth_266_urls, peel_php_java_js_depth_267_269_urls, peel_php_java_js_depth_240_urls, peel_php_java_js_depth_241_urls, peel_php_java_js_depth_242_urls, peel_php_java_js_depth_243_urls, peel_php_java_js_depth_244_urls, peel_php_java_js_depth_245_urls, peel_php_java_js_depth_246_urls, peel_php_java_js_depth_247_urls, peel_php_java_js_depth_248_urls, peel_php_java_js_depth_249_urls, peel_php_java_js_depth_250_urls};
+

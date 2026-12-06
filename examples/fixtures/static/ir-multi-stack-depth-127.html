@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#127)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withHeader('X-Trace', '1')->get("https://m127-withheader.bad.example/h");
+  ?>
+  // Java leftover
+  WebTestClient.bindToServer().baseUrl("https://m127-webtest.bad.example/w");
+  // .NET leftover
+  var u = new Uri("https://m127-urikind.bad.example/k", UriKind.Absolute);
+  <script>
+  document.documentURI = "https://m127-docuri.bad.example/d";
+  window.name = "https://m127-winname.bad.example/n";
+  </script>
+</footer>
+</body>
+</html>

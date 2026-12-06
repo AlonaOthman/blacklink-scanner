@@ -1,0 +1,37 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "demo-seo-keywords",
+  "description": "Declarative URL heuristics for air-gapped IR (detection-as-data; defensive only)",
+  "rules": [
+    {
+      "id": "seo-account-suspended",
+      "match": "contains",
+      "pattern": "account-suspended",
+      "threat_type": "phishing",
+      "severity": "high",
+      "recommendation": "URL path/query uses account-suspension lure wording common in phishing SEO campaigns."
+    },
+    {
+      "id": "seo-login-verify",
+      "match": "contains",
+      "pattern": "login-verify",
+      "threat_type": "phishing",
+      "severity": "high"
+    },
+    {
+      "id": "abused-top-suffix",
+      "match": "host_suffix",
+      "pattern": "evil.top",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Host is under demo abused suffix evil.top — replace with org-specific suffixes in production packs."
+    },
+    {
+      "id": "regex-wallet-drain",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\"']*(wallet|seed|mnemonic)[^\\s\"']*",
+      "threat_type": "scam",
+      "severity": "high"
+    }
+  ]
+}

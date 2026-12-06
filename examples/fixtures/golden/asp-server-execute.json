@@ -1,0 +1,23 @@
+{
+  "id": "asp-server-execute",
+  "path": "asp/server-execute.html",
+  "base_url": "https://www.example.com/page.asp",
+  "must_contain_hosts": [
+    "asp-execute.bad.example",
+    "asp-cond.bad.example",
+    "asp-jq.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://asp-execute.bad.example/e.asp",
+    "https://asp-cond.bad.example/c",
+    "https://asp-jq.bad.example/q"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "comment-injection",
+    "comment-page",
+    "js-obfuscated",
+    "javascript",
+    "a"
+  ]
+}

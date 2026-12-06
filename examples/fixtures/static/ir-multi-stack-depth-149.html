@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#149)</title></head>
+<body>
+<footer>
+  <?php
+  download_url("https://m149-download-url.bad.example/d.zip");
+  media_sideload_image("https://m149-media-sideload.bad.example/i.jpg");
+  ?>
+  // Java Vert.x leftover
+  webClient.getAbs("https://m149-vertx-getabs.bad.example/g");
+  webClient.postAbs("https://m149-vertx-postabs.bad.example/p");
+  // .NET Refit leftover
+  var api = RestService.For<IApi>("https://m149-refit-restservice.bad.example/");
+  <script>
+  new Audio("https://m149-audio-beacon.bad.example/a.mp3");
+  new Audio(`https://m149-audio-tpl.bad.example/t.mp3`);
+  </script>
+</footer>
+</body>
+</html>

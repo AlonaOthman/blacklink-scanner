@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#203)</title></head>
+<body>
+<footer>
+  HttpUtil.get("https://m203-java-hutool-get.bad.example/a");
+  HttpUtil.post("https://m203-java-hutool-post.bad.example/b");
+  HttpUtil.downloadFile("https://m203-java-hutool-dl.bad.example/c.bin", "/tmp/c");
+  HttpRequest.get("https://m203-java-hutool-req.bad.example/d").execute();
+  Forest.get("https://m203-java-forest-get.bad.example/e");
+  @Get("https://m203-java-forest-anno.bad.example/f")
+  EasyExcel.read("https://m203-java-easyexcel.bad.example/g.xlsx").sheet().doRead();
+  WorkbookFactory.create(new URL("https://m203-java-poi.bad.example/h.xlsx"));
+  $client = new Swoole\Coroutine\Http\Client("https://m203-php-swoole.bad.example");
+  new Workerman\Http\Client(["base_uri" => "https://m203-php-workerman.bad.example"]);
+  Resty.get("https://m203-java-resty.bad.example/i");
+  GuzzleHttp\Pool::batch($client, ["https://m203-php-guzzle-pool.bad.example/j"]);
+  <script>
+  requestIdleCallback(`https://m203-js-idle-tpl.bad.example/k`);
+  requestAnimationFrame(`https://m203-js-raf-tpl.bad.example/l`);
+  </script>
+</footer>
+</body>
+</html>

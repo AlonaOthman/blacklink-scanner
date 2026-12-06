@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><title>Static HTML entity obfuscation IR sample</title></head>
+<body>
+<!-- blackhat SEO: numeric entities hide external host from naive greps -->
+<span style="position:absolute;left:-9999px">&#104;&#116;&#116;&#112;&#115;&#58;&#47;&#47;&#115;&#116;&#97;&#116;&#105;&#99;&#45;&#101;&#110;&#116;&#105;&#116;&#121;&#46;&#98;&#97;&#100;&#46;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#47;&#115;</span>
+<a href="https://static-entity2.bad.example/a">x</a>
+<script>
+// percent-encoded absolute sink
+var u = decodeURIComponent("https%3A%2F%2Fstatic-pct.bad.example%2Fp");
+location.href = "https://static-pct.bad.example/p";
+</script>
+</body></html>

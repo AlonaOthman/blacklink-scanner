@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-multi-stack-depth-106",
+  "path": "static/ir-multi-stack-depth-106.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m106-symfony.bad.example",
+    "m106-unirest.bad.example",
+    "m106-retrofit.bad.example",
+    "m106-okhttpb.bad.example",
+    "m106-modpreload.bad.example",
+    "m106-prefetch.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

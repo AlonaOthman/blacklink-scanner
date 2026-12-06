@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#136)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withOptions(['proxy' => 'https://m136-proxy.bad.example/p']);
+  ?>
+  // Java leftover
+  Unirest.spawnInstance().get("https://m136-spawn-get.bad.example/g");
+  Unirest.spawnInstance().post("https://m136-spawn-post.bad.example/o");
+  // .NET Flurl leftover
+  await "https://m136-flurl-allow.bad.example/a".AllowAnyHttpStatus().GetAsync();
+  await "https://m136-flurl-timeout.bad.example/t".WithTimeout(5).GetAsync();
+  <script>
+  caches.add("https://m136-cacheadd.bad.example/c");
+  caches.addAll(["https://m136-cacheaddall.bad.example/l"]);
+  event.respondWith(fetch("https://m136-respondfetch.bad.example/r"));
+  </script>
+</footer>
+</body>
+</html>

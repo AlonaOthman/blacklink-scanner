@@ -1,0 +1,20 @@
+{
+  "id": "static-ir-multi-stack-depth-102",
+  "path": "static/ir-multi-stack-depth-102.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m102-heredoc.bad.example",
+    "m102-nowdoc.bad.example",
+    "m102-fgc-heredoc.bad.example",
+    "m102-base.bad.example",
+    "m102-post.bad.example",
+    "m102-send.bad.example",
+    "m102-hrm.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

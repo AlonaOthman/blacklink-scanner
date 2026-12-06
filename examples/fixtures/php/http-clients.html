@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><body>
+<!-- Sanitized IR: PHP stream/Soap/HTTP client leftovers (no live payload) -->
+<?php
+$ctx = stream_context_create(array("http" => array("timeout" => 5)));
+file_get_contents("https://php-streamctx.bad.example/a.php", false, $ctx);
+stream_socket_client("ssl://php-sock.bad.example:443");
+$soap = new SoapClient("https://php-soap.bad.example/service.wsdl");
+simplexml_load_file("https://php-sxml.bad.example/feed.xml");
+$dom = new DOMDocument();
+$dom->load("https://php-dom.bad.example/doc.xml");
+Http::get("https://php-laravel.bad.example/h");
+$client->get("https://php-guzzle.bad.example/g");
+curl_setopt_array($ch, array(CURLOPT_URL => "https://php-curlarr.bad.example/c"));
+?>
+<script>fetch("https://php-hc-fetch.bad.example/b");</script>
+</body></html>

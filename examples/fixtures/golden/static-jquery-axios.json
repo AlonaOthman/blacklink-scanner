@@ -1,0 +1,31 @@
+{
+  "id": "static-jquery-axios",
+  "path": "static/jquery-axios-carriers.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static-cond.bad.example",
+    "static-condlink.bad.example",
+    "static-jqjson.bad.example",
+    "static-jqpost.bad.example",
+    "static-axiosobj.bad.example",
+    "static-create.bad.example",
+    "static-hex.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static-cond.bad.example/ie.js",
+    "https://static-condlink.bad.example/l",
+    "https://static-jqjson.bad.example/j",
+    "https://static-jqpost.bad.example/p",
+    "https://static-axiosobj.bad.example/o",
+    "https://static-create.bad.example/c.js",
+    "https://static-hex.bad.example/h"
+  ],
+  "must_source_tags_any": [
+    "comment-injection",
+    "comment-page",
+    "js-obfuscated",
+    "javascript",
+    "script",
+    "a"
+  ]
+}

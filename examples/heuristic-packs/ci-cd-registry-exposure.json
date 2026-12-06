@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "ci-cd-registry-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed CI/CD and artifact registry surfaces (GitLab, Harbor, Nexus, Artifactory, SonarQube, ArgoCD, TeamCity, Bamboo). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "gitlab-ci-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:gitlab|-/ide|-/jobs|api/v4/projects)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "GitLab/CI-style path. Confirm authn and whether runners/artifacts are internet-exposed."
+    },
+    {
+      "id": "harbor-registry",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:harbor|c/login|api/v2\\.0/projects)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Harbor/container registry UI path. Unauthorized registries enable supply-chain impact."
+    },
+    {
+      "id": "nexus-repository",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:nexus|service/rest/v1|repository/)(?:[^\\s\\\"']*)?",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Nexus repository path. Check anonymous pull/push and admin exposure."
+    },
+    {
+      "id": "artifactory-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:artifactory|ui/login|ui/repos)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "JFrog Artifactory-style path. Validate network placement and credentials."
+    },
+    {
+      "id": "sonarqube-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:sonarqube|sonar|api/system/status)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "SonarQube/code-quality console path. May leak project metadata; confirm access control."
+    },
+    {
+      "id": "argocd-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:argocd|applicationset|api/v1/applications)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Argo CD-style GitOps path. Compromised CD often means cluster-wide impact."
+    },
+    {
+      "id": "teamcity-bamboo",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:app/rest|buildConfiguration|bamboo|build/admin)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "TeamCity/Bamboo-like CI path. Confirm whether build secrets could be reachable."
+    },
+    {
+      "id": "gitea-drone-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:gitea|drone|/api/v1/repos)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Gitea/Drone-style SCM/CI path. Verify intentional public exposure during authorized IR."
+    }
+  ]
+}

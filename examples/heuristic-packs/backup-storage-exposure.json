@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "backup-storage-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed backup/storage/admin surfaces (NAS panels, object storage consoles, backup appliances). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "nas-admin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:nas|synology|diskstation|qts|truenas|freenas|omv|unraid|openmediavault)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "NAS/admin storage path. Confirm intentional external exposure and auth posture offline."
+    },
+    {
+      "id": "minio-s3-console",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:minio|s3console|s3/console|/ui/s3)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Object storage console path. External S3 UI is high risk; verify network placement and credentials offline."
+    },
+    {
+      "id": "backup-appliance-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:veeam|bacula|bareos|proxmox-backup|pbs|urbackup|duplicati|kopia|restic-server)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Backup appliance/UI path. Backup systems often hold sensitive snapshots; prioritize access control review."
+    },
+    {
+      "id": "file-share-webui",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:filebrowser|nextcloud|owncloud|seafile|sftpgo|cloudreve|alist)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "File share Web UI path. Validate ownership and whether anonymous access is intended."
+    },
+    {
+      "id": "snapshot-export-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:backup|backups|snapshot|snapshots|dump|dumps)(?:/|$|\\?)[^\\s\\\"']*\\.(?:sql|tar|gz|zip|bak|7z)(?:\\?|$)",
+      "threat_type": "suspicious",
+      "severity": "critical",
+      "recommendation": "Direct backup archive URL shape. Critical if reachable externally; do not download—report path and access controls."
+    },
+    {
+      "id": "webdav-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:webdav|dav|remote\\.php/dav|remote\\.php/webdav)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "WebDAV endpoint path. Confirm authentication and directory listing posture offline."
+    },
+    {
+      "id": "iscsi-san-ui",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:iscsi|san|storageos|longhorn|openebs|mayastor)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "SAN/storage orchestration UI path. External exposure is high impact; verify cluster network policy offline."
+    },
+    {
+      "id": "time-machine-afp",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:timemachine|netatalk|afp)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Time Machine / AFP-style backup share path. Confirm authorization and isolation from public networks."
+    }
+  ]
+}

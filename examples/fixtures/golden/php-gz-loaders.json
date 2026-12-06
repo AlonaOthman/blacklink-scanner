@@ -1,0 +1,22 @@
+{
+  "must_contain_hosts": [
+    "php-gzinf.bad.example",
+    "php-gzunc.real.bad.example",
+    "php-gzdec.bad.example",
+    "php-gznest.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ],
+  "must_contain_urls": [
+    "https://php-gzinf.bad.example/i",
+    "https://php-gzunc.real.bad.example/u",
+    "https://php-gzdec.bad.example/d",
+    "https://php-gznest.bad.example/n"
+  ],
+  "path": "php/gz-loaders.html",
+  "base_url": "https://www.example.com/index.php",
+  "id": "php-gz-loaders"
+}

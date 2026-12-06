@@ -1,0 +1,24 @@
+{
+  "id": "php-ir-cms-platform-depth",
+  "path": "php/ir-cms-platform-depth.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "cms78-laminas.bad.example",
+    "cms78-om.bad.example",
+    "cms78-tp.bad.example",
+    "cms78-redir.bad.example",
+    "cms78-ps.bad.example",
+    "cms78-woo.bad.example",
+    "cms78-shop.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://cms78-laminas.bad.example/l",
+    "https://cms78-shop.bad.example/s.js",
+    "https://cms78-tp.bad.example/t"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection",
+    "javascript"
+  ]
+}

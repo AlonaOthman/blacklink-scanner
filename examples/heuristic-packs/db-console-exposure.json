@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "db-console-exposure",
+  "description": "Declarative URL heuristics for authorized IR of exposed database admin consoles and query UIs. Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "phpmyadmin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:phpmyadmin|pma|mysql/index\\.php)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "critical",
+      "recommendation": "phpMyAdmin-style path. Internet-facing DB admins are critical IR findings; verify auth and network placement offline."
+    },
+    {
+      "id": "adminer-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:adminer(?:\\.php)?|editor\\.php)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "critical",
+      "recommendation": "Adminer-style single-file DB UI. Confirm intentional exposure and access controls offline."
+    },
+    {
+      "id": "pgadmin-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:pgadmin|browser/|/misc/ping)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "pgAdmin path. Validate SSO and bind address offline."
+    },
+    {
+      "id": "mongo-express-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:mongo-express|/db/admin|mongo-ui)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Mongo Express-style path. Document stores often hold PII; prioritize containment review."
+    },
+    {
+      "id": "redis-ui-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:redisinsight|redis-commander|redis-ui)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Redis UI path. Sessions/tokens may reside in Redis; confirm isolation offline."
+    },
+    {
+      "id": "cloudbeaver-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:cloudbeaver|dbeaver|sql-editor)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "CloudBeaver/DBeaver web path. Multi-DB consoles expand blast radius; verify ACLs offline."
+    },
+    {
+      "id": "superset-sqllab-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:superset/sqllab|sqllab/|sql_json)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "SQL Lab-style analytics query path. Confirm whether external analysts should reach warehouse SQL UIs."
+    },
+    {
+      "id": "metabase-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:metabase|/question/|/admin/databases)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Metabase-style BI/DB path. Validate embedding and admin exposure offline."
+    }
+  ]
+}

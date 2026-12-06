@@ -1,0 +1,47 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "db-admin-sinks",
+  "description": "Defensive absolute-URL peels for database admin / query UI carriers (phpMyAdmin, Adminer, pgAdmin, Mongo Express, RedisInsight, CloudBeaver, DBeaver web, Superset SQL Lab). Detection-as-data; no exploits.",
+  "rules": [
+    {
+      "id": "phpmyadmin-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:href|src|action)\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/phpmyadmin|/pma/|/mysql/index\\.php)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "adminer-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/adminer(?:\\.php)?|/editor\\.php)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "pgadmin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/pgadmin|/browser/|/misc/ping)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "mongo-express-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/mongo-express|/db/admin|/mongo/)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "redis-insight-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/redisinsight|/redis-commander|/redis-ui)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "cloudbeaver-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](https?://[^\\\"']{8,400}(?:/cloudbeaver|/dbeaver|/sql-editor)[^\\\"']*)[\\\"']"
+    },
+    {
+      "id": "json-db-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\\\"'](?:db_url|database_url|adminer_url|pgadmin_url|mongo_url)[\\\"']\\s*:\\s*[\\\"'](https?://[^\\\"']{8,400})[\\\"']"
+    },
+    {
+      "id": "iframe-db-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)<iframe[^>]+src\\s*=\\s*[\\\"'](https?://[^\\\"']{8,400}(?:/phpmyadmin|/pgadmin|/adminer|/cloudbeaver)[^\\\"']*)[\\\"']"
+    }
+  ]
+}

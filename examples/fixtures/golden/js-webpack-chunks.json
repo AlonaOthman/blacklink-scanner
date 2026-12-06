@@ -1,0 +1,19 @@
+{
+  "id": "js-webpack-chunks",
+  "path": "js/webpack-chunks.js",
+  "base_url": "https://www.example.com/assets/app.js",
+  "kind": "javascript",
+  "must_contain_hosts": [
+    "js-wp-public.bad.example",
+    "js-wp-req.bad.example",
+    "js-dyn.bad.example",
+    "js-system.bad.example",
+    "js-fetch.bad.example"
+  ],
+  "must_source_tags_any": [
+    "js-chunk",
+    "js-obfuscated",
+    "js-bundle",
+    "javascript"
+  ]
+}

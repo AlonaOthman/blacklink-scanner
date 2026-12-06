@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#201)</title></head>
+<body>
+<footer>
+  seata.server=https://m201-java-seata.bad.example:8091
+  "seata.server": "https://m201-java-seata-json.bad.example:8091"
+  csp.sentinel.dashboard.server=https://m201-java-sentinel.bad.example:8080
+  collector.backend_service=https://m201-java-skywalking.bad.example:11800
+  zipkin.baseUrl=https://m201-java-zipkin.bad.example:9411
+  AsyncReporter.builder(URLConnectionSender.create("https://m201-java-zipkin-async.bad.example:9411/api/v2/spans"));
+  JAEGER_ENDPOINT=https://m201-java-jaeger.bad.example:14268/api/traces
+  OtlpHttpSpanExporter.builder().setEndpoint("https://m201-java-otel.bad.example:4318").build();
+  OTEL_EXPORTER_OTLP_ENDPOINT=https://m201-java-otel-env.bad.example:4318
+  profiler.collector.ip=https://m201-java-pinpoint.bad.example:9994
+  ELASTIC_APM_SERVER_URL=https://m201-php-elastic-apm.bad.example:8200
+  <script>
+  console.error(`https://m201-js-console-error-tpl.bad.example/a`);
+  reportError(`https://m201-js-reporterror-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

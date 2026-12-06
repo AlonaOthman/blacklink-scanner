@@ -1,0 +1,45 @@
+{
+  "id": "php-ir-composite",
+  "path": "php/ir-composite.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "ir-hide.bad.example",
+    "ir-loc.bad.example",
+    "ir-inc.bad.example",
+    "ir-b64.bad.example",
+    "ir-fgc.bad.example",
+    "ir-curl.bad.example",
+    "ir-comment.bad.example",
+    "ir-ent.bad.example",
+    "ir-fetch.bad.example",
+    "ir-beacon.bad.example",
+    "ir-tpl.bad.example",
+    "ir-dom.bad.example",
+    "ir-linkel.bad.example",
+    "ir-write.bad.example",
+    "ir-css.bad.example",
+    "ir-impmap.bad.example",
+    "ir-modpreload.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://ir-hide.bad.example/seo",
+    "https://ir-loc.bad.example/r",
+    "https://ir-inc.bad.example/p.php",
+    "https://ir-b64.bad.example/b",
+    "https://ir-fetch.bad.example/b",
+    "https://ir-beacon.bad.example/h",
+    "https://ir-tpl.bad.example/t",
+    "https://ir-dom.bad.example/d",
+    "https://ir-css.bad.example/c"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript",
+    "css",
+    "a",
+    "importmap",
+    "modulepreload",
+    "comment-injection"
+  ]
+}

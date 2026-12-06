@@ -1,0 +1,26 @@
+# BlackLink Scanner built-in seed rules
+# Format: domain [threat_type] [severity] [description]
+# Threat types: illegal/phishing/malware/redirect/scam/suspicious
+# Severity: low/medium/high/critical
+#
+# Regex rule: REGEX:pattern
+# Keyword rule: KEYWORD:keyword
+# Wildcard rule: *.domain.com
+
+# High-risk keyword patterns.
+REGEX:(?i)(gambling|casino|bet|poker|slot).*\.(top|xyz|cc|pw|tk)  illegal  high  gambling_site
+REGEX:(?i)(porn|xxx|adult|sex|nude).*\.(top|xyz|cc|pw|tk)  illegal  high  adult_site
+REGEX:(?i)(login-verify|account-suspended|security-alert|unusual-activity)  phishing  critical  phishing_lure
+REGEX:(?i)(malware|trojan|virus|exploit|payload)  malware  critical  malware_keyword
+REGEX:(?i)(free-gift|winner|lottery|prize|claim-now)  scam  high  scam_lure
+
+# Suspicious TLD seed rules. These are low-confidence hints and should be validated.
+KEYWORD:.top  suspicious  medium  suspicious_tld
+KEYWORD:.xyz  suspicious  medium  suspicious_tld
+KEYWORD:.cc  suspicious  medium  suspicious_tld
+KEYWORD:.pw  suspicious  medium  suspicious_tld
+KEYWORD:.tk  suspicious  medium  suspicious_tld
+
+# Add persistent custom rules through:
+#   blacklink-scanner data custom add <domain> ...
+# or through the GUI "Custom Rules" window. Custom rules are saved to .bltip.

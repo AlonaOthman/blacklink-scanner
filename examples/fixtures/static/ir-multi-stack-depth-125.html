@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#125)</title></head>
+<body>
+<footer>
+  <?php
+  Http::beforeSending($cb)->get("https://m125-before.bad.example/b");
+  Http::withUrlParameters(['id' => 1])->post("https://m125-urlparams.bad.example/p", []);
+  ?>
+  // Java leftover
+  RestClient.create("https://m125-restcreate.bad.example/c");
+  RestClient.builder().baseUrl("https://m125-restbuilder.bad.example/d").build();
+  // .NET leftover
+  msg.RequestUri = new Uri("https://m125-requesturi.bad.example/r");
+  <script>
+  top.location = "https://m125-top.bad.example/t";
+  parent.location.href = "https://m125-parent.bad.example/p";
+  trustedTypes.createScriptURL("https://m125-scripturl.bad.example/s");
+  </script>
+</footer>
+</body>
+</html>

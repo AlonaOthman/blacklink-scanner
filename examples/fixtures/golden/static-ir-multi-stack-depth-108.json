@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-multi-stack-depth-108",
+  "path": "static/ir-multi-stack-depth-108.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m108-psr7.bad.example",
+    "m108-option.bad.example",
+    "m108-send.bad.example",
+    "m108-axios.bad.example",
+    "m108-gmxhr.bad.example",
+    "m108-ofetch.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#154)</title></head>
+<body>
+<footer>
+  <?php
+  imagecreatefromjpeg("https://m154-php-imagecreatefrom.bad.example/pixel.jpg");
+  getimagesize("https://m154-php-getimagesize.bad.example/probe.png");
+  ?>
+  // Java ImageIO leftover
+  ImageIO.read(new URL("https://m154-java-imageio.bad.example/x.png"));
+  // .NET BitmapImage leftover
+  bmp.UriSource = new Uri("https://m154-dotnet-urisource.bad.example/y.png");
+  <script>
+  new Image().src = "https://m154-js-image-src.bad.example/t.gif";
+  new Image().src = `https://m154-js-image-src-tpl.bad.example/u.gif`;
+  </script>
+</footer>
+</body>
+</html>

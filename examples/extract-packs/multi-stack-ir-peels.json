@@ -1,0 +1,5642 @@
+{
+  "schema": "blacklink.extract-pack.v1",
+  "id": "multi-stack-ir-peels",
+  "description": "Enterprise multi-stack blacklink / webshell remote I/O peels (PHP/Java/.NET/static). Defensive absolute-URL recovery only; group 1 must be http(s) URL. Complements built-in SERVER_INJECT / JS sinks for offline extract-pack handoff.",
+  "rules": [
+    {
+      "id": "php-filter-resource",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)php://filter/(?:[\\w=/,.-]+/)?resource=(https?://[^\\s\\'\"<>)]{8,300})"
+    },
+    {
+      "id": "php-wp-enqueue",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_enqueue_(?:script|style)\\s*\\(\\s*[^,]+,\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-wp-register",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_register_(?:script|style)\\s*\\(\\s*[^,]+,\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-guzzle-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)->request\\s*\\(\\s*[\"'](?:GET|POST|PUT|PATCH|DELETE)[\"']\\s*,\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-simple-html-dom",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfile_get_html\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-curl-setopt-array-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)curl_setopt_array\\s*\\([\\s\\S]{0,240}?CURLOPT_URL\\s*=>\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-runtime-curl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)Runtime\\.getRuntime\\s*\\(\\s*\\)\\s*\\.exec\\s*\\(\\s*[\"'](?:curl|wget)[^\"']{0,80}(https?://[^\"'\\s]{8,200})[\"']"
+    },
+    {
+      "id": "java-process-builder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bProcessBuilder\\s*\\([^)]{0,200}[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-jsoup-connect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bJsoup\\.connect\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-restassured",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRestAssured\\.(?:get|post|put|delete)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "dotnet-webrequest-createhttp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebRequest\\.CreateHttp\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "dotnet-httpclient-baseaddress",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.BaseAddress\\s*=\\s*new\\s+Uri\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "static-location-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:window\\.)?location(?:\\.href)?\\s*=\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "static-window-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bwindow\\.open\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "asp-winhttp-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)WinHttp\\.WinHttpRequest[\\s\\S]{0,160}\\.Open\\s*\"[A-Za-z]{3,8}\"\\s*,\\s*\"(https?://[^\"]{8,300})\""
+    },
+    {
+      "id": "meta-json-remote-feed",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)[\"'](?:remote_feed|update_url|license_check|telemetry_url|cdn_base)[\"']\\s*:\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-urldecode-pct",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:urldecode|rawurldecode)\\s*\\(\\s*[\"\\'](https?%3[Aa]%2[Ff]%2[Ff][^\"\\']{8,400})[\"\\']"
+    },
+    {
+      "id": "java-webclient-create",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebClient\\.create\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-urlclassloader",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLClassLoader\\b[\\s\\S]{0,160}?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-httpclient-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.baseUrl\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "static-content-url-css",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)content\\s*:\\s*url\\(\\s*[\"\\']?(https?://[^\"\\')\\s]{8,300})[\"\\']?\\s*\\)"
+    },
+    {
+      "id": "php-echo-https",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\becho\\s+[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-sprintf-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:s|vs)printf\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-stringbuilder-append",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.append\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "cms-shopify-loadscript",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bShopify\\.loadScript\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "cms-seturi",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)->setUri\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "cms-tools-redirect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bTools::redirect\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "py-requests-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\brequests\\.(?:get|post)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "node-got",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgot\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "go-http-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhttp\\.Get\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "laravel-http-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:get|post)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "static-data-lazy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bdata-(?:lazy-url|desktop-src|mobile-src|image)\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "tpl-thymeleaf-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bth:(?:href|src|action)\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "tpl-vue-vbind",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bv-bind:(?:href|src|to)\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "tpl-freemarker-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<#(?:assign|local)\\s+\\w+\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "tpl-jsp-include-import",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<(?:jsp:include|c:import|c:redirect)\\b[^>]{0,200}?\\b(?:page|url)\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "html-template-href",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<template\\b[^>]*>[\\s\\S]{0,2000}?\\bhref\\s*=\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-eventsource",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)new\\s+EventSource\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "asp-server-transfer-execute",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bServer\\.(?:Transfer|Execute)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "asp-html-raw-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHtml\\.Raw\\s*\\(\\s*[@$]?[\"\\']([^\"\\']{0,400}https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "asp-register-script-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ClientScript|ScriptManager)\\.Register\\w+\\s*\\([^;]{0,240}?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "es-importmap-absolute",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<script[^>]*type\\s*=\\s*[\"'][^\"']*importmap[^\"']*[\"'][^>]*>[\\s\\S]{0,4000}?[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "link-modulepreload",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<link\\b[^>]*rel\\s*=\\s*[\"'][^\"']*modulepreload[^\"']*[\"'][^>]*href\\s*=\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "py-aiohttp-session",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:aiohttp(?:\\.ClientSession)?|ClientSession|\\bsession)\\b[\\s\\S]{0,240}?\\.(?:get|post|request)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "dom-createelement-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)createElement\\s*\\(\\s*[\"'](?:script|link|a|iframe|img)[\"']\\s*\\)[\\s\\S]{0,160}?(?:\\.(?:src|href)\\s*=\\s*|setAttribute\\s*\\(\\s*[\"'](?:src|href)[\"']\\s*,\\s*)[\"']((?:https?|wss?)://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "document-write-abs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)document\\s*\\.\\s*(?:write|writeln)\\s*\\(\\s*[\"']([^\"']{0,400}https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-new-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+URL\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-httpget",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HttpGet|HttpPost)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-copy-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcopy\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']\\s*,"
+    },
+    {
+      "id": "js-settimeout-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:setTimeout|setInterval)\\s*\\(\\s*[\"']([^\"']{0,400}https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "node-https-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\brequire\\s*\\(\\s*[\"']https?[\"']\\s*\\)[\\s\\S]{0,100}?\\.(?:get|request)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "go-http-newrequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhttp\\.NewRequest\\s*\\(\\s*[\"'][A-Za-z]{3,8}[\"']\\s*,\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "dotnet-getasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.GetAsync\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "js-new-function-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnew\\s+Function\\s*\\(\\s*[\"']([^\"']{0,400}https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "php-heredoc-abs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<<<['\\\"]?[A-Za-z_][\\w]*['\\\"]?\\s*\\r?\\n[\\s\\S]{0,2000}?(https?://[^\\s\\\"'<>]{8,300})"
+    },
+    {
+      "id": "dotnet-baseaddress",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.BaseAddress\\s*=\\s*(?:new\\s+Uri\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-postasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:PostAsync|PutAsync|DeleteAsync|PatchAsync|SendAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-httprequestmessage",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?HttpRequestMessage\\s*\\(\\s*HttpMethod\\.[A-Za-z]+\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-get-headers",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bget_headers\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-uri-create",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURI\\.create\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-okhttp-builder-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRequest\\.Builder\\s*\\(\\s*\\)[\\s\\S]{0,160}?\\.url\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-new-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnew\\s+URL\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-guzzle-base-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)['\\\"]base_uri['\\\"]\\s*=>\\s*['\\\"](https?://[^'\\\"]{8,300})['\\\"]"
+    },
+    {
+      "id": "java-httpclient-new",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpClient\\.newHttpClient\\s*\\(\\s*\\)[\\s\\S]{0,200}?(?:URI\\.create\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-httprequest-newbuilder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpRequest\\.newBuilder\\s*\\([^\\)]{0,40}\\)[\\s\\S]{0,120}?\\.uri\\s*\\(\\s*(?:URI\\.create\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-wasm-instantiate",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bWebAssembly\\.(?:instantiateStreaming|instantiate)\\s*\\(\\s*(?:fetch\\s*\\(\\s*)?[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-httpful-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\?Httpful\\\\Request::(?:get|post|put|delete|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-webclient-builder-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebClient\\.builder\\s*\\(\\s*\\)[\\s\\S]{0,160}?\\.baseUrl\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-feign-builder-target",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bFeign\\.builder\\s*\\(\\s*\\)[\\s\\S]{0,240}?\\.target\\s*\\([^,)]{0,100},\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-require-ensure-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\brequire\\.ensure\\s*\\(\\s*\\[[^\\]]{0,200}[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-symfony-httpclient",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpClient::create\\s*\\(\\s*\\)[\\s\\S]{0,160}?->request\\s*\\(\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-unirest-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\?Unirest\\\\Request::(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-retrofit-http-annotation",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)@(?:GET|POST|PUT|DELETE|PATCH|HEAD)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-link-modulepreload",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bcreateElement\\s*\\(\\s*[\\\"']link[\\\"']\\s*\\)[\\s\\S]{0,160}?\\.rel\\s*=\\s*[\\\"'](?:modulepreload|prefetch|preload|prerender)[\\\"'][\\s\\S]{0,120}?\\.href\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-buzz-browser",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?(?:\\\\?Buzz\\\\)?Browser\\s*\\(\\s*\\)[\\s\\S]{0,120}?->(?:get|post)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-url-openstream",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+URL\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*\\)\\s*\\.openStream\\s*\\("
+    },
+    {
+      "id": "java-closeable-httpget",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCloseableHttpClient\\b[\\s\\S]{0,160}?\\.execute\\s*\\(\\s*new\\s+HttpGet\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-activex-xmlhttp",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:new\\s+)?ActiveXObject\\s*\\(\\s*[\\\"'][^\\\"']{0,40}XMLHTTP[^\\\"']{0,20}[\\\"']\\s*\\)[\\s\\S]{0,160}?\\.open\\s*\\(\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-psr7-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+(?:\\\\?GuzzleHttp\\\\Psr7\\\\)?Request\\s*\\(\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-update-option-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bupdate_option\\s*\\(\\s*[\\\"'][^\\\"']{0,60}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-axios-create-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\baxios\\.create\\s*\\(\\s*\\{[\\s\\S]{0,160}?baseURL\\s*:\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-gm-xmlhttprequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:GM_xmlhttpRequest|GM\\.xmlHttpRequest)\\s*\\(\\s*\\{[\\s\\S]{0,200}?url\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-wp-http-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWP_Http::(?:request|get|post|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-request-create",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRequest::create\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-got-extend-prefixurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgot\\.extend\\s*\\(\\s*\\{[\\s\\S]{0,160}?prefixUrl\\s*:\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-caches-add",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bcaches\\.open\\s*\\([^)]{0,80}\\)[\\s\\S]{0,120}?\\.add(?:All)?\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-http-request2",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?HTTP_Request2\\s*(?:\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']|->setURL\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\'])"
+    },
+    {
+      "id": "php-httplug-create-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcreateRequest\\s*\\(\\s*[\"\\'][A-Za-z]{3,8}[\"\\']\\s*,\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-restclient-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRestClient\\b[\\s\\S]{0,200}?\\.uri\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-location-assign-replace",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:window|document)\\.)?location\\.(?:assign|replace)\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-dom-loadhtmlfile",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:->|::)?load(?:HTMLFile|HTML|XML)?\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-copy-readfile-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:copy|readfile|fopen)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-webtarget-target",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.target\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-location-assign-eq",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:window|document)\\.)?location\\s*=\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-amp-http-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?(?:\\\\?Amp\\\\Http\\\\Client\\\\)?Request\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-pecl-httprequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?HttpRequest\\s*(?:\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']|::(?:get|post|put|delete|head)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\'])"
+    },
+    {
+      "id": "java-uribuilder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?URIBuilder\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "html-meta-refresh-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<meta\\b[^>]*http-equiv\\s*=\\s*[\"\\']?refresh[\"\\']?[^>]*content\\s*=\\s*[\"\\'][^\"\\']{0,40}url\\s*=\\s*[\\'\"]?(https?://[^\"\\'>\\s;]{8,300})"
+    },
+    {
+      "id": "php-file-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfile\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-guzzle-yield-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\byield\\s+new\\s+(?:\\\\?GuzzleHttp\\\\Psr7\\\\)?Request\\s*\\(\\s*[\"\\'][A-Za-z]{3,8}[\"\\']\\s*,\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-fluent-request-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Request\\.(?:Get|Post|Put|Delete|Head)|Fluent\\.(?:get|post|put|delete|head))\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-clients-openwindow",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:self\\.)?clients\\.openWindow\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-laravel-http-async",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::async\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-laravel-pool-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\$pool\\s*->\\s*(?:get|post|put|delete|head|patch|as)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-outerhtml-srcdoc",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\.(?:outerHTML|srcdoc)\\s*=\\s*[\"\\']([^\"\\']{0,400}https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-laravel-withoptions-base-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withOptions\\s*\\(\\s*\\[[\\s\\S]{0,200}?[\"\\']base_uri[\"\\']\\s*=>\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-laravel-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::baseUrl\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-httpclients-custom-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpClients\\.(?:custom|createDefault|createSystem)\\b[\\s\\S]{0,220}?(?:new\\s+HttpGet\\s*\\(\\s*)?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-fetch-document-write-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:fetch\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`|document\\s*\\.\\s*(?:write|writeln)\\s*\\(\\s*`([^`]{0,400}https?://[^`]{8,300})`)"
+    },
+    {
+      "id": "php-wp-remote-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_remote_(?:get|post|head|request)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-file-put-remote-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfile_put_contents\\s*\\(\\s*[^,)]{0,80},\\s*(?:@?\\s*)?(?:file_get_contents\\s*\\(\\s*)?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-new-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+URI\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-import-meta-dynamic",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:import\\.meta\\.env\\.[A-Za-z0-9_]+\\s*=\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']|import\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`\\s*\\))"
+    },
+    {
+      "id": "php-wp-safe-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_safe_remote_(?:get|post|head|request)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-requests-request-multiple",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Requests::request_multiple|WpOrg\\\\Requests\\\\Requests::request_multiple)\\s*\\(\\s*\\[[\\s\\S]{0,400}?[\"\\']url[\"\\']\\s*=>\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-resttemplate-exchange",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRestTemplate\\b[\\s\\S]{0,160}?\\.exchange\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-bun-deno-fetch",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:Bun|Deno)\\.fetch\\s*\\(\\s*(?:[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']|`((?:https?|wss?)://[^`]{8,300})`)"
+    },
+    {
+      "id": "php-curl-setopt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcurl_setopt\\s*\\(\\s*\\$\\w+\\s*,\\s*CURLOPT_URL\\s*,\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-guzzle-pool-batch",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Pool::batch|new\\s+Pool)\\b[\\s\\S]{0,300}?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-request-entity-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRequestEntity\\.(?:get|post|put|delete|head|patch)\\s*\\(\\s*(?:URI\\.create\\s*\\(\\s*)?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-eval-newfunction-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:eval|new\\s+Function)\\s*\\(\\s*`([^`]{0,400}https?://[^`]{8,300})`"
+    },
+    {
+      "id": "php-http-withheaders-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withHeaders\\s*\\(\\s*\\[[\\s\\S]{0,200}?\\]\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-add-query-arg-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\badd_query_arg\\s*\\(\\s*(?:[^,]{0,120},){1,3}\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-webclient-mutate-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebClient\\b[\\s\\S]{0,80}?\\.mutate\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.baseUrl\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-location-href-setattributens",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:document\\.)?location\\.href\\s*=\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']|setAttributeNS\\s*\\(\\s*[^,]{0,80},\\s*[\"\\'](?:href|xlink:href|src)[\"\\']\\s*,\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\'])"
+    },
+    {
+      "id": "php-http-attach-post",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::attach\\s*\\([\\s\\S]{0,200}?\\)\\s*->\\s*(?:post|put|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-http-fake-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:fake|sequence|preventStrayRequests)\\b[\\s\\S]{0,300}?[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-okhttp-newcall-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.newCall\\s*\\(\\s*[\\s\\S]{0,160}?\\.url\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-insertadjacenthtml-worker-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:insertAdjacentHTML\\s*\\(\\s*[\"\\'][^\"\\']{0,20}[\"\\']\\s*,\\s*`([^`]{0,400}https?://[^`]{8,300})`|new\\s+(?:Shared)?Worker\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`)"
+    },
+    {
+      "id": "php-http-withtoken-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:withToken|withBasicAuth)\\s*\\([^)]{0,120}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-http-asjson-post",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:asForm|asJson|acceptJson|contentType)\\s*\\([^)]{0,80}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-retrofit-builder-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?Retrofit\\.Builder\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.baseUrl\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-import-meta-resolve-defineprop",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:import\\.meta\\.resolve\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']|Object\\.defineProperty\\s*\\(\\s*(?:window\\.)?location\\s*,\\s*[\"\\']href[\"\\']\\s*,\\s*\\{[\\s\\S]{0,120}?value\\s*:\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\'])"
+    },
+    {
+      "id": "php-http-retry-timeout-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:retry|timeout|connectTimeout|withBody|withCookies|withQueryParameters|throw|baseUrl)\\s*\\([^)]{0,160}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-restassured-given-when",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RestAssured\\.)?given\\s*\\(\\s*\\)[\\s\\S]{0,200}?\\.when\\s*\\(\\s*\\)\\s*\\.\\s*(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-json-ext-async",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:GetFromJsonAsync(?:\\s*<[^>]{0,80}>)?|PostAsJsonAsync|PutAsJsonAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-reflect-set-url-parse",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:Reflect\\.set\\s*\\(\\s*(?:window\\.)?location\\s*,\\s*[\\\"']href[\\\"']\\s*,\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|URL\\.parse\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-useragent-middleware",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:withUserAgent|withMiddleware|withDigestAuth|withRequestMiddleware|withResponseMiddleware)\\s*\\([^)]{0,160}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-httpclient-baseuri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HttpClient\\.)?newBuilder\\s*\\(\\s*\\)[\\s\\S]{0,160}?\\.baseUri\\s*\\(\\s*(?:URI\\.create\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-readfromjsonasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:ReadFromJsonAsync(?:\\s*<[^>]{0,80}>)?)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-navigation-globalthis-location",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:navigation\\.navigate\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|globalThis\\.location(?:\\.href)?\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-beforesending-urlparams",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:beforeSending|withUrlParameters|replaceHeaders|withUrlParameter|globalRequestMiddleware|globalResponseMiddleware)\\s*\\([\\s\\S]{0,220}?\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-restclient-create-builder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRestClient\\.(?:create\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|builder\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.baseUrl\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-requesturi-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.RequestUri\\s*=\\s*(?:new\\s+Uri\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-frame-location-createscripturl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:top|parent|self)\\.location(?:\\.href)?\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:trustedTypes\\.)?createScriptURL\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-when-unless",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:when|unless)\\s*\\([\\s\\S]{0,220}?\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-uricomponentsbuilder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUriComponentsBuilder\\.(?:fromHttpUrl|fromUriString|fromUri)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uribuilder",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+UriBuilder\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-document-url-new-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:document\\.URL\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|new\\s+Request\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-withheader",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withHeader\\s*\\([^)]{0,160}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-webtestclient-baseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebTestClient\\.(?:bindToServer\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.baseUrl|create)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uri-kind-absolute",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+Uri\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*,\\s*UriKind\\.(?:Absolute|RelativeOrAbsolute)\\s*\\)"
+    },
+    {
+      "id": "js-documenturi-window-name",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:document\\.documentURI\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:window\\.)?name\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-maxredirects-retryuntil",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:maxRedirects|retryUntil)\\s*\\([\\s\\S]{0,220}?\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-resttemplatebuilder-rooturi",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?RestTemplateBuilder\\s*\\(\\s*\\)[\\s\\S]{0,160}?\\.rootUri\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uri-trycreate",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUri\\.TryCreate\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*,\\s*UriKind\\.(?:Absolute|RelativeOrAbsolute)"
+    },
+    {
+      "id": "js-baseuri-import-string",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:document\\.baseURI\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|import\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']\\s*\\))"
+    },
+    {
+      "id": "php-http-withoutverifying-asmultipart",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:withoutVerifying|asMultipart)\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-restassured-baseuri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bRestAssured\\.baseURI\\s*=\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\.baseUri\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-webproxy",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+WebProxy\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-location-origin-contentwindow",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:(?:window|document)\\.)?location\\.origin\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|contentWindow\\.location(?:\\.href)?\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-withoutredirecting",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withoutRedirecting\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-classic-request-builder-default-uri-factory",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bClassicRequestBuilder\\.(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\b(?:new\\s+)?DefaultUriBuilderFactory\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-uploaddata-uploadvalues",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:UploadData|UploadValues)(?:Async|TaskAsync)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-object-assign-contentdocument-form-action",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:Object\\.assign\\s*\\(\\s*(?:window\\.)?location\\s*,\\s*\\{[\\s\\S]{0,120}?href\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|contentDocument\\.location(?:\\.href)?\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\.action\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-responsehandler-bodyformat-asstring",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:withResponseHandler|bodyFormat|asString)\\s*\\([\\s\\S]{0,220}?\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-uritemplate-servleturicomponents",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bnew\\s+UriTemplate\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\bServletUriComponentsBuilder\\.(?:fromHttpUrl|fromUriString)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-uploadfile-openwrite",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:UploadFile|OpenWrite)(?:Async|TaskAsync)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-axios-ky-ofetch-location-host",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:axios\\.defaults\\.baseURL\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:ky|ofetch)\\.create\\s*\\(\\s*\\{[\\s\\S]{0,160}?(?:baseURL|prefixUrl)\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:(?:window|document)\\.)?location\\.(?:host|hostname)\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-globaloptions-base-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::globalOptions\\s*\\(\\s*\\[[\\s\\S]{0,240}?['\\\"]base_uri['\\\"]\\s*=>\\s*['\\\"](https?://[^'\\\"]{8,300})['\\\"]"
+    },
+    {
+      "id": "java-httpurl-restassured-basepath",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bHttpUrl\\.(?:parse|get)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\bRestAssured\\.basePath\\s*=\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-openread-async",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bOpenRead(?:Async|TaskAsync)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-url-canparse-location-hash-search",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:URL\\.canParse\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:(?:window|document)\\.)?location\\.(?:hash|search)\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-replaceoptions-base-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::replaceOptions\\s*\\(\\s*\\[[\\s\\S]{0,240}?['\\\"]base_uri['\\\"]\\s*=>\\s*['\\\"](https?://[^'\\\"]{8,300})['\\\"]"
+    },
+    {
+      "id": "java-jsoup-restassured-basepath-fn",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bJsoup\\.connect\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\.basePath\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-restclient-execute-restrequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Execute(?:Async|GetAsync|PostAsync)?|ExecuteGet|ExecutePost)\\s*\\(\\s*(?:new\\s+)?RestRequest\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-ky-extend-registerprotocolhandler",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:ky\\.extend\\s*\\(\\s*\\{[\\s\\S]{0,160}?(?:prefixUrl|baseURL)\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:navigator\\.)?registerProtocolHandler\\s*\\(\\s*[\\\"'][^\\\"']{1,40}[\\\"']\\s*,\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-stuburl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::stubUrl\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-kong-unirest-get-post",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-getjson-postjson-async",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:GetJsonAsync|PostJsonAsync|PutJsonAsync|PatchJsonAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-serviceworker-register-import-meta-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:navigator\\.serviceWorker\\.register\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|import\\.meta\\.url\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-assertsent",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:assertSent|assertNotSent|assertSentInOrder)\\s*\\([\\s\\S]{0,260}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-unirest-config-defaultbaseurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.config\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.defaultBaseUrl\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-patchasjsonasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.PatchAsJsonAsync\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-caches-match-document-domain",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:caches\\.match\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|document\\.domain\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-withoptions-proxy",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withOptions\\s*\\(\\s*\\[[\\s\\S]{0,240}?['\\\"]proxy['\\\"]\\s*=>\\s*['\\\"](https?://[^'\\\"]{8,300})['\\\"]"
+    },
+    {
+      "id": "java-unirest-spawninstance",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.spawnInstance\\s*\\(\\s*\\)\\s*\\.(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-flurl-allowany-withtimeout",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*\\.\\s*(?:AllowAnyHttpStatus|WithTimeout)\\s*\\("
+    },
+    {
+      "id": "js-caches-add-respondwith-fetch",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:caches\\.add(?:All)?\\s*\\(\\s*(?:\\[\\s*)?[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|(?:event\\.)?respondWith\\s*\\(\\s*fetch\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-dd-dump",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:dd|dump)\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-unirest-primaryinstance",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.primaryInstance\\s*\\(\\s*\\)\\s*\\.(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-deleteasjson-downloadfile-uploadstring",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:DeleteAsJsonAsync(?:\\s*<[^>]{0,80}>)?|DownloadFileTaskAsync|UploadStringTaskAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-notification-shownotification-icon",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:\\bnew\\s+Notification\\s*\\([\\s\\S]{0,200}?(?:icon|image|badge)\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\b(?:registration\\.|self\\.|\\w+\\.)?showNotification\\s*\\([\\s\\S]{0,240}?(?:icon|image|badge)\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-withoptions-chain",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withOptions\\s*\\(\\s*\\[[\\s\\S]{0,240}?\\]\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-unirest-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.request\\s*\\(\\s*(?:[\\\"'](?:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)[\\\"']|HttpMethod\\.[A-Z]+)\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-flurlhttp-configureclient-oauth",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bFlurlHttp\\.ConfigureClient\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']|[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*\\.\\s*WithOAuthBearerToken\\s*\\()"
+    },
+    {
+      "id": "js-link-prefetch-preload",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:<link\\b[^>]{0,200}?\\brel\\s*=\\s*[\\\"'](?:prefetch|preload)[\\\"'][^>]{0,200}?\\bhref\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\.rel\\s*=\\s*[\\\"'](?:prefetch|preload)[\\\"'][\\s\\S]{0,120}?\\.href\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-sink",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::sink\\s*\\([^)]{0,120}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-taskasync-io",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:DownloadDataTaskAsync|OpenWriteTaskAsync|OpenReadTaskAsync|UploadDataTaskAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-share-fetchlater-speculation-urls",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bnavigator\\.share\\s*\\(\\s*\\{[\\s\\S]{0,200}?\\burl\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\bfetchLater\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|[\\\"']urls[\\\"']\\s*:\\s*\\[\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "java-unirest-options",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.options\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-http-accept",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::accept\\s*\\([^)]{0,80}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-clientbuilder-target",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bClientBuilder\\.newClient\\s*\\(\\s*\\)\\s*\\.\\s*target\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uploadvalues-openwriteasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:UploadValuesTaskAsync|OpenWriteAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-postmessage-replacewith",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\b(?:window\\.)?postMessage\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\.replaceWith\\s*\\(\\s*[\\\"'`]([^\\\"'`]{0,400}https?://[^\\\"'`]{8,300})[\\\"'`])"
+    },
+    {
+      "id": "php-http-throw-status",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::(?:throwUnlessStatus|throwIfStatus)\\s*\\([^)]{0,80}\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-clientbuilder-newbuilder-target",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bClientBuilder\\.newBuilder\\s*\\(\\s*\\)[\\s\\S]{0,120}?\\.build\\s*\\(\\s*\\)\\s*\\.\\s*target\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-newurl-replacechildren",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bnew\\s+URL\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\.replaceChildren\\s*\\(\\s*[\\\"'`]([^\\\"'`]{0,400}https?://[^\\\"'`]{8,300})[\\\"'`])"
+    },
+    {
+      "id": "php-http-creatependingrequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::createPendingRequest\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-unirest-head-delete",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.(?:head|delete)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uploadfiletaskasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.UploadFileTaskAsync\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-broadcastchannel-matchall-navigate",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bnew\\s+BroadcastChannel\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\bclients\\.matchAll\\s*\\([\\s\\S]{0,200}?\\.navigate\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-fakesequence",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::fakeSequence\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-unirest-patch",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUnirest\\.patch\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-flurl-withclient",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*\\.\\s*WithClient\\s*\\("
+    },
+    {
+      "id": "js-port-postmessage-fetch-keepalive",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bport[12]\\.postMessage\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\bfetch\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']\\s*,\\s*\\{[\\s\\S]{0,120}?\\bkeepalive\\s*:)"
+    },
+    {
+      "id": "php-http-withdefaultheaders",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::withDefaultHeaders\\s*\\(\\s*\\[[\\s\\S]{0,240}?\\]\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-resteasyclientbuilder-target",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bResteasyClientBuilder\\b[\\s\\S]{0,160}?\\.target\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-deletefromjsonasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.DeleteFromJsonAsync(?:\\s*<[^>]{0,80}>)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-requestidlecallback-scheduler-posttask-fetch",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\brequestIdleCallback\\s*\\([\\s\\S]{0,160}?\\bfetch\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']|\\bscheduler\\.postTask\\s*\\([\\s\\S]{0,160}?\\bfetch\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "php-http-send",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::send\\s*\\(\\s*[\\\"'](?:GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-uploadstringasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.UploadStringAsync\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-fetch-priority",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfetch\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']\\s*,\\s*\\{[\\s\\S]{0,160}?\\bpriority\\s*:"
+    },
+    {
+      "id": "php-http-acceptjson",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::acceptJson\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "dotnet-postasxmlasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.PostAsXmlAsync(?:\\s*<[^>]{0,80}>)?\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-fetch-credentials",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfetch\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']\\s*,\\s*\\{[\\s\\S]{0,160}?\\bcredentials\\s*:"
+    },
+    {
+      "id": "php-http-asmultipart",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp::asMultipart\\s*\\(\\s*\\)\\s*->\\s*(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-basichttprequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:new\\s+)?BasicHttpRequest\\s*\\(\\s*[\"\\'][A-Za-z]{3,8}[\"\\']\\s*,\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "dotnet-putasxmlasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.PutAsXmlAsync(?:\\s*<[^>]{0,80}>)?\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-fetch-mode",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfetch\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']\\s*,\\s*\\{[\\s\\S]{0,160}?\\bmode\\s*:"
+    },
+    {
+      "id": "php-guzzle-requestasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)->requestAsync\\s*\\(\\s*[\"\\'][A-Za-z]{3,8}[\"\\']\\s*,\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-guzzle-verbasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)->(?:get|post|put|delete|patch|head)Async\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-feign-requestline",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)@RequestLine\\s*\\(\\s*[\"\\'][A-Za-z]{3,8}\\s+(https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "dotnet-postasformasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:PostAsFormAsync|PutAsFormAsync)(?:\\s*<[^>]{0,80}>)?\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-dynamic-import",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bimport\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-download-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bdownload_url\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "php-media-sideload-image",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bmedia_sideload_image\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "java-vertx-abs",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:getAbs|postAbs|putAbs|deleteAbs|patchAbs|headAbs)\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "dotnet-refit-restservice",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRestService\\.For(?:\\s*<[^>]{0,80}>)?\\s*\\(\\s*[\"\\'](https?://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "js-new-audio",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnew\\s+Audio\\s*\\(\\s*[\"\\']((?:https?|wss?)://[^\"\\']{8,300})[\"\\']"
+    },
+    {
+      "id": "dotnet-getbytearray-stream-async",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:GetByteArrayAsync|GetStreamAsync|GetStringAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-new-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnew\\s+Request\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-wp-remote-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_remote_request\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-setrequestproperty-referer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.setRequestProperty\\s*\\(\\s*[\\\"'](?:Referer|Location|Origin)[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-webclient-headers-referer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.Headers(?:\\.Add\\s*\\(\\s*[\\\"'](?:Referer|Location|Origin)[\\\"']\\s*,\\s*|\\s*\\[\\s*[\\\"'](?:Referer|Location|Origin)[\\\"']\\s*\\]\\s*=\\s*)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-navigation-navigate",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnavigation\\.navigate\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-curlopt-referer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcurl_setopt\\s*\\(\\s*\\$\\w+\\s*,\\s*CURLOPT_REFERER\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-header-referer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:header|set)\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-tryaddwithoutvalidation",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.TryAddWithoutValidation\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-setrequestheader-referer",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\.setRequestHeader\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-curlopt-httpheader-ref",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCURLOPT_HTTPHEADER[\\s\\S]{0,320}?[\\\"'](?:Referer|Location|Origin)\\s*:\\s*(https?://[^\\\"'\\s]{8,300})[\\\"']"
+    },
+    {
+      "id": "java-set-add-header-ref",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:setHeader|addHeader)\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-defaultrequestheaders",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.DefaultRequestHeaders(?:\\.Referrer\\s*=\\s*(?:new\\s+Uri\\s*\\(\\s*)?|\\.Add\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-headers-append-ref",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\.append\\s*\\(\\s*[\\\"'](?:Referer|Origin|Location)[\\\"']\\s*,\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-imagecreatefrom-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bimagecreatefrom(?:jpeg|jpg|png|gif|webp|bmp|xbm|wbmp|avif|string)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-getimagesize-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgetimagesize\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-imageio-read-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bImageIO\\.read\\s*\\(\\s*(?:new\\s+URL\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-bitmapimage-urisource",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.UriSource\\s*=\\s*(?:new\\s+Uri\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-new-image-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)new\\s+Image\\s*\\(\\s*\\)\\s*\\.src\\s*=\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-imagick-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:new\\s+Imagick\\s*\\(\\s*|->\\s*readImage\\s*\\(\\s*)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "php-exif-read-data",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bexif_read_data\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-commons-url-fetch",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FileUtils\\.copyURLToFile|IOUtils\\.toByteArray)\\s*\\(\\s*(?:new\\s+URL\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-magickimage",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+MagickImage\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-clients-openwindow-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:self\\.)?clients\\.openWindow\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "php-str-get-html",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bstr_get_html\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-toolkit-createimage",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.createImage\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-process-start-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bProcess\\.Start\\s*\\(\\s*(?:new\\s+ProcessStartInfo\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-importscripts-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bimportScripts\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-worker-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bnew\\s+(?:Shared)?Worker\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "php-wp-remote-fopen",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwp_remote_fopen\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-jsoup-parse-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bJsoup\\.parse\\s*\\(\\s*(?:new\\s+URL\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-launchuri-webview-navigate",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bLaunchUriAsync\\s*\\(\\s*(?:new\\s+Uri\\s*\\(\\s*)?|\\bCoreWebView2\\.Navigate\\s*\\(\\s*)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-location-assign-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:window|document|self|top|parent)\\.)?location\\.(?:assign|replace)\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-location-href-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:(?:window|document|self|top|parent)\\.)?location(?:\\.href)?\\s*=\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "php-winhttp-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:WinHttp\\.WinHttpRequest|WinHttpRequest)[\\s\\S]{0,220}?->Open\\s*\\(\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-fuel-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bFuel\\.(?:get|post|put|delete|head|patch)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-urldownloadtofile",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLDownloadToFile[AW]?\\s*\\([^;]{0,120}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-history-pushstate-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bhistory\\.(?:pushState|replaceState)\\s*\\(\\s*[^,]{0,80},\\s*[^,]{0,80},\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-router-navigate-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\brouter\\.(?:push|replace|navigate)\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "php-msxml-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:Msxml2\\.(?:Server)?XMLHTTP|MSXML2\\.(?:Server)?XMLHTTP|Microsoft\\.XMLHTTP)[\\s\\S]{0,220}?->Open\\s*\\(\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-desktop-browse",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDesktop\\.(?:getDesktop\\s*\\(\\s*\\)\\s*\\.)?browse\\s*\\(\\s*(?:new\\s+URI\\s*\\(\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-urldownloadtocachefile",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLDownloadToCacheFile[AW]?\\s*\\([^;]{0,120}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-sendbeacon-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:navigator\\.)?sendBeacon\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-cache-add",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bcache\\.add(?:All)?\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "asp-createobject-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:CreateObject|Server\\.CreateObject)\\s*\\(\\s*[\\\"'](?:WinHttp\\.WinHttpRequest[^\\\"']{0,24}|Msxml2\\.[^\\\"']{0,48}|MSXML2\\.[^\\\"']{0,48}|Microsoft\\.XMLHTTP)[\\\"'][\\s\\S]{0,280}?\\.(?:Open|open)\\s*\\(?\\s*[\\\"'][A-Za-z]{3,8}[\\\"']\\s*,\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-intent-action-view-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bIntent\\.ACTION_VIEW[\\s\\S]{0,160}?Uri\\.parse\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-internetopenurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bInternetOpenUrl[AW]?\\s*\\([^;]{0,100}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-cache-put",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bcache\\.put\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-cache-add-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bcache\\.add(?:All)?\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "asp-ie-navigate",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:Navigate|Navigate2)\\s*(?:\\(?\\s*|\\s+)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-customtabs-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCustomTabsIntent[\\s\\S]{0,200}?Uri\\.parse\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-urlopenstream",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLOpen(?:Stream|BlockingStream)[AW]?\\s*\\([^;]{0,120}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-websocket-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)new\\s+WebSocket\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-eventsource-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)new\\s+EventSource\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "asp-wscript-shell-run",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:WScript\\.Shell|WshShell)[\\s\\S]{0,160}?\\.Run\\s*(?:\\(?\\s*|\\s+)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-url-gettext",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+URL\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']\\s*\\)\\s*\\.(?:text|getText|getContent)\\b"
+    },
+    {
+      "id": "native-shellexecute-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bShellExecute(?:Ex)?[AW]?\\s*\\([^;]{0,160}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-showmodaldialog",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:window\\.)?showModalDialog\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-showmodaldialog-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:window\\.)?showModalDialog\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "py-webbrowser-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwebbrowser\\.open(?:_new(?:_tab)?)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "py-requests-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\brequests\\.(?:get|post|put|delete|head|patch|request)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-webengine-load",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebEngine\\b[\\s\\S]{0,120}?\\.load\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "ps-start-process-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bStart-Process\\b\\s+(?:-FilePath\\s+|-Uri\\s+)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-registerprotocolhandler-tpl",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:navigator\\.)?registerProtocolHandler\\s*\\(\\s*[\\\"'][^\\\"']{1,40}[\\\"']\\s*,\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "native-lolbas-certutil-mshta",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bcertutil(?:\\.exe)?\\b[\\s\\S]{0,160}?(?:-urlcache|-split|-f)\\b[\\s\\S]{0,100}?|\\bmshta(?:\\.exe)?\\s+)[\\\"']?(https?://[^\\s\\\"'<>]{8,300})"
+    },
+    {
+      "id": "native-bitsadmin-transfer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bbitsadmin(?:\\.exe)?\\b[\\s\\S]{0,200}?/transfer\\b[\\s\\S]{0,160}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "java-webview-loadurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.loadUrl\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "ps-invoke-web-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Invoke-WebRequest|Invoke-RestMethod|IWR|IRM)\\b[^;\\n]{0,200}?(?:-Uri|-URI)\\s+[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-import-meta-resolve",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bimport\\.meta\\.resolve\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-navigator-share-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:navigator\\.)?share\\s*\\(\\s*\\{[\\s\\S]{0,120}?\\burl\\s*:\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-curl-wget-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:curl|wget)(?:\\.exe)?\\b[\\s\\S]{0,200}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-alamofire-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bAlamofire\\.(?:request|download|upload)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-url-string",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURL\\s*\\(\\s*string\\s*:\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-urlsession-task",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLSession(?:\\.shared)?[\\s\\S]{0,120}?\\.(?:dataTask|downloadTask|uploadTask)\\s*\\(\\s*(?:with\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-tabs-create-update-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:chrome|browser)\\.tabs\\.(?:create|update)\\s*\\(\\s*\\{[\\s\\S]{0,200}?\\burl\\s*:\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-rundll32-regsvr32",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\brundll32(?:\\.exe)?\\b[\\s\\S]{0,200}?FileProtocolHandler\\s+[\\\"']?(https?://[^\\s\\\"'<>]{8,300})|\\bregsvr32(?:\\.exe)?\\b[\\s\\S]{0,160}?/i\\s*:\\s*[\\\"']?(https?://[^\\s\\\"'<>]{8,300}))"
+    },
+    {
+      "id": "swift-uiapplication-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bUIApplication(?:\\.shared)?\\.(?:open|openURL)\\s*\\(\\s*(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-wkwebview-load",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.load(?:Request)?\\s*\\(\\s*URLRequest\\s*\\(\\s*url\\s*:\\s*(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-sfsafari-vc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bSFSafariViewController\\s*\\(\\s*url\\s*:\\s*(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "kotlin-ktor-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:client|httpClient|ktorClient)\\.(?:get|post|put|delete|patch|head)\\s*(?:<[^>]{0,60}>)?\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-axios-method-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\baxios\\s*\\.\\s*(?:get|post|put|delete|head|patch|request)\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-axios-config-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\baxios\\s*\\(\\s*\\{[\\s\\S]{0,200}?\\burl\\s*:\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "native-msiexec-hh-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bmsiexec(?:\\.exe)?\\b[\\s\\S]{0,120}?(?:/i|/package)\\s+[\\\"']?(https?://[^\\s\\\"'<>]{8,300})|\\bhh(?:\\.exe)?\\s+[\\\"']?(https?://[^\\s\\\"'<>]{8,300}))"
+    },
+    {
+      "id": "swift-asweb-auth-session",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bASWebAuthenticationSession\\s*\\(\\s*url\\s*:\\s*(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "macos-nsworkspace-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bNSWorkspace(?:\\.shared)?\\.open\\s*\\(\\s*(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-httpclient-getasync",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.(?:GetAsync|PostAsync|PutAsync|DeleteAsync|PatchAsync)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "android-picasso-glide-volley",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bPicasso\\b[\\s\\S]{0,80}?\\.load\\s*\\(|\\bGlide\\b[\\s\\S]{0,100}?\\.load\\s*\\(|\\bStringRequest\\s*\\(\\s*[^,]{0,80},\\s*)[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-jquery-method-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)(?:\\$|jQuery)\\s*\\.\\s*(?:get|post|getJSON|ajax)\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-gm-xmlhttp-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:GM_xmlhttpRequest|GM\\.xmlHttpRequest)\\s*\\(\\s*\\{[\\s\\S]{0,200}?\\burl\\s*:\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "native-cmstp-odbcconf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bcmstp(?:\\.exe)?\\b[\\s\\S]{0,160}?[\\\"'](https?://[^\\\"']{8,300})[\\\"']|\\bodbcconf(?:\\.exe)?\\b[\\s\\S]{0,160}?(?:/a\\s+\\{|REGSVR\\s+)[\\s\\S]{0,80}?[\\\"'](https?://[^\\\"']{8,300})[\\\"'])"
+    },
+    {
+      "id": "dotnet-navigate-to-string",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.NavigateToString\\s*\\(\\s*[\\\"']([^\\\"']{0,400}https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "dotnet-cefsharp-load",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ChromiumWebBrowser|IWebBrowser)\\b[\\s\\S]{0,120}?\\.(?:Load|LoadUrl)\\s*\\(\\s*[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "android-coil-load",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:coil|imageLoader|ImageRequest\\.Builder)\\b[\\s\\S]{0,120}?(?:\\.load|data)\\s*[(\\s]+[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "swift-kingfisher-sdweb",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bkingfisher\\b[\\s\\S]{0,80}?|\\bsd_setImage\\s*\\(\\s*with\\s*:\\s*|\\bSDWebImage\\b[\\s\\S]{0,100}?)(?:URL\\s*\\(\\s*string\\s*:\\s*)?[\\\"'](https?://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "js-superagent-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bsuperagent\\s*\\.\\s*(?:get|post|put|delete|patch|head)\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-needle-method",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bneedle\\s*\\.\\s*(?:get|post|put|delete|patch|head)\\s*\\(\\s*[\\\"']((?:https?|wss?)://[^\\\"']{8,300})[\\\"']"
+    },
+    {
+      "id": "native-wmic-forfiles",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bwmic(?:\\.exe)?\\b[\\s\\S]{0,200}?https?://"
+    },
+    {
+      "id": "native-infdefaultinstall",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bInfDefaultInstall(?:\\.exe)?\\b\\s+[\"']?(https?://[^\\s\"'<>]{8,300})"
+    },
+    {
+      "id": "dotnet-webbrowser-navigate",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebBrowser\\b[\\s\\S]{0,80}?\\.Navigate\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "ps-net-webclient",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)Net\\.WebClient[\\s\\S]{0,80}?DownloadString\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "perl-lwp-simple",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:get|getstore)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "ruby-open-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURI\\.open\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "js-ky-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bky\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "js-ofetch-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bofetch\\s*\\(\\s*`((?:https?|wss?)://[^`]{8,300})`"
+    },
+    {
+      "id": "rust-reqwest-ureq",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:reqwest|ureq)::(?:get|post)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "java-httpclient-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpRequest\\.newBuilder"
+    },
+    {
+      "id": "java-apache-httpget",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp(?:Get|Post)\\s*\\(\\s*[\"'](https?://[^\"']{8,300})[\"']"
+    },
+    {
+      "id": "asp-shell-application",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bShell\\.Application\\b[\\s\\S]{0,80}?ShellExecute"
+    },
+    {
+      "id": "ps-start-bitstransfer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bStart-BitsTransfer\\b"
+    },
+    {
+      "id": "objc-nsurl-urlwithstring",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bURLWithString\\s*:"
+    },
+    {
+      "id": "js-chrome-downloads",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:chrome|browser)\\.downloads\\.download"
+    },
+    {
+      "id": "rust-isahc-surf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:isahc|surf)::(?:get|post)\\s*\\("
+    },
+    {
+      "id": "java-ion-with-load",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bIon\\.with\\s*\\("
+    },
+    {
+      "id": "dotnet-webrequest-create",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWebRequest\\.Create\\s*\\("
+    },
+    {
+      "id": "ps-iex-download",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:IEX|Invoke-Expression)\\b[\\s\\S]{0,80}?DownloadString"
+    },
+    {
+      "id": "objc-nsurlconnection",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bNSURLConnection\\b"
+    },
+    {
+      "id": "cf-cfhttp-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)<cfhttp\\b[^>]*\\burl\\s*="
+    },
+    {
+      "id": "js-sendbeacon-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)sendBeacon\\s*\\(\\s*`"
+    },
+    {
+      "id": "rust-minreq-attohttpc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:minreq|attohttpc)::(?:get|post)\\s*\\("
+    },
+    {
+      "id": "native-xdg-open-start",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bxdg-open\\s+"
+    },
+    {
+      "id": "dotnet-processstartinfo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bProcessStartInfo\\b"
+    },
+    {
+      "id": "java-volley-stringrequest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bStringRequest\\s*\\("
+    },
+    {
+      "id": "rust-reqwest-blocking",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\breqwest::blocking::"
+    },
+    {
+      "id": "js-http-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bhttp\\.request\\s*\\("
+    },
+    {
+      "id": "rust-hyper-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhyper::(?:Request|Client)"
+    },
+    {
+      "id": "ruby-faraday-httparty",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Faraday|HTTParty)\\.(?:get|post)"
+    },
+    {
+      "id": "go-colly-visit",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.Visit\\s*\\(\\s*[\\\"']https?://"
+    },
+    {
+      "id": "go-resty-r",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bresty\\b"
+    },
+    {
+      "id": "py-scrapy-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bscrapy\\.Request\\s*\\("
+    },
+    {
+      "id": "perl-lwp-useragent",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bLWP::UserAgent\\b"
+    },
+    {
+      "id": "perl-mojo-useragent",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bMojo::UserAgent\\b"
+    },
+    {
+      "id": "native-curl-easy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcurl_easy_setopt\\b[\\s\\S]{0,80}?CURLOPT_URL"
+    },
+    {
+      "id": "mobile-capacitor-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttp\\.(?:get|post|request)\\s*\\(\\s*\\{"
+    },
+    {
+      "id": "js-tabs-create-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:chrome|browser)\\.tabs\\.(?:create|update)\\s*\\("
+    },
+    {
+      "id": "perl-www-mechanize",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWWW::Mechanize\\b"
+    },
+    {
+      "id": "ruby-typhoeus",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bTyphoeus\\.(?:get|post)"
+    },
+    {
+      "id": "py-pycurl-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:pycurl|setopt).*URL"
+    },
+    {
+      "id": "py-httplib2-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhttplib2\\.Http\\b"
+    },
+    {
+      "id": "js-workbox-route",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bworkbox\\b"
+    },
+    {
+      "id": "mobile-cordova-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcordova\\.plugin\\.http\\b"
+    },
+    {
+      "id": "mobile-rn-linking-openurl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bLinking\\.openURL\\s*\\("
+    },
+    {
+      "id": "js-unsafewindow-location",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bunsafeWindow\\b"
+    },
+    {
+      "id": "dart-dio-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDio\\s*\\("
+    },
+    {
+      "id": "dart-http-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhttp\\.(?:get|post)\\s*\\("
+    },
+    {
+      "id": "elixir-httpoison-tesla",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HTTPoison|Tesla)\\."
+    },
+    {
+      "id": "scala-sttp-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\buri\\s*\\\""
+    },
+    {
+      "id": "clojure-clj-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:client/|http/)(?:get|post)"
+    },
+    {
+      "id": "r-httr-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhttr::(?:GET|POST)"
+    },
+    {
+      "id": "julia-http-get",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHTTP\\.(?:get|post)\\s*\\("
+    },
+    {
+      "id": "crystal-http-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHTTP::Client\\."
+    },
+    {
+      "id": "native-aria2c-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\baria2c(?:\\.exe)?\\b"
+    },
+    {
+      "id": "swift-af-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bAF\\.(?:request|download)\\s*\\("
+    },
+    {
+      "id": "dotnet-frombase64string",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bFromBase64String\\s*\\("
+    },
+    {
+      "id": "ps-encodedcommand",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)-(?:EncodedCommand|enc)\\s+"
+    },
+    {
+      "id": "js-location-href-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\blocation(?:\\.href)?\\s*="
+    },
+    {
+      "id": "java-volley-image-json",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+(?:ImageRequest|JsonObjectRequest)\\s*\\("
+    },
+    {
+      "id": "go-fasthttp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bfasthttp\\.(?:Get|Post)"
+    },
+    {
+      "id": "py-urllib3-request",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\burllib3\\b"
+    },
+    {
+      "id": "native-git-clone-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgit(?:\\.exe)?\\s+clone\\b"
+    },
+    {
+      "id": "native-pip-install-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bpip(?:3)?(?:\\.exe)?\\s+install\\b"
+    },
+    {
+      "id": "native-npm-install-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnpm(?:\\.cmd)?\\s+(?:i|install|add)\\b"
+    },
+    {
+      "id": "js-frame-location-assign",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\b(?:top|self|parent)\\.location"
+    },
+    {
+      "id": "css-background-image-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bbackground(?:-image)?\\s*:"
+    },
+    {
+      "id": "native-winexec-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWinExec\\s*\\("
+    },
+    {
+      "id": "native-yarn-pnpm-bun-add",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:yarn|pnpm|bun)\\s+(?:add|install)\\b"
+    },
+    {
+      "id": "native-cargo-install-git",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcargo(?:\\.exe)?\\s+install\\b[\\s\\S]{0,40}?--git"
+    },
+    {
+      "id": "native-go-get-install",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgo(?:\\.exe)?\\s+(?:get|install)\\b"
+    },
+    {
+      "id": "native-composer-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcomposer(?:\\.phar)?\\s+(?:require|create-project)\\b"
+    },
+    {
+      "id": "native-gem-install-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgem(?:\\.cmd)?\\s+install\\b"
+    },
+    {
+      "id": "native-createprocess-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCreateProcess[AW]?\\s*\\("
+    },
+    {
+      "id": "native-deno-run-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bdeno(?:\\.exe)?\\s+(?:run|install)\\b"
+    },
+    {
+      "id": "js-webtransport",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnew\\s+WebTransport\\s*\\("
+    },
+    {
+      "id": "native-winget-choco-scoop",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:winget|choco|scoop)\\s+(?:install|add)\\b"
+    },
+    {
+      "id": "native-helm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bhelm(?:\\.exe)?\\s+(?:repo\\s+add|install)\\b"
+    },
+    {
+      "id": "native-kubectl-apply-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bkubectl(?:\\.exe)?\\s+(?:apply|create)\\b"
+    },
+    {
+      "id": "native-explorer-browser-start",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:\\bexplorer(?:\\.exe)?\\s+|\\bstart\\s+)"
+    },
+    {
+      "id": "go-grpc-dial",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgrpc\\.(?:Dial|NewClient)\\s*\\("
+    },
+    {
+      "id": "js-mqtt-connect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bmqtt\\.connect\\s*\\("
+    },
+    {
+      "id": "native-dotnet-nuget-source",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:dotnet(?:\\.exe)?\\s+tool\\s+install|nuget(?:\\.exe)?\\s+install)\\b"
+    },
+    {
+      "id": "ps-command-download-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:powershell|pwsh).{0,40}?(?:-Command|-c)\\b"
+    },
+    {
+      "id": "native-docker-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:docker|podman)(?:\\.exe)?\\s+(?:pull|run|build)\\b"
+    },
+    {
+      "id": "native-brew-conda-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:brew|conda|mamba)(?:\\.exe)?\\s+install\\b"
+    },
+    {
+      "id": "dotnet-assembly-load-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bAssembly\\.(?:LoadFrom|LoadFile|Load)\\s*\\("
+    },
+    {
+      "id": "mobile-inappbrowser-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:InAppBrowser|WebBrowser|Browser)\\.(?:open|openBrowserAsync)\\s*\\("
+    },
+    {
+      "id": "js-nats-amqp-connect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:nats|amqp)\\.connect\\s*\\("
+    },
+    {
+      "id": "js-redis-create-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bredis\\.createClient\\s*\\("
+    },
+    {
+      "id": "native-browser-app-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:chromium|chrome|msedge|firefox).{0,40}?(?:--app=|-url\\s+)"
+    },
+    {
+      "id": "java-load-data-base-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.loadDataWithBaseURL\\s*\\("
+    },
+    {
+      "id": "native-ansible-galaxy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bansible-galaxy\\b"
+    },
+    {
+      "id": "native-terraform-source-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:source|backend)\\s*=\\s*[\\\"']https?://"
+    },
+    {
+      "id": "native-snap-flatpak-pipx",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:snap|flatpak|pipx)\\s+install\\b"
+    },
+    {
+      "id": "js-shell-open-external",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.openExternal\\s*\\("
+    },
+    {
+      "id": "js-electron-load-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\.loadURL\\s*\\("
+    },
+    {
+      "id": "js-use-navigate-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bnavigate\\s*\\(\\s*[\\\"']https?://"
+    },
+    {
+      "id": "native-curl-wget-output",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:curl|wget).{0,40}?(?:-o|-O|--output)\\b"
+    },
+    {
+      "id": "native-curl-pipe-shell",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:curl|wget).{0,200}?\\|.{0,20}?(?:sh|bash)\\b"
+    },
+    {
+      "id": "native-vagrant-box-add",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bvagrant(?:\\.exe)?\\s+box\\s+add\\b"
+    },
+    {
+      "id": "native-packer-iso-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\biso_urls?\\s*="
+    },
+    {
+      "id": "native-nix-install-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:nix-env|nix\\s+profile|nix-shell)\\b"
+    },
+    {
+      "id": "native-apt-deb-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:apt-get|apt)\\s+install\\b"
+    },
+    {
+      "id": "dotnet-webview2-source",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:WebView2|CoreWebView2)\\.?Source\\s*="
+    },
+    {
+      "id": "native-azcopy-rclone",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:azcopy|rclone)\\s+(?:copy|sync|cp)\\b"
+    },
+    {
+      "id": "js-node-e-fetch",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:node|bun)\\s+-e\\b"
+    },
+    {
+      "id": "py-c-urlopen",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bpython(?:3)?\\s+-c\\b"
+    },
+    {
+      "id": "js-url-parse",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bURL\\.parse\\s*\\("
+    },
+    {
+      "id": "native-schtasks-tr",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bschtasks(?:\\.exe)?\\b[\\s\\S]{0,40}?/(?:TR|tr)\\b"
+    },
+    {
+      "id": "native-mshta-javascript",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bmshta(?:\\.exe)?\\s+['\\\"]?javascript:"
+    },
+    {
+      "id": "native-curl-pipe-iex",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:curl|wget).{0,200}?\\|.{0,20}?(?:iex|Invoke-Expression)\\b"
+    },
+    {
+      "id": "ps-register-psrepository",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRegister-PSRepository\\b"
+    },
+    {
+      "id": "php-r-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bphp(?:\\.exe)?\\s+-r\\b"
+    },
+    {
+      "id": "ruby-e-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bruby(?:\\.exe)?\\s+-e\\b"
+    },
+    {
+      "id": "r-download-file",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bdownload\\.file\\s*\\("
+    },
+    {
+      "id": "native-axel-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\baxel(?:\\.exe)?\\b"
+    },
+    {
+      "id": "native-puppet-module",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bpuppet(?:\\.exe)?\\s+module\\s+install\\b"
+    },
+    {
+      "id": "native-ossutil-coscmd-qshell",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ossutil|coscmd|qshell)\\b"
+    },
+    {
+      "id": "native-mc-minio",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bmc\\s+(?:cp|mirror)\\b"
+    },
+    {
+      "id": "native-svn-hg",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:svn\\s+(?:checkout|co|export)|hg\\s+clone)\\b"
+    },
+    {
+      "id": "native-git-submodule",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bgit\\s+submodule\\s+add\\b"
+    },
+    {
+      "id": "ps-new-scheduledtaskaction",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bNew-ScheduledTaskAction\\b"
+    },
+    {
+      "id": "ps-install-package-source",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bInstall-Package(?:Provider)?\\b"
+    },
+    {
+      "id": "native-cpanm-luarocks",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:cpanm|luarocks)\\b"
+    },
+    {
+      "id": "native-obsutil-bcecmd",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:obsutil|bcecmd)\\b"
+    },
+    {
+      "id": "js-url-canparse",
+      "source_tag": "pack-rule",
+      "pattern": "(?i)\\bURL\\.canParse\\s*\\("
+    },
+    {
+      "id": "native-installutil-regasm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:installutil|regasm|regsvcs)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-msbuild-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bmsbuild(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-syncappv",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bSyncAppvPublishingServer\\\\b"
+    },
+    {
+      "id": "native-busybox-wget",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bbusybox\\\\s+wget\\\\b"
+    },
+    {
+      "id": "ps-install-module-script",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bInstall-(?:Module|Script)\\\\b"
+    },
+    {
+      "id": "native-salt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:salt-call|salt)\\\\b"
+    },
+    {
+      "id": "native-kustomize-build",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bkustomize\\\\s+build\\\\b"
+    },
+    {
+      "id": "native-ansible-playbook",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bansible-playbook\\\\b"
+    },
+    {
+      "id": "native-flyway-liquibase",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:flyway|liquibase)\\\\b"
+    },
+    {
+      "id": "native-pcalua-msdt",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:pcalua|msdt)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-bolt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bbolt\\\\s+(?:command|plan|script)\\\\b"
+    },
+    {
+      "id": "native-chef-knife",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:chef-client|knife)\\\\b"
+    },
+    {
+      "id": "native-poetry-uv",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:poetry\\\\s+add|uv\\\\s+(?:add|pip))\\\\b"
+    },
+    {
+      "id": "native-npx-bunx-dlx",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:npx|bunx|pnpm\\\\s+dlx|yarn\\\\s+dlx)\\\\b"
+    },
+    {
+      "id": "native-scoop-bucket-choco-src",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:scoop\\\\s+bucket\\\\s+add|choco\\\\s+source\\\\s+add)\\\\b"
+    },
+    {
+      "id": "native-conan-vcpkg",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:conan\\\\s+install|vcpkg\\\\s+install)\\\\b"
+    },
+    {
+      "id": "native-presentationhost-ieexec",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:presentationhost|ieexec)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-mshta-vbscript",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bmshta(?:\\\\.exe)?\\\\s+[\\\"']?vbscript:"
+    },
+    {
+      "id": "native-wscript-cscript",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:wscript|cscript)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-ftp-tftp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ftp|tftp)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-certreq",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bcertreq(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-extrac32-replace-print",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:extrac32|replace\\\\.exe|print\\\\.exe)\\\\b"
+    },
+    {
+      "id": "native-crane-skopeo-oras",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:crane|skopeo|oras)\\\\s+(?:copy|pull|push|fetch)\\\\b"
+    },
+    {
+      "id": "native-pulumi-serverless",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:pulumi|serverless)\\\\b"
+    },
+    {
+      "id": "native-helm-pull",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bhelm\\\\s+pull\\\\b"
+    },
+    {
+      "id": "native-mshta-about",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bmshta(?:\\\\.exe)?\\\\s+[\\\"']?about:"
+    },
+    {
+      "id": "native-scriptrunner",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bScriptRunner(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-appvlp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bAppVLP(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-mavinject",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bmavinject(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-wsl-bash-c",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:wsl|bash)(?:\\\\.exe)?\\\\b.{0,40}?(?:-c|--)"
+    },
+    {
+      "id": "native-esentutl-diskshadow",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:esentutl|diskshadow)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-xwizard-openwith",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:xwizard|OpenWith|LaunchWinApp)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-bginfo-cdb",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:bginfo|cdb|windbg)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-uac-lolbas",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:fodhelper|eventvwr|wsreset|sdclt|computerdefaults|slui)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-regedit-reg-import",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:regedit(?:\\\\.exe)?|reg\\\\s+(?:import|add))\\\\b"
+    },
+    {
+      "id": "native-argocd-flux",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:argocd|flux)\\\\b"
+    },
+    {
+      "id": "native-nomad-consul-vault",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:nomad|consul|vault)\\\\b"
+    },
+    {
+      "id": "native-istioctl-linkerd",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:istioctl|linkerd)\\\\b"
+    },
+    {
+      "id": "native-helm-upgrade",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bhelm\\\\s+upgrade\\\\b"
+    },
+    {
+      "id": "native-kubectl-run-create",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\bkubectl\\\\s+(?:run|create|apply)\\\\b"
+    },
+    {
+      "id": "native-pcwrun-msconfig",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:pcwrun|msconfig)(?:\\\\.exe)?\\\\b"
+    },
+    {
+      "id": "native-psexec-paexec",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:psexec|paexec)(?:\\.exe)?\\b"
+    },
+    {
+      "id": "native-tunnel-ngrok-cf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ngrok|cloudflared|localtunnel)\\b"
+    },
+    {
+      "id": "native-chisel-ligolo-frp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:chisel|ligolo|frpc|frps)\\b"
+    },
+    {
+      "id": "php-include-remote-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:include|require)(?:_once)?\\s*\\(?\\s*['\\\"]https?://"
+    },
+    {
+      "id": "php-eval-fget",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:eval|assert)\\s*\\(\\s*file_get_contents\\s*\\("
+    },
+    {
+      "id": "php-proc-open-popen",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:proc_open|popen|pcntl_exec)\\s*\\("
+    },
+    {
+      "id": "php-simplepie-magpie",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SimplePie|MagpieRSS|fetch_rss|fetch_feed)\\b"
+    },
+    {
+      "id": "native-v2ray-xray-clash",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:v2ray|xray|clash|mihomo|sing-box)\\b"
+    },
+    {
+      "id": "java-runtime-exec",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRuntime\\.getRuntime\\s*\\(\\s*\\)\\s*\\.exec\\s*\\("
+    },
+    {
+      "id": "java-drivermanager",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDriverManager\\.getConnection\\s*\\("
+    },
+    {
+      "id": "java-urlclassloader-mlet",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:URLClassLoader|MLet|JarInputStream)\\b"
+    },
+    {
+      "id": "java-jndi-ldap-rmi",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)(?:ldap|rmi|iiop|jndi)://"
+    },
+    {
+      "id": "native-gradle-mvn",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:gradle(?:w)?|mvn|mvnw)\\b"
+    },
+    {
+      "id": "native-jbang-jshell",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:jbang|jshell)\\b"
+    },
+    {
+      "id": "native-sbt-lein-coursier",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:sbt|lein|coursier)\\\\b"
+    },
+    {
+      "id": "native-groovy-kotlin-e",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:groovy|kotlin)\\s+-e\\b"
+    },
+    {
+      "id": "php-readgzfile",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\breadgzfile\\s*\\("
+    },
+    {
+      "id": "php-parse-ini-meta",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:parse_ini_file|get_meta_tags)\\s*\\("
+    },
+    {
+      "id": "php-hash-file-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:md5_file|sha1_file|hash_file)\\s*\\("
+    },
+    {
+      "id": "java-documentbuilder-parse",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDocumentBuilder\\b[\\s\\S]{0,80}?\\.parse\\s*\\("
+    },
+    {
+      "id": "java-sax-build-parse",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SAXBuilder|SAXParser)\\b"
+    },
+    {
+      "id": "java-groovyshell-eval",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bGroovyShell\\b"
+    },
+    {
+      "id": "java-scriptengine-eval",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bScriptEngine(?:Manager)?\\b"
+    },
+    {
+      "id": "native-rsync-wget-r",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:rsync|wget\\s+-r|curl\\s+--remote-name)\\b"
+    },
+    {
+      "id": "php-xmlreader-open",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bXMLReader::open\\s*\\("
+    },
+    {
+      "id": "php-gzopen-bzopen",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:gzopen|bzopen|gzfile)\\s*\\("
+    },
+    {
+      "id": "java-objectmapper-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bObjectMapper\\b[\\s\\S]{0,40}?\\.(?:readValue|readTree)"
+    },
+    {
+      "id": "java-yaml-load-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Yaml|SnakeYAML)\\b"
+    },
+    {
+      "id": "java-xstream-fromxml",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bXStream\\b[\\s\\S]{0,40}?\\.fromXML"
+    },
+    {
+      "id": "java-jaxb-unmarshal",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Unmarshaller|JAXBContext)\\b"
+    },
+    {
+      "id": "java-objectinput-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bObjectInputStream\\b"
+    },
+    {
+      "id": "native-lftp-ncftp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:lftp|ncftpget|ncftp)\\b"
+    },
+    {
+      "id": "php-ftp-get-put",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bftp_(?:get|put|nb_get|ssl_connect)\\s*\\("
+    },
+    {
+      "id": "php-ssh2-connect-scp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bssh2_(?:connect|scp_recv|scp_send)\\s*\\("
+    },
+    {
+      "id": "php-ldap-connect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bldap_connect\\s*\\("
+    },
+    {
+      "id": "php-mysqli-pg-connect",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:mysqli_connect|pg_connect)\\s*\\("
+    },
+    {
+      "id": "java-dircontext-ldap",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:InitialDirContext|InitialLdapContext)\\b"
+    },
+    {
+      "id": "java-mongo-client-uri",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MongoClients\\.create|MongoClientURI)\\b"
+    },
+    {
+      "id": "native-scp-pscp-winscp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:scp|pscp|winscp|sftp)(?:\\.exe)?\\b"
+    },
+    {
+      "id": "native-socat-ncat",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:socat|ncat)(?:\\.exe)?\\b"
+    },
+    {
+      "id": "php-predis-redis",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Predis\\\\Client|Redis::connect|new\\s+Redis\\s*\\()"
+    },
+    {
+      "id": "java-jedis-lettuce",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jedis|RedisURI|RedisClient\\.create)\\b"
+    },
+    {
+      "id": "java-elasticsearch-rest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RestHighLevelClient|RestClient\\.builder|ElasticsearchClient)\\b"
+    },
+    {
+      "id": "java-cassandra-cql",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CqlSession\\.builder|withCloudSecureConnectBundle)\\b"
+    },
+    {
+      "id": "php-solr-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SolrClient|Apache_Solr_Service)\\b"
+    },
+    {
+      "id": "native-redis-cli",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bredis-cli(?:\\.exe)?\\b"
+    },
+    {
+      "id": "java-couchbase-cluster",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCluster\\.connect\\s*\\("
+    },
+    {
+      "id": "php-memcached-server",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bMemcached\\b[\\s\\S]{0,40}?addServer"
+    },
+    {
+      "id": "java-s3-minio",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AmazonS3|S3Client|MinioClient)\\b"
+    },
+    {
+      "id": "php-s3-aws",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:S3Client|Aws\\\\S3\\\\S3Client)\\b"
+    },
+    {
+      "id": "java-neo4j-bolt",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bGraphDatabase\\.driver\\s*\\("
+    },
+    {
+      "id": "java-influx-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bInfluxDBClientFactory\\b"
+    },
+    {
+      "id": "php-oss-cos-qiniu",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OssClient|Qcloud\\\\Cos\\\\Client)\\b"
+    },
+    {
+      "id": "dotnet-blob-service",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bBlobServiceClient\\b"
+    },
+    {
+      "id": "native-aws-s3-cli",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\baws\\s+s3\\s+(?:cp|sync)\\b"
+    },
+    {
+      "id": "java-clickhouse-jdbc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ClickHouseDataSource|jdbc:clickhouse)\\b"
+    },
+    {
+      "id": "java-etcd-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Client\\.builder|jetcd\\.Client)\\b"
+    },
+    {
+      "id": "java-nacos-config",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bNacosFactory\\b"
+    },
+    {
+      "id": "java-apollo-meta",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bapollo\\.meta\\b|setMetaDomain"
+    },
+    {
+      "id": "java-zk-curator",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CuratorFrameworkFactory|new\\s+ZooKeeper)\\b"
+    },
+    {
+      "id": "java-spring-cloud-config",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)spring\\.cloud\\.config\\.uri"
+    },
+    {
+      "id": "native-etcdctl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\betcdctl(?:\\.exe)?\\b"
+    },
+    {
+      "id": "php-nacos-sdk",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bNacosClient\\b"
+    },
+    {
+      "id": "java-consul-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bConsul\\.builder\\b"
+    },
+    {
+      "id": "java-dubbo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)dubbo://|\\bReferenceConfig\\b"
+    },
+    {
+      "id": "java-rocketmq-ns",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DefaultMQProducer|setNamesrvAddr)\\b"
+    },
+    {
+      "id": "java-pulsar-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bPulsarClient\\.builder\\b"
+    },
+    {
+      "id": "java-activemq-broker",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bActiveMQConnectionFactory\\b"
+    },
+    {
+      "id": "java-kafka-schema-registry",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)schema\\.registry\\.url"
+    },
+    {
+      "id": "java-grpc-channel",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bManagedChannelBuilder\\.forTarget\\b"
+    },
+    {
+      "id": "php-amqp-stomp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bAMQPStreamConnection\\b"
+    },
+    {
+      "id": "java-rabbit-cf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCachingConnectionFactory\\b"
+    },
+    {
+      "id": "java-seata-server",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bseata\\b|GlobalTransactionScanner"
+    },
+    {
+      "id": "java-sentinel-dashboard",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)csp\\.sentinel|Sentinel"
+    },
+    {
+      "id": "java-skywalking-oap",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)skywalking|collector\\.backend_service"
+    },
+    {
+      "id": "java-zipkin-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bZipkin\\b|zipkin\\.baseUrl"
+    },
+    {
+      "id": "java-jaeger-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bJaeger\\b|JAEGER_ENDPOINT"
+    },
+    {
+      "id": "java-otel-endpoint",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)OtlpHttpSpanExporter|OTEL_EXPORTER_OTLP_ENDPOINT"
+    },
+    {
+      "id": "java-pinpoint-collector",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)pinpoint|profiler\\.collector"
+    },
+    {
+      "id": "php-elastic-apm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)ELASTIC_APM_SERVER_URL|ElasticApm"
+    },
+    {
+      "id": "java-xxl-job-admin",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)xxl\\.job\\.admin\\.addresses"
+    },
+    {
+      "id": "java-elastic-job",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ElasticJob|ZookeeperRegistryCenter)\\b"
+    },
+    {
+      "id": "java-powerjob-server",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)powerjob\\.worker\\.server-address"
+    },
+    {
+      "id": "java-shardingsphere",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bShardingSphere\\b|mode\\.repository"
+    },
+    {
+      "id": "java-canal-connector",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bCanalConnectors?\\b"
+    },
+    {
+      "id": "java-datax-job",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDataX\\b"
+    },
+    {
+      "id": "java-flink-jobmanager",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)rest\\.address|RestClusterClient"
+    },
+    {
+      "id": "php-crontab-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bcrontab\\b"
+    },
+    {
+      "id": "java-hutool-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bHttpUtil\\.(?:get|post|downloadFile)\\b"
+    },
+    {
+      "id": "java-forest-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bForest\\.(?:get|post)\\b|@Get\\s*\\("
+    },
+    {
+      "id": "java-easyexcel-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bEasyExcel\\.(?:read|write)\\b"
+    },
+    {
+      "id": "java-poi-workbook-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWorkbookFactory\\.create\\b"
+    },
+    {
+      "id": "php-swoole-http-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)Swoole\\\\Coroutine\\\\Http\\\\Client|Co\\\\Http\\\\Client"
+    },
+    {
+      "id": "php-workerman-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)Workerman\\\\Http\\\\Client"
+    },
+    {
+      "id": "java-resty-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bResty\\.(?:get|post)\\b"
+    },
+    {
+      "id": "php-guzzle-pool",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)GuzzleHttp\\\\Pool|Pool::batch"
+    },
+    {
+      "id": "java-justauth",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JustAuth|AuthConfig)\\b"
+    },
+    {
+      "id": "java-satoken-sso",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)sa-token\\.sso\\."
+    },
+    {
+      "id": "java-redisson-addr",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bRedisson\\b|useSingleServer|setAddress"
+    },
+    {
+      "id": "java-wxjava-mp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bWxMpService\\b"
+    },
+    {
+      "id": "java-alipay-gateway",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDefaultAlipayClient\\b|gatewayUrl"
+    },
+    {
+      "id": "php-easywechat",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bEasyWeChat\\b"
+    },
+    {
+      "id": "java-druid-stat",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDruidDataSource\\b"
+    },
+    {
+      "id": "php-socialite",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bSocialite\\b"
+    },
+    {
+      "id": "java-knife4j-swagger",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bknife4j\\b|springdoc\\.swagger-ui"
+    },
+    {
+      "id": "java-actuator-admin",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)spring\\.boot\\.admin\\.client\\.url"
+    },
+    {
+      "id": "java-aliyun-sms",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bDefaultAcsClient\\b|dysmsapi"
+    },
+    {
+      "id": "java-tencent-sms",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bSmsClient\\b|tencentcloudapi"
+    },
+    {
+      "id": "php-easy-sms",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bEasySms\\b"
+    },
+    {
+      "id": "java-dingtalk-webhook",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)dingtalk|oapi\\.dingtalk\\.com"
+    },
+    {
+      "id": "java-feishu-webhook",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)feishu|open\\.feishu\\.cn"
+    },
+    {
+      "id": "java-wecom-webhook",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)qyapi\\.weixin\\.qq\\.com|WeCom"
+    },
+    {
+      "id": "java-jimureport-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JimuReport|jmreport|UReport)\\b"
+    },
+    {
+      "id": "java-magic-api-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MagicAPI|magic-api)\\b"
+    },
+    {
+      "id": "java-jeecg-domain",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JeecgBoot|domainURL)\\b"
+    },
+    {
+      "id": "java-jpush-push",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JPushClient|api\\.jpush\\.cn|GetuiPush)\\b"
+    },
+    {
+      "id": "java-onlyoffice-ds",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OnlyOffice|DocumentServer)\\b"
+    },
+    {
+      "id": "php-yansongda-pay",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Yansongda\\\\Pay|yansongda)\\b"
+    },
+    {
+      "id": "java-flowable-rest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Flowable|Camunda)\\b"
+    },
+    {
+      "id": "php-crmeb-api",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CRMEB|crmeb|ShopXO)\\b"
+    },
+    {
+      "id": "php-fastadmin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FastAdmin|__CDN__)\\b"
+    },
+    {
+      "id": "php-codeigniter-curl",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CodeIgniter|CI_Controller)\\b"
+    },
+    {
+      "id": "php-phalcon-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\bPhalcon\\\\Http\\b"
+    },
+    {
+      "id": "java-sofa-rpc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SOFARPC|SOFABoot)\\b"
+    },
+    {
+      "id": "java-rsocket-setup",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RSocket|RSocketRequester)\\b"
+    },
+    {
+      "id": "java-hasura-graphql",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Hasura|/v1/graphql)\\b"
+    },
+    {
+      "id": "js-supabase-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:supabase|SUPABASE_URL)\\b"
+    },
+    {
+      "id": "js-firebase-db",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:firebase|databaseURL)\\b"
+    },
+    {
+      "id": "php-dcat-admin",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dcat\\\\Admin|dcat-admin)\\b"
+    },
+    {
+      "id": "php-filament-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Filament|filament)\\b"
+    },
+    {
+      "id": "php-ueditor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:UEDITOR_CONFIG|UEditor|serverUrl)\\b"
+    },
+    {
+      "id": "php-kindeditor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:KindEditor|uploadJson)\\b"
+    },
+    {
+      "id": "java-micronaut-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Micronaut|@Client)\\b"
+    },
+    {
+      "id": "java-quarkus-rest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Quarkus|RegisterRestClient)\\b"
+    },
+    {
+      "id": "java-kkfileview",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:KKFileView|kkFileView)\\b"
+    },
+    {
+      "id": "java-jersey-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ClientBuilder|JerseyClient)\\b"
+    },
+    {
+      "id": "php-ckeditor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CKEDITOR|filebrowserImageUploadUrl)\\b"
+    },
+    {
+      "id": "php-tinymce-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:tinymce|images_upload_url)\\b"
+    },
+    {
+      "id": "java-helidon-webclient",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Helidon|io\\.helidon)\\b"
+    },
+    {
+      "id": "java-dropwizard-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dropwizard|io\\.dropwizard)\\b"
+    },
+    {
+      "id": "java-cxf-client",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JaxWsProxyFactoryBean|ApacheCxf)\\b"
+    },
+    {
+      "id": "java-fastdfs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FastDFS|SeaweedFS)\\b"
+    },
+    {
+      "id": "js-sentry-dsn",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Sentry\\.init|SENTRY_DSN)\\b"
+    },
+    {
+      "id": "js-stripe-paypal",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:loadStripe|paypal\\.Buttons)\\b"
+    },
+    {
+      "id": "java-meilisearch-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Meilisearch|Typesense|Algolia)\\b"
+    },
+    {
+      "id": "java-keycloak-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Keycloak|Casdoor|Authing)\\b"
+    },
+    {
+      "id": "java-apisix-gateway",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:APISIX|Traefik)\\b"
+    },
+    {
+      "id": "java-prometheus-grafana",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Prometheus|Grafana|Alertmanager)\\b"
+    },
+    {
+      "id": "java-rabbitmq-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RabbitMQ|spring\\.rabbitmq)\\b"
+    },
+    {
+      "id": "js-socketio-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:socket\\.io|SockJS)\\b"
+    },
+    {
+      "id": "js-map-sdk-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:BMap|AMap|api\\.map\\.baidu\\.com)\\b"
+    },
+    {
+      "id": "js-matomo-analytics",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:matomo|hm\\.baidu\\.com|umami)\\b"
+    },
+    {
+      "id": "java-jenkins-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jenkins|JENKINS_URL|GitLab)\\b"
+    },
+    {
+      "id": "java-harbor-nexus",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Harbor|Nexus|Artifactory)\\b"
+    },
+    {
+      "id": "java-vault-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:VAULT_ADDR|spring\\.cloud\\.vault)\\b"
+    },
+    {
+      "id": "java-twilio-sendgrid",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Twilio|SendGrid|Mailgun)\\b"
+    },
+    {
+      "id": "java-openai-ollama",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenAI|Ollama|Dify)\\b"
+    },
+    {
+      "id": "php-symfony-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HttpClient::create|Symfony\\\\Component\\\\HttpClient)\\b"
+    },
+    {
+      "id": "java-hibernate-jdbc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:hibernate\\.connection\\.url|spring\\.datasource\\.url)\\b"
+    },
+    {
+      "id": "js-ga-gtm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:gtag\\(|googletagmanager)\\b"
+    },
+    {
+      "id": "java-ruoyi-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RuoYi|ruoyi-vue|VUE_APP_BASE_API)\\b"
+    },
+    {
+      "id": "java-shiro-pac4j",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ShiroFilterFactoryBean|pac4j|callbackUrl)\\b"
+    },
+    {
+      "id": "java-opensearch-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenSearch|RestHighLevelClient)\\b"
+    },
+    {
+      "id": "java-doris-starrocks",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Doris|StarRocks|StreamLoad)\\b"
+    },
+    {
+      "id": "java-mqtt-emqx",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:EMQX|HiveMQ|MqttClient)\\b"
+    },
+    {
+      "id": "java-vector-db",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Milvus|Weaviate|Qdrant)\\b"
+    },
+    {
+      "id": "php-strapi-directus",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Strapi|Directus|STRAPI_URL)\\b"
+    },
+    {
+      "id": "java-appsmith-retool",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Appsmith|Retool|Tooljet)\\b"
+    },
+    {
+      "id": "java-portainer-rancher",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Portainer|Rancher|Kubesphere)\\b"
+    },
+    {
+      "id": "java-sonarqube-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SonarQube|sonar\\.host\\.url)\\b"
+    },
+    {
+      "id": "java-wechatpay-union",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:WxPay|WeChatPay|UnionPay|Payjs)\\b"
+    },
+    {
+      "id": "java-tdengine-iotdb",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TDengine|IoTDB|TimescaleDB)\\b"
+    },
+    {
+      "id": "java-frp-nps",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:frps|frpc|nps|gost)\\b"
+    },
+    {
+      "id": "php-ghost-hexo",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Ghost|hexo|hugo|VitePress)\\b"
+    },
+    {
+      "id": "java-hazelcast-ignite",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Hazelcast|Ignite)\\b"
+    },
+    {
+      "id": "js-langfuse-litellm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Langfuse|LiteLLM|vLLM)\\b"
+    },
+    {
+      "id": "java-snailjob-quartz",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SnailJob|Quartz|JobDetail)\\b"
+    },
+    {
+      "id": "java-mybatisplus-dynamic",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MybatisPlus|dynamic-datasource)\\b"
+    },
+    {
+      "id": "java-dolphin-airflow",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DolphinScheduler|Airflow|SeaTunnel)\\b"
+    },
+    {
+      "id": "java-dataease-metabase",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DataEase|Metabase|Superset|FineReport)\\b"
+    },
+    {
+      "id": "java-maxkey-authentik",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MaxKey|Authentik|Logto|Zitadel)\\b"
+    },
+    {
+      "id": "java-upyun-bos",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Upyun|bcebos|QingStor)\\b"
+    },
+    {
+      "id": "js-contentful-sanity",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Contentful|Sanity)\\b"
+    },
+    {
+      "id": "java-nocobase-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NocoBase|NOCOBASE_URL)\\b"
+    },
+    {
+      "id": "java-spark-iceberg",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SparkSession|Iceberg|Hudi|Paimon)\\b"
+    },
+    {
+      "id": "java-nsq-nats",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NSQ|NATS|Beanstalkd)\\b"
+    },
+    {
+      "id": "java-wireguard-tailscale",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:WireGuard|Tailscale)\\b"
+    },
+    {
+      "id": "java-jira-confluence",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jira|Confluence|YouTrack)\\b"
+    },
+    {
+      "id": "java-newrelic-appdynamics",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NewRelic|AppDynamics)\\b"
+    },
+    {
+      "id": "java-arango-orient",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ArangoDB|OrientDB|JanusGraph)\\b"
+    },
+    {
+      "id": "php-outline-notion",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Outline|Notion)\\b"
+    },
+    {
+      "id": "java-feishu-bitable",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Bitable|kdocs\\.cn|docs\\.dingtalk)\\b"
+    },
+    {
+      "id": "java-prefect-dagster",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Prefect|Dagster|Airbyte)\\b"
+    },
+    {
+      "id": "java-redash-superset",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Redash|REDASH_HOST)\\b"
+    },
+    {
+      "id": "java-hydra-ory",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HydraAdmin|Kratos|Oathkeeper)\\b"
+    },
+    {
+      "id": "java-clair-anchore",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Clair|Anchore|Grype)\\b"
+    },
+    {
+      "id": "java-coap-lwm2m",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CoAP|LwM2M|Californium)\\b"
+    },
+    {
+      "id": "java-r2-wasabi",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Wasabi|r2\\.cloudflarestorage|Backblaze)\\b"
+    },
+    {
+      "id": "php-linear-asana",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Linear|Asana|ClickUp)\\b"
+    },
+    {
+      "id": "java-caffeine-ehcache",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Caffeine|Ehcache)\\b"
+    },
+    {
+      "id": "java-flink-cdc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FlinkCDC|MySqlSource|flink-cdc)\\b"
+    },
+    {
+      "id": "java-jooq-mybatis",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DSLContext|org\\.jooq)\\b"
+    },
+    {
+      "id": "java-spring-oauth2",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AuthorizationServer|issuer-uri)\\b"
+    },
+    {
+      "id": "java-openresty-caddy",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenResty|reverse_proxy|proxy_pass)\\b"
+    },
+    {
+      "id": "java-activiti-bpm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Activiti|ProcessEngineConfiguration)\\b"
+    },
+    {
+      "id": "php-yii-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\byii\\\\httpclient\\b"
+    },
+    {
+      "id": "java-hikaricp-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HikariDataSource|HikariConfig|jdbcUrl)\\b"
+    },
+    {
+      "id": "js-plausible-umami",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:plausible|umami)\\b"
+    },
+    {
+      "id": "java-pinecone-chroma",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Pinecone|Chroma|CHROMA_HOST)\\b"
+    },
+    {
+      "id": "java-langchain-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:LangChain|LlamaIndex)\\b"
+    },
+    {
+      "id": "java-nexus-iq",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NexusIQ|sonatype)\\b"
+    },
+    {
+      "id": "java-gitea-coding",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Gitea|CODING_URL)\\b"
+    },
+    {
+      "id": "java-loki-tempo",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:loki\\.url|tempo\\.url)\\b"
+    },
+    {
+      "id": "php-wordpress-rest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:WP_HOME|WP_SITEURL|wp-json)\\b"
+    },
+    {
+      "id": "java-shardingsphere-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ShardingSphere|ShardingSphereProxy)\\b"
+    },
+    {
+      "id": "js-hotjar-mixpanel",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:hotjar|mixpanel|amplitude)\\b"
+    },
+    {
+      "id": "java-pulsar-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PulsarClient|PulsarAdmin)\\b"
+    },
+    {
+      "id": "java-clickhouse-http",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ClickHouse|clickhouse\\.url)\\b"
+    },
+    {
+      "id": "java-neo4j-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Neo4j|spring\\.neo4j\\.uri)\\b"
+    },
+    {
+      "id": "java-influx-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:InfluxDB|influx\\.url)\\b"
+    },
+    {
+      "id": "php-thinkphp-template",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:think\\\\view|template_url)\\b"
+    },
+    {
+      "id": "java-xxl-admin",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)xxl\\.job\\.admin"
+    },
+    {
+      "id": "js-segment-analytics",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:analytics\\.load|cdn\\.segment\\.com)\\b"
+    },
+    {
+      "id": "java-baota-1panel",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:BaoTa|BT-Panel|1Panel)\\b"
+    },
+    {
+      "id": "php-phpmyadmin-adminer",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:phpMyAdmin|Adminer)\\b"
+    },
+    {
+      "id": "java-kafka-ui-akhq",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:KafkaUI|AKHQ|Kafdrop)\\b"
+    },
+    {
+      "id": "java-debezium-maxwell",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Debezium|Maxwell)\\b"
+    },
+    {
+      "id": "java-tidb-oceanbase",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TiDB|OceanBase|PolarDB)\\b"
+    },
+    {
+      "id": "java-nebula-hugegraph",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NebulaGraph|HugeGraph)\\b"
+    },
+    {
+      "id": "java-juicefs-alluxio",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JuiceFS|Alluxio|CubeFS)\\b"
+    },
+    {
+      "id": "java-zabbix-nightingale",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Zabbix|Nightingale|OpenFalcon)\\b"
+    },
+    {
+      "id": "java-trino-presto",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Trino|Presto)\\b"
+    },
+    {
+      "id": "java-dameng-kingbase",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dameng|Kingbase|GBase|GaussDB)\\b"
+    },
+    {
+      "id": "java-cloudbeaver-dbeaver",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CloudBeaver|DBeaver)\\b"
+    },
+    {
+      "id": "java-rocketmq-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RocketMQConsole|rocketmq-console)\\b"
+    },
+    {
+      "id": "java-victoriametrics-thanos",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:VictoriaMetrics|Thanos|Mimir)\\b"
+    },
+    {
+      "id": "java-longhorn-rook",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Longhorn|Rook|Ceph)\\b"
+    },
+    {
+      "id": "java-coolify-caprover",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Coolify|CapRover)\\b"
+    },
+    {
+      "id": "js-vercel-netlify",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Vercel|Netlify|Fly\\.io)\\b"
+    },
+    {
+      "id": "java-redpanda-console",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Redpanda|RedpandaConsole)\\b"
+    },
+    {
+      "id": "java-cilium-calico",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Cilium|Calico|Flannel|MetalLB)\\b"
+    },
+    {
+      "id": "java-pyroscope-parca",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Pyroscope|Parca)\\b"
+    },
+    {
+      "id": "java-glitchtip-sentry",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:GlitchTip|SENTRY_URL)\\b"
+    },
+    {
+      "id": "java-neon-turso",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Neon|Turso|PlanetScale)\\b"
+    },
+    {
+      "id": "java-dgraph-fauna",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dgraph|Fauna)\\b"
+    },
+    {
+      "id": "java-canal-datax",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Canal|DataX|Maxwell)\\b"
+    },
+    {
+      "id": "java-flink-sql-gateway",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SqlGateway|FlinkSQL)\\b"
+    },
+    {
+      "id": "php-typecho-dedecms",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Typecho|DedeCMS|PHPCMS|EmpireCMS)\\b"
+    },
+    {
+      "id": "java-nocodb-baserow",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NocoDB|Baserow)\\b"
+    },
+    {
+      "id": "java-temporal-cadence",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Temporal|Cadence)\\b"
+    },
+    {
+      "id": "java-openmetadata-datahub",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenMetadata|DataHub)\\b"
+    },
+    {
+      "id": "java-signoz-uptrace",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SigNoz|Uptrace)\\b"
+    },
+    {
+      "id": "java-valkey-dragonfly",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Valkey|Dragonfly|KeyDB)\\b"
+    },
+    {
+      "id": "java-n8n-windmill",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:n8n|Windmill|Activepieces)\\b"
+    },
+    {
+      "id": "java-betterstack-checkly",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:BetterStack|Checkly|BetterUptime)\\b"
+    },
+    {
+      "id": "php-discuz-phpwind",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Discuz|PHPWind|ThinkCMF|PbootCMS|EyouCMS)\\b"
+    },
+    {
+      "id": "java-pocketbase-appwrite",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PocketBase|Appwrite)\\b"
+    },
+    {
+      "id": "java-vaultwarden-passbolt",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Vaultwarden|Passbolt|Bitwarden)\\b"
+    },
+    {
+      "id": "java-paperless-bookstack",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Paperless|BookStack|Wiki\\.js)\\b"
+    },
+    {
+      "id": "java-mattermost-zulip",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Mattermost|Zulip|Rocket\\.Chat)\\b"
+    },
+    {
+      "id": "java-gotenberg-imgproxy",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Gotenberg|imgproxy|imagor)\\b"
+    },
+    {
+      "id": "php-listmonk-mautic",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Listmonk|Mautic)\\b"
+    },
+    {
+      "id": "java-discord-telegram",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DISCORD_WEBHOOK|TELEGRAM_BOT_API|SLACK_WEBHOOK_URL)\\b"
+    },
+    {
+      "id": "php-ecshop-opencart",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ECShop|OpenCart|Magento|PrestaShop)\\b"
+    },
+    {
+      "id": "java-dokploy-coolify",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dokploy|Coolify|CapRover)\\b"
+    },
+    {
+      "id": "java-traefik-dashboard",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Traefik|TRAEFIK_API)\\b"
+    },
+    {
+      "id": "java-unleash-flagsmith",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Unleash|Flagsmith|GrowthBook)\\b"
+    },
+    {
+      "id": "java-posthog-plausible",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PostHog|Plausible)\\b"
+    },
+    {
+      "id": "java-sentry-relay",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SentryRelay|RELAY_UPSTREAM)\\b"
+    },
+    {
+      "id": "java-umami-matomo",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Umami|Matomo)\\b"
+    },
+    {
+      "id": "java-openreplay-rrweb",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenReplay|rrweb)\\b"
+    },
+    {
+      "id": "php-joomla-drupal",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Joomla|Drupal)\\b"
+    },
+    {
+      "id": "java-shopware-medusa",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Shopware|Medusa|Saleor)\\b"
+    },
+    {
+      "id": "java-formbricks-tally",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Formbricks|Tally|Typeform)\\b"
+    },
+    {
+      "id": "java-jitsi-livekit",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jitsi|LiveKit|Matrix)\\b"
+    },
+    {
+      "id": "java-centrifugo-soketi",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Centrifugo|Soketi|Pusher|Ably)\\b"
+    },
+    {
+      "id": "java-chatwoot-crisp",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Chatwoot|Crisp|Intercom)\\b"
+    },
+    {
+      "id": "java-erpnext-odoo",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ERPNext|Odoo|Frappe)\\b"
+    },
+    {
+      "id": "php-craft-kirby",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CraftCMS|Kirby|Grav|Statamic)\\b"
+    },
+    {
+      "id": "php-typo3-contao",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TYPO3|Contao|MODX|ProcessWire)\\b"
+    },
+    {
+      "id": "php-woocommerce-rest",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:WooCommerce|WC_API)\\b"
+    },
+    {
+      "id": "java-payload-storyblok",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Payload|Storyblok|Hygraph)\\b"
+    },
+    {
+      "id": "java-twenty-crm",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TWENTY_SERVER_URL|Twenty)\\b"
+    },
+    {
+      "id": "java-plane-so",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Plane\\.so|PLANE_BASE_URL)\\b"
+    },
+    {
+      "id": "java-calcom-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Cal\\.com|CALCOM)\\b"
+    },
+    {
+      "id": "java-docuseal-hedge",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DocuSeal|HedgeDoc|CodiMD)\\b"
+    },
+    {
+      "id": "java-freshdesk-zendesk",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Freshdesk|Zendesk)\\b"
+    },
+    {
+      "id": "java-weaver-ecology",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ecology|e-cology|WeaverOA|ECOLOGY_URL)\\b"
+    },
+    {
+      "id": "java-seeyon-oa",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Seeyon|SEEYON_URL|A8-V5)\\b"
+    },
+    {
+      "id": "java-tongda-landray",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Tongda|Landray|TD_OA|EKP)\\b"
+    },
+    {
+      "id": "java-yongyou-kingdee",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Yongyou|Kingdee|UFIDA|NCCloud)\\b"
+    },
+    {
+      "id": "java-finereport-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FineReport|FineBI)\\b"
+    },
+    {
+      "id": "java-suitecrm-espo",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SuiteCRM|EspoCRM|vtiger)\\b"
+    },
+    {
+      "id": "java-woodpecker-drone",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Woodpecker|DroneCI|DRONE_SERVER)\\b"
+    },
+    {
+      "id": "java-pagerduty-opsgenie",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PagerDuty|Opsgenie)\\b"
+    },
+    {
+      "id": "java-fanwei-ecology",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Fanwei|ECOLOGY9_URL|FANWEI_URL)\\b"
+    },
+    {
+      "id": "java-ruijie-network",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Ruijie|RUIJIE_URL)\\b"
+    },
+    {
+      "id": "java-sangfor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Sangfor|aTrust|SSLVPN)\\b"
+    },
+    {
+      "id": "java-h3c-imc",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:H3C|iMC|H3C_URL)\\b"
+    },
+    {
+      "id": "java-huawei-cloud",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HuaweiCloud|myhuaweicloud|HWC_ENDPOINT)\\b"
+    },
+    {
+      "id": "java-zstack-cloud",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ZStack|ZSTACK_URL)\\b"
+    },
+    {
+      "id": "java-rancher-desktop",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Rancher|RKE2|RANCHER_URL)\\b"
+    },
+    {
+      "id": "java-k3s-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:K3s|k0s|K3S_URL)\\b"
+    },
+    {
+      "id": "java-qianxin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:QiAnXin|QAX_URL|QIANXIN_URL)\\b"
+    },
+    {
+      "id": "java-nsfocus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NSFOCUS|NSFOCUS_URL)\\b"
+    },
+    {
+      "id": "java-topsec-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Topsec|TOPSEC_URL)\\b"
+    },
+    {
+      "id": "java-hillstone-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Hillstone|HILLSTONE_URL)\\b"
+    },
+    {
+      "id": "java-nginx-ui",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NginxUI|NGINX_UI)\\b"
+    },
+    {
+      "id": "java-caddy-admin",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CADDY_ADMIN|CADDY_URL)\\b"
+    },
+    {
+      "id": "java-apisix-dashboard",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:APISIX|APISIX_DASHBOARD)\\b"
+    },
+    {
+      "id": "java-traefik-hub",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TraefikHub|TRAEFIK_HUB)\\b"
+    },
+    {
+      "id": "java-dbappsecurity-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DBAPP|AnHeng|DBAPP_URL)\\b"
+    },
+    {
+      "id": "java-venustech-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Venustech|VENUSTECH_URL)\\b"
+    },
+    {
+      "id": "java-threatbook-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ThreatBook|THREATBOOK_URL)\\b"
+    },
+    {
+      "id": "java-wazuh-ossec",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Wazuh|OSSEC)\\b"
+    },
+    {
+      "id": "java-suricata-zeek",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Suricata|Zeek)\\b"
+    },
+    {
+      "id": "java-misp-opencti",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MISP|OpenCTI)\\b"
+    },
+    {
+      "id": "java-thehive-cortex",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:TheHive|Cortex)\\b"
+    },
+    {
+      "id": "java-safeline-waf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SafeLine|ModSecurity|Chaitin)\\b"
+    },
+    {
+      "id": "java-falco-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Falco|FALCO_URL)\\b"
+    },
+    {
+      "id": "java-kyverno-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Kyverno|KYVERNO_URL)\\b"
+    },
+    {
+      "id": "java-opa-opal",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenPolicyAgent|OPAL_SERVER|Styra)\\b"
+    },
+    {
+      "id": "java-cosign-syft",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Cosign|Syft|Grype)\\b"
+    },
+    {
+      "id": "java-crossplane-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Crossplane|CROSSPLANE_URL)\\b"
+    },
+    {
+      "id": "java-spacelift-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Spacelift|SPACELIFT_URL)\\b"
+    },
+    {
+      "id": "java-atlantis-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Atlantis|ATLANTIS_URL)\\b"
+    },
+    {
+      "id": "java-terragrunt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Terragrunt|TERRAGRUNT_URL)\\b"
+    },
+    {
+      "id": "java-forgejo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Forgejo|FORGEJO_URL)\\b"
+    },
+    {
+      "id": "java-flagger-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Flagger|FLAGGER_URL)\\b"
+    },
+    {
+      "id": "java-argo-rollouts",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ArgoRollouts|ARGO_ROLLOUTS)\\b"
+    },
+    {
+      "id": "java-keel-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Keel|KEEL_URL)\\b"
+    },
+    {
+      "id": "java-contour-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Contour|projectcontour)\\b"
+    },
+    {
+      "id": "java-emissary-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Emissary|Ambassador)\\b"
+    },
+    {
+      "id": "java-gloo-gateway",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Gloo|GLOO_URL)\\b"
+    },
+    {
+      "id": "java-waypoint-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Waypoint|WAYPOINT_SERVER)\\b"
+    },
+    {
+      "id": "java-tekton-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Tekton|TEKTON_DASHBOARD)\\b"
+    },
+    {
+      "id": "java-knative-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Knative|KNATIVE_URL)\\b"
+    },
+    {
+      "id": "java-dapr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dapr|DAPR_HTTP_ENDPOINT)\\b"
+    },
+    {
+      "id": "java-keda-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:KEDA|KEDA_URL)\\b"
+    },
+    {
+      "id": "java-cert-manager",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:cert-manager|CERT_MANAGER)\\b"
+    },
+    {
+      "id": "java-external-dns",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ExternalDNS|EXTERNAL_DNS)\\b"
+    },
+    {
+      "id": "java-crowdsec-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CrowdSec|CROWDSEC_LAPI)\\b"
+    },
+    {
+      "id": "java-backstage-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Backstage|BACKSTAGE_BASE_URL)\\b"
+    },
+    {
+      "id": "java-headscale-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Headscale|HEADSCALE_URL)\\b"
+    },
+    {
+      "id": "java-netbird-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NetBird|NETBIRD_URL)\\b"
+    },
+    {
+      "id": "java-zerotier-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ZeroTier|ZEROTIER_URL)\\b"
+    },
+    {
+      "id": "java-teleport-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Teleport|TELEPORT_PROXY)\\b"
+    },
+    {
+      "id": "java-boundary-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Boundary|BOUNDARY_ADDR)\\b"
+    },
+    {
+      "id": "java-guacamole-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Guacamole|GUACAMOLE_URL)\\b"
+    },
+    {
+      "id": "java-rustdesk-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:RustDesk|RUSTDESK_API)\\b"
+    },
+    {
+      "id": "java-firezone-netmaker",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Firezone|Netmaker)\\b"
+    },
+    {
+      "id": "java-sourcegraph-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Sourcegraph|SOURCEGRAPH_URL)\\b"
+    },
+    {
+      "id": "java-gerrit-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Gerrit|GERRIT_URL)\\b"
+    },
+    {
+      "id": "java-phabricator-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Phabricator|PHABRICATOR_URL)\\b"
+    },
+    {
+      "id": "java-reviewboard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ReviewBoard|REVIEWBOARD_URL)\\b"
+    },
+    {
+      "id": "java-defectdojo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DefectDojo|DEFECTDOJO_URL)\\b"
+    },
+    {
+      "id": "java-dependency-track",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dependency-Track|DEPENDENCY_TRACK)\\b"
+    },
+    {
+      "id": "java-checkmarx-coverity",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Checkmarx|Coverity)\\b"
+    },
+    {
+      "id": "java-opengrok-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenGrok|OPENGROK_URL)\\b"
+    },
+    {
+      "id": "java-velero-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Velero|VELERO_URL)\\b"
+    },
+    {
+      "id": "java-kopia-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Kopia|KOPIA_URL)\\b"
+    },
+    {
+      "id": "java-restic-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Restic|RESTIC_REPOSITORY)\\b"
+    },
+    {
+      "id": "java-duplicati-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Duplicati|DUPLICATI_URL)\\b"
+    },
+    {
+      "id": "java-proxmox-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Proxmox|PROXMOX_URL)\\b"
+    },
+    {
+      "id": "java-harvester-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Harvester|HARVESTER_URL)\\b"
+    },
+    {
+      "id": "java-openebs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OpenEBS|OPENEBS_URL)\\b"
+    },
+    {
+      "id": "java-mayastor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Mayastor|MAYASTOR_URL)\\b"
+    },
+    {
+      "id": "java-kubeflow-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Kubeflow|KUBEFLOW_URL)\\b"
+    },
+    {
+      "id": "java-mlflow-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MLflow|MLFLOW_TRACKING_URI)\\b"
+    },
+    {
+      "id": "java-seldon-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Seldon|SELDON_URL)\\b"
+    },
+    {
+      "id": "java-bentoml-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:BentoML|BENTOML_URL)\\b"
+    },
+    {
+      "id": "java-clearml-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ClearML|CLEARML_API_HOST)\\b"
+    },
+    {
+      "id": "java-label-studio",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:LabelStudio|LABEL_STUDIO_URL)\\b"
+    },
+    {
+      "id": "java-feast-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Feast|FEAST_URL)\\b"
+    },
+    {
+      "id": "java-dvc-remote",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DVC|DVC_REMOTE)\\b"
+    },
+    {
+      "id": "java-pinot-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Pinot|PINOT_CONTROLLER)\\b"
+    },
+    {
+      "id": "java-questdb-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:QuestDB|QUESTDB_URL)\\b"
+    },
+    {
+      "id": "java-dolphindb-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DolphinDB|DOLPHINDB_URL)\\b"
+    },
+    {
+      "id": "java-hue-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Hue|HUE_URL)\\b"
+    },
+    {
+      "id": "java-zeppelin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Zeppelin|ZEPPELIN_URL)\\b"
+    },
+    {
+      "id": "java-jupyterhub-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JupyterHub|JUPYTERHUB_URL)\\b"
+    },
+    {
+      "id": "java-kestra-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Kestra|KESTRA_URL)\\b"
+    },
+    {
+      "id": "java-mage-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MageAI|MAGE_URL)\\b"
+    },
+    {
+      "id": "java-uptime-kuma",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:UptimeKuma|UPTIME_KUMA)\\b"
+    },
+    {
+      "id": "java-netdata-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Netdata|NETDATA_URL)\\b"
+    },
+    {
+      "id": "java-glances-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Glances|GLANCES_URL)\\b"
+    },
+    {
+      "id": "java-homarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Homarr|HOMARR_URL)\\b"
+    },
+    {
+      "id": "java-heimdall-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Heimdall|HEIMDALL_URL)\\b"
+    },
+    {
+      "id": "java-yacht-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Yacht|YACHT_URL)\\b"
+    },
+    {
+      "id": "java-cockpit-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Cockpit|COCKPIT_URL)\\b"
+    },
+    {
+      "id": "java-webmin-cloudpanel",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Webmin|CloudPanel|ISPConfig)\\b"
+    },
+    {
+      "id": "java-dokuwiki-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:DokuWiki|DOKUWIKI_URL)\\b"
+    },
+    {
+      "id": "java-mediawiki-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MediaWiki|MEDIAWIKI_URL)\\b"
+    },
+    {
+      "id": "java-xwiki-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:XWiki|XWIKI_URL)\\b"
+    },
+    {
+      "id": "java-affine-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AFFiNE|AFFINE_URL)\\b"
+    },
+    {
+      "id": "java-appflowy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AppFlowy|APPFLOWY_URL)\\b"
+    },
+    {
+      "id": "java-mailcow-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Mailcow|MAILCOW_URL)\\b"
+    },
+    {
+      "id": "java-zammad-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Zammad|ZAMMAD_URL)\\b"
+    },
+    {
+      "id": "java-freescout-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FreeScout|FREESCOUT_URL)\\b"
+    },
+    {
+      "id": "java-photoprism-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PhotoPrism|PHOTOPRISM_URL)\\b"
+    },
+    {
+      "id": "java-immich-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Immich|IMMICH_URL)\\b"
+    },
+    {
+      "id": "java-lychee-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Lychee|LYCHEE_URL)\\b"
+    },
+    {
+      "id": "java-piwigo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Piwigo|PIWIGO_URL)\\b"
+    },
+    {
+      "id": "java-chevereto-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Chevereto|CHEVERETO_URL)\\b"
+    },
+    {
+      "id": "java-filebrowser-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FileBrowser|FILEBROWSER_URL)\\b"
+    },
+    {
+      "id": "java-cloudreve-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Cloudreve|CLOUDREVE_URL)\\b"
+    },
+    {
+      "id": "java-alist-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AList|ALIST_URL)\\b"
+    },
+    {
+      "id": "java-stirling-pdf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Stirling-PDF|STIRLING_PDF_URL)\\b"
+    },
+    {
+      "id": "java-documenso-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Documenso|DOCUMENSO_URL)\\b"
+    },
+    {
+      "id": "java-papermerge-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PaperMerge|PAPERMERGE_URL)\\b"
+    },
+    {
+      "id": "java-mayan-edms",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:MayanEDMS|MAYAN_EDMS_URL)\\b"
+    },
+    {
+      "id": "java-nuxeo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Nuxeo|NUXEO_URL)\\b"
+    },
+    {
+      "id": "java-tika-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Tika|TIKA_URL)\\b"
+    },
+    {
+      "id": "java-ocrmypdf-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:OCRmyPDF|OCRMYPDF_URL)\\b"
+    },
+    {
+      "id": "java-jodconverter-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:JODConverter|JODCONVERTER_URL)\\b"
+    },
+    {
+      "id": "java-jellyfin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jellyfin|JELLYFIN_URL)\\b"
+    },
+    {
+      "id": "java-emby-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Emby|EMBY_URL)\\b"
+    },
+    {
+      "id": "java-plex-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Plex|PLEX_URL)\\b"
+    },
+    {
+      "id": "java-navidrome-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Navidrome|NAVIDROME_URL)\\b"
+    },
+    {
+      "id": "java-airsonic-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Airsonic|AIRSONIC_URL)\\b"
+    },
+    {
+      "id": "java-audiobookshelf",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Audiobookshelf|AUDIOBOOKSHELF_URL)\\b"
+    },
+    {
+      "id": "java-peertube-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PeerTube|PEERTUBE_URL)\\b"
+    },
+    {
+      "id": "java-owncast-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Owncast|OWNCAST_URL)\\b"
+    },
+    {
+      "id": "java-homeassistant-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:HomeAssistant|HASS_URL)\\b"
+    },
+    {
+      "id": "java-openhab-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:openHAB|OPENHAB_URL)\\b"
+    },
+    {
+      "id": "java-domoticz-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Domoticz|DOMOTICZ_URL)\\b"
+    },
+    {
+      "id": "java-iobroker-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ioBroker|IOBROKER_URL)\\b"
+    },
+    {
+      "id": "java-esphome-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ESPHome|ESPHOME_URL)\\b"
+    },
+    {
+      "id": "java-zigbee2mqtt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Zigbee2MQTT|ZIGBEE2MQTT_URL)\\b"
+    },
+    {
+      "id": "java-zwavejs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ZWaveJS|ZWAVE_JS_URL)\\b"
+    },
+    {
+      "id": "java-frigate-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Frigate|FRIGATE_URL)\\b"
+    },
+    {
+      "id": "java-adguard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:AdGuard|ADGUARD_URL)\\b"
+    },
+    {
+      "id": "java-pihole-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Pi-hole|PIHOLE_URL)\\b"
+    },
+    {
+      "id": "java-technitium-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Technitium|TECHNITIUM_URL)\\b"
+    },
+    {
+      "id": "java-blocky-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Blocky|BLOCKY_URL)\\b"
+    },
+    {
+      "id": "java-powerdns-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:PowerDNS|POWERDNS_URL)\\b"
+    },
+    {
+      "id": "java-coredns-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:CoreDNS|COREDNS_URL)\\b"
+    },
+    {
+      "id": "java-nextdns-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NextDNS|NEXTDNS_URL)\\b"
+    },
+    {
+      "id": "java-controld-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:ControlD|CONTROLD_URL)\\b"
+    },
+    {
+      "id": "java-sonarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Sonarr|SONARR_URL)\\b"
+    },
+    {
+      "id": "java-radarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Radarr|RADARR_URL)\\b"
+    },
+    {
+      "id": "java-lidarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Lidarr|LIDARR_URL)\\b"
+    },
+    {
+      "id": "java-readarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Readarr|READARR_URL)\\b"
+    },
+    {
+      "id": "java-prowlarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Prowlarr|PROWLARR_URL)\\b"
+    },
+    {
+      "id": "java-bazarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Bazarr|BAZARR_URL)\\b"
+    },
+    {
+      "id": "java-overseerr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Overseerr|OVERSEERR_URL)\\b"
+    },
+    {
+      "id": "java-jellyseerr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jellyseerr|JELLYSEERR_URL)\\b"
+    },
+    {
+      "id": "java-qbittorrent-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:qBittorrent|QBITTORRENT_URL)\\b"
+    },
+    {
+      "id": "java-transmission-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Transmission|TRANSMISSION_URL)\\b"
+    },
+    {
+      "id": "java-deluge-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Deluge|DELUGE_URL)\\b"
+    },
+    {
+      "id": "java-sabnzbd-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:SABnzbd|SABNZBD_URL)\\b"
+    },
+    {
+      "id": "java-nzbget-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NZBGet|NZBGET_URL)\\b"
+    },
+    {
+      "id": "java-jackett-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Jackett|JACKETT_URL)\\b"
+    },
+    {
+      "id": "java-flaresolverr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:FlareSolverr|FLARESOLVERR_URL)\\b"
+    },
+    {
+      "id": "java-unpackerr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Unpackerr|UNPACKERR_URL)\\b"
+    },
+    {
+      "id": "java-calibre-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Calibre-Web|CALIBREWEB_URL)\\b"
+    },
+    {
+      "id": "java-komga-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Komga|KOMGA_URL)\\b"
+    },
+    {
+      "id": "java-kavita-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Kavita|KAVITA_URL)\\b"
+    },
+    {
+      "id": "java-lazylibrarian-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:LazyLibrarian|LAZYLIBRARIAN_URL)\\b"
+    },
+    {
+      "id": "java-mylar-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Mylar|MYLAR_URL)\\b"
+    },
+    {
+      "id": "java-ombi-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Ombi|OMBI_URL)\\b"
+    },
+    {
+      "id": "java-tautulli-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Tautulli|TAUTULLI_URL)\\b"
+    },
+    {
+      "id": "java-recyclarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Recyclarr|RECYCLARR_URL)\\b"
+    },
+    {
+      "id": "java-snipeit-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Snipe-IT|SNIPEIT_URL)\\b"
+    },
+    {
+      "id": "java-glpi-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:GLPI|GLPI_URL)\\b"
+    },
+    {
+      "id": "java-netbox-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:NetBox|NETBOX_URL)\\b"
+    },
+    {
+      "id": "java-phpipam-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:phpIPAM|PHPIPAM_URL)\\b"
+    },
+    {
+      "id": "java-dashy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Dashy|DASHY_URL)\\b"
+    },
+    {
+      "id": "java-homer-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Homer|HOMER_URL)\\b"
+    },
+    {
+      "id": "java-gatus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Gatus|GATUS_URL)\\b"
+    },
+    {
+      "id": "java-healthchecks-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\b(?:Healthchecks|HEALTHCHECKS_URL)\\b"
+    },
+    {
+      "id": "java-librenms-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:LibreNMS|LIBRENMS_URL)\\\\b"
+    },
+    {
+      "id": "java-checkmk-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Checkmk|CHECKMK_URL)\\\\b"
+    },
+    {
+      "id": "java-observium-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Observium|OBSERVIUM_URL)\\\\b"
+    },
+    {
+      "id": "java-smokeping-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SmokePing|SMOKEPING_URL)\\\\b"
+    },
+    {
+      "id": "java-oxidized-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Oxidized|OXIDIZED_URL)\\\\b"
+    },
+    {
+      "id": "java-netdisco-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Netdisco|NETDISCO_URL)\\\\b"
+    },
+    {
+      "id": "java-racktables-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:RackTables|RACKTABLES_URL)\\\\b"
+    },
+    {
+      "id": "java-ralph-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:RalphCMDB|RALPH_URL)\\\\b"
+    },
+    {
+      "id": "java-semaphore-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:AnsibleSemaphore|SEMAPHORE_URL)\\\\b"
+    },
+    {
+      "id": "java-rundeck-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Rundeck|RUNDECK_URL)\\\\b"
+    },
+    {
+      "id": "java-awx-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:AWX|AWX_URL)\\\\b"
+    },
+    {
+      "id": "java-dozzle-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Dozzle|DOZZLE_URL)\\\\b"
+    },
+    {
+      "id": "java-beszel-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Beszel|BESZEL_URL)\\\\b"
+    },
+    {
+      "id": "java-scrutiny-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Scrutiny|SCRUTINY_URL)\\\\b"
+    },
+    {
+      "id": "java-changedetection-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:changedetection|CHANGEDETECTION_URL)\\\\b"
+    },
+    {
+      "id": "java-huginn-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Huginn|HUGINN_URL)\\\\b"
+    },
+    {
+      "id": "java-truenas-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:TrueNAS|TRUENAS_URL)\\\\b"
+    },
+    {
+      "id": "java-unraid-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Unraid|UNRAID_URL)\\\\b"
+    },
+    {
+      "id": "java-openmediavault-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OpenMediaVault|OMV_URL)\\\\b"
+    },
+    {
+      "id": "java-freenas-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:FreeNAS|FREENAS_URL)\\\\b"
+    },
+    {
+      "id": "java-pbs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ProxmoxBackup|PBS_URL)\\\\b"
+    },
+    {
+      "id": "java-xoa-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:XenOrchestra|XOA_URL)\\\\b"
+    },
+    {
+      "id": "java-starwind-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:StarWind|STARWIND_URL)\\\\b"
+    },
+    {
+      "id": "java-rockstor-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Rockstor|ROCKSTOR_URL)\\\\b"
+    },
+    {
+      "id": "java-openwrt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OpenWrt|OPENWRT_URL)\\\\b"
+    },
+    {
+      "id": "java-opnsense-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OPNsense|OPNSENSE_URL)\\\\b"
+    },
+    {
+      "id": "java-pfsense-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:pfSense|PFSENSE_URL)\\\\b"
+    },
+    {
+      "id": "java-mikrotik-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:MikroTik|MIKROTIK_URL)\\\\b"
+    },
+    {
+      "id": "java-unifi-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:UniFi|UNIFI_URL)\\\\b"
+    },
+    {
+      "id": "java-omada-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Omada|OMADA_URL)\\\\b"
+    },
+    {
+      "id": "java-vyos-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:VyOS|VYOS_URL)\\\\b"
+    },
+    {
+      "id": "java-ipfire-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:IPFire|IPFIRE_URL)\\\\b"
+    },
+    {
+      "id": "java-freeipa-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:FreeIPA|FREEIPA_URL)\\\\b"
+    },
+    {
+      "id": "java-zimbra-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Zimbra|ZIMBRA_URL)\\\\b"
+    },
+    {
+      "id": "java-iredmail-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:iRedMail|IREDMAIL_URL)\\\\b"
+    },
+    {
+      "id": "java-mailinabox-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Mail-in-a-Box|MAILINABOX_URL)\\\\b"
+    },
+    {
+      "id": "java-sogo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SOGo|SOGO_URL)\\\\b"
+    },
+    {
+      "id": "java-postfixadmin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:PostfixAdmin|POSTFIXADMIN_URL)\\\\b"
+    },
+    {
+      "id": "java-stalwart-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Stalwart|STALWART_URL)\\\\b"
+    },
+    {
+      "id": "java-roundcube-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Roundcube|ROUNDCUBE_URL)\\\\b"
+    },
+    {
+      "id": "java-softether-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SoftEther|SOFTETHER_URL)\\\\b"
+    },
+    {
+      "id": "java-openvpn-as-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OpenVPN-AS|OPENVPN_AS_URL)\\\\b"
+    },
+    {
+      "id": "java-pritunl-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Pritunl|PRITUNL_URL)\\\\b"
+    },
+    {
+      "id": "java-wgeasy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:wg-easy|WGEASY_URL)\\\\b"
+    },
+    {
+      "id": "java-ocserv-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ocserv|OCSERV_URL)\\\\b"
+    },
+    {
+      "id": "java-strongswan-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:strongSwan|STRONGSWAN_URL)\\\\b"
+    },
+    {
+      "id": "java-marzban-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Marzban|MARZBAN_URL)\\\\b"
+    },
+    {
+      "id": "java-xui-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:3x-ui|XUI_URL)\\\\b"
+    },
+    {
+      "id": "java-meshcentral-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:MeshCentral|MESHCENTRAL_URL)\\\\b"
+    },
+    {
+      "id": "java-anydesk-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:AnyDesk|ANYDESK_URL)\\\\b"
+    },
+    {
+      "id": "java-teamviewer-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:TeamViewer|TEAMVIEWER_URL)\\\\b"
+    },
+    {
+      "id": "java-nomachine-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:NoMachine|NOMACHINE_URL)\\\\b"
+    },
+    {
+      "id": "java-foreman-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Foreman|FOREMAN_URL)\\\\b"
+    },
+    {
+      "id": "java-katello-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Katello|KATELLO_URL)\\\\b"
+    },
+    {
+      "id": "java-uyuni-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Uyuni|UYUNI_URL)\\\\b"
+    },
+    {
+      "id": "java-saltstack-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SaltStack|SALTSTACK_URL)\\\\b"
+    },
+    {
+      "id": "java-pgadmin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:pgAdmin|PGADMIN_URL)\\\\b"
+    },
+    {
+      "id": "java-mongoexpress-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:MongoExpress|MONGOEXPRESS_URL)\\\\b"
+    },
+    {
+      "id": "java-redisinsight-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:RedisInsight|REDISINSIGHT_URL)\\\\b"
+    },
+    {
+      "id": "java-rediscommander-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:RedisCommander|REDISCOMMANDER_URL)\\\\b"
+    },
+    {
+      "id": "java-flame-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Flame|FLAME_URL)\\\\b"
+    },
+    {
+      "id": "java-fenrus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Fenrus|FENRUS_URL)\\\\b"
+    },
+    {
+      "id": "java-organizr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Organizr|ORGANIZR_URL)\\\\b"
+    },
+    {
+      "id": "java-npm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:NginxProxyManager|NPM_URL)\\\\b"
+    },
+    {
+      "id": "java-lldap-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:LLDAP|LLDAP_URL)\\\\b"
+    },
+    {
+      "id": "java-kanidm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Kanidm|KANIDM_URL)\\\\b"
+    },
+    {
+      "id": "java-pocketid-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Pocket-ID|POCKETID_URL)\\\\b"
+    },
+    {
+      "id": "java-oauth2proxy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:oauth2-proxy|OAUTH2PROXY_URL)\\\\b"
+    },
+    {
+      "id": "java-tinyauth-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Tinyauth|TINYAUTH_URL)\\\\b"
+    },
+    {
+      "id": "java-defguard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Defguard|DEFGUARD_URL)\\\\b"
+    },
+    {
+      "id": "java-pangolin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Pangolin|PANGOLIN_URL)\\\\b"
+    },
+    {
+      "id": "java-wireguardui-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:WireGuard-UI|WGUI_URL)\\\\b"
+    },
+    {
+      "id": "java-sftpgo-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SFTPGo|SFTPGO_URL)\\\\b"
+    },
+    {
+      "id": "java-filerun-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:FileRun|FILERUN_URL)\\\\b"
+    },
+    {
+      "id": "java-owncloud-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ownCloud|OWNCLOUD_URL)\\\\b"
+    },
+    {
+      "id": "java-nextcloud-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Nextcloud|NEXTCLOUD_URL)\\\\b"
+    },
+    {
+      "id": "java-seafile-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Seafile|SEAFILE_URL)\\\\b"
+    },
+    {
+      "id": "java-syncthing-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Syncthing|SYNCTHING_URL)\\\\b"
+    },
+    {
+      "id": "java-minio-console-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:MinIO Console|MINIO_CONSOLE_URL)\\\\b"
+    },
+    {
+      "id": "java-urbackup-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:UrBackup|URBACKUP_URL)\\\\b"
+    },
+    {
+      "id": "java-docmost-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Docmost|DOCMOST_URL)\\\\b"
+    },
+    {
+      "id": "java-joplin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Joplin|JOPLIN_URL)\\\\b"
+    },
+    {
+      "id": "java-trilium-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Trilium|TRILIUM_URL)\\\\b"
+    },
+    {
+      "id": "java-logseq-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Logseq|LOGSEQ_URL)\\\\b"
+    },
+    {
+      "id": "java-standardnotes-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:StandardNotes|STANDARDNOTES_URL)\\\\b"
+    },
+    {
+      "id": "java-memos-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Memos|MEMOS_URL)\\\\b"
+    },
+    {
+      "id": "java-siyuan-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SiYuan|SIYUAN_URL)\\\\b"
+    },
+    {
+      "id": "java-silverbullet-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SilverBullet|SILVERBULLET_URL)\\\\b"
+    },
+    {
+      "id": "java-gotify-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Gotify|GOTIFY_URL)\\\\b"
+    },
+    {
+      "id": "java-ntfy-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ntfy|NTFY_URL)\\\\b"
+    },
+    {
+      "id": "java-revolt-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Revolt|REVOLT_URL)\\\\b"
+    },
+    {
+      "id": "java-synapse-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Synapse|SYNAPSE_URL)\\\\b"
+    },
+    {
+      "id": "java-dendrite-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Dendrite|DENDRITE_URL)\\\\b"
+    },
+    {
+      "id": "java-bbb-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:BigBlueButton|BBB_URL)\\\\b"
+    },
+    {
+      "id": "java-janus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:JanusGateway|JANUS_URL)\\\\b"
+    },
+    {
+      "id": "java-mediasoup-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:MediaSoup|MEDIASOUP_URL)\\\\b"
+    },
+    {
+      "id": "java-openproject-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OpenProject|OPENPROJECT_URL)\\\\b"
+    },
+    {
+      "id": "java-taiga-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Taiga|TAIGA_URL)\\\\b"
+    },
+    {
+      "id": "java-focalboard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Focalboard|FOCALBOARD_URL)\\\\b"
+    },
+    {
+      "id": "java-vikunja-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Vikunja|VIKUNJA_URL)\\\\b"
+    },
+    {
+      "id": "java-redmine-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Redmine|REDMINE_URL)\\\\b"
+    },
+    {
+      "id": "java-youtrack-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:YouTrack|YOUTRACK_URL)\\\\b"
+    },
+    {
+      "id": "java-infisical-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Infisical|INFISICAL_URL)\\\\b"
+    },
+    {
+      "id": "java-budibase-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Budibase|BUDIBASE_URL)\\\\b"
+    },
+    {
+      "id": "java-openwebui-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OpenWebUI|OPENWEBUI_URL)\\\\b"
+    },
+    {
+      "id": "java-anythingllm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:AnythingLLM|ANYTHINGLLM_URL)\\\\b"
+    },
+    {
+      "id": "java-litellm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:LiteLLM|LITELLM_URL)\\\\b"
+    },
+    {
+      "id": "java-langfuse-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Langfuse|LANGFUSE_URL)\\\\b"
+    },
+    {
+      "id": "java-helicone-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Helicone|HELICONE_URL)\\\\b"
+    },
+    {
+      "id": "java-phoenix-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Phoenix|PHOENIX_URL)\\\\b"
+    },
+    {
+      "id": "java-outline-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Outline|OUTLINE_URL)\\\\b"
+    },
+    {
+      "id": "java-wikijs-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Wiki\\.js|WIKIJS_URL)\\\\b"
+    },
+    {
+      "id": "java-planka-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Planka|PLANKA_URL)\\\\b"
+    },
+    {
+      "id": "java-wekan-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Wekan|WEKAN_URL)\\\\b"
+    },
+    {
+      "id": "java-kanboard-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Kanboard|KANBOARD_URL)\\\\b"
+    },
+    {
+      "id": "java-leantime-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Leantime|LEANTIME_URL)\\\\b"
+    },
+    {
+      "id": "java-penpot-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Penpot|PENPOT_URL)\\\\b"
+    },
+    {
+      "id": "java-excalidraw-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Excalidraw|EXCALIDRAW_URL)\\\\b"
+    },
+    {
+      "id": "java-typesense-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Typesense|TYPESENSE_URL)\\\\b"
+    },
+    {
+      "id": "java-qdrant-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Qdrant|QDRANT_URL)\\\\b"
+    },
+    {
+      "id": "java-weaviate-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Weaviate|WEAVIATE_URL)\\\\b"
+    },
+    {
+      "id": "java-milvus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Milvus|MILVUS_URL)\\\\b"
+    },
+    {
+      "id": "java-supabase-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Supabase|SUPABASE_URL)\\\\b"
+    },
+    {
+      "id": "java-directus-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Directus|DIRECTUS_URL)\\\\b"
+    },
+    {
+      "id": "java-tooljet-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ToolJet|TOOLJET_URL)\\\\b"
+    },
+    {
+      "id": "java-growthbook-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:GrowthBook|GROWTHBOOK_URL)\\\\b"
+    },
+    {
+      "id": "java-configcat-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:ConfigCat|CONFIGCAT_URL)\\\\b"
+    },
+    {
+      "id": "java-grist-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Grist|GRIST_URL)\\\\b"
+    },
+    {
+      "id": "java-mastodon-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Mastodon|MASTODON_URL)\\b"
+    },
+    {
+      "id": "java-misskey-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Misskey|MISSKEY_URL)\\b"
+    },
+    {
+      "id": "java-pleroma-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Pleroma|PLEROMA_URL)\\b"
+    },
+    {
+      "id": "java-gotosocial-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:GoToSocial|GOTOSOCIAL_URL)\\b"
+    },
+    {
+      "id": "java-pixelfed-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Pixelfed|PIXELFED_URL)\\b"
+    },
+    {
+      "id": "java-rocketchat-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Rocket\\.Chat|ROCKETCHAT_URL)\\b"
+    },
+    {
+      "id": "java-elementweb-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Element Web|ELEMENTWEB_URL)\\b"
+    },
+    {
+      "id": "java-privatebin-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:PrivateBin|PRIVATEBIN_URL)\\b"
+    },
+    {
+      "id": "java-invidious-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Invidious|INVIDIOUS_URL)\\b"
+    },
+    {
+      "id": "java-piped-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Piped|PIPED_URL)\\b"
+    },
+    {
+      "id": "java-searxng-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:SearXNG|SEARXNG_URL)\\b"
+    },
+    {
+      "id": "java-libretranslate-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:LibreTranslate|LIBRETRANSLATE_URL)\\b"
+    },
+    {
+      "id": "java-freshrss-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:FreshRSS|FRESHRSS_URL)\\b"
+    },
+    {
+      "id": "java-miniflux-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Miniflux|MINIFLUX_URL)\\b"
+    },
+    {
+      "id": "java-rsshub-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:RSSHub|RSSHUB_URL)\\b"
+    },
+    {
+      "id": "java-ttrss-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Tiny Tiny RSS|TTRSS_URL)\\b"
+    },
+    {
+      "id": "java-dolibarr-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Dolibarr|DOLIBARR_URL)\\b"
+    },
+    {
+      "id": "java-akaunting-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Akaunting|AKAUNTING_URL)\\b"
+    },
+    {
+      "id": "java-kimai-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Kimai|KIMAI_URL)\\b"
+    },
+    {
+      "id": "java-orangehrm-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:OrangeHRM|ORANGEHRM_URL)\\b"
+    },
+    {
+      "id": "java-fireflyiii-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Firefly III|FIREFLYIII_URL)\\b"
+    },
+    {
+      "id": "java-actualbudget-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Actual Budget|ACTUALBUDGET_URL)\\b"
+    },
+    {
+      "id": "java-ghostfolio-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Ghostfolio|GHOSTFOLIO_URL)\\b"
+    },
+    {
+      "id": "java-bitwarden-url",
+      "source_tag": "pack-rule",
+      "pattern": "(?is)\\\\b(?:Bitwarden|BITWARDEN_URL)\\b"
+    }
+  ]
+}

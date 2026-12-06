@@ -1,0 +1,71 @@
+{
+  "schema": "blacklink.heuristic-pack.v1",
+  "id": "identity-sso-exposure",
+  "description": "Declarative URL heuristics for authorized IR of identity/SSO surfaces (Keycloak, Authentik, Authelia, Casdoor, Dex, Okta-like, SAML ACS, OIDC). Detection-as-data; defensive only.",
+  "rules": [
+    {
+      "id": "keycloak-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:auth/realms|keycloak|realms/[^/]+/protocol)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Keycloak/realm path. Confirm tenant ownership and public exposure necessity."
+    },
+    {
+      "id": "authentik-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:if/flow|authentik|outpost\\.goauthentik)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Authentik-style IdP path. Validate authn policy and network placement."
+    },
+    {
+      "id": "authelia-path",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:authelia|api/verify|api/authz)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Authelia-style SSO path. Confirm forward-auth integration is intentional."
+    },
+    {
+      "id": "casdoor-dex",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:casdoor|/dex/auth|/dex/token|login/oauth)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "Casdoor/Dex OIDC path. Check client registrations and redirect URIs offline."
+    },
+    {
+      "id": "okta-auth0",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*(?:\\.okta\\.com|\\.auth0\\.com|/oauth2/v1|/authorize\\?)[^\\s\\\"']*",
+      "threat_type": "suspicious",
+      "severity": "low",
+      "recommendation": "Okta/Auth0-style identity URL. Confirm first-party expected use."
+    },
+    {
+      "id": "saml-acs",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:saml/acs|SAML2/POST|saml2/idp|adfs/ls)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "medium",
+      "recommendation": "SAML ACS/IdP path. Unexpected SAML endpoints on public hosts warrant review."
+    },
+    {
+      "id": "oidc-discovery",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:\\.well-known/openid-configuration|oauth/token|connect/register)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "low",
+      "recommendation": "OIDC discovery/token path. Validate whether metadata should be public."
+    },
+    {
+      "id": "ldap-admin-ui",
+      "match": "regex",
+      "pattern": "(?i)https?://[^\\s\\\"']*/(?:phpldapadmin|ldap-admin|freeipa|idm/)(?:/|$|\\?)",
+      "threat_type": "suspicious",
+      "severity": "high",
+      "recommendation": "Directory admin UI path. High risk if external; verify access control."
+    }
+  ]
+}

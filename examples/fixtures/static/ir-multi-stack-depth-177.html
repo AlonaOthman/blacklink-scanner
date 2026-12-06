@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#177)</title></head>
+<body>
+<footer>
+  Dio().get("https://m177-dart-dio.bad.example/a");
+  http.get(Uri.parse("https://m177-dart-http.bad.example/b"));
+  HTTPoison.get("https://m177-elixir-httpoison.bad.example/c");
+  Tesla.get("https://m177-elixir-tesla.bad.example/d");
+  basicRequest.get(uri"https://m177-scala-sttp.bad.example/e");
+  (client/get "https://m177-clojure-cljhttp.bad.example/f")
+  httr::GET("https://m177-r-httr.bad.example/g")
+  HTTP.get("https://m177-julia-http.bad.example/h")
+  HTTP::Client.get("https://m177-crystal-http.bad.example/i")
+  <script>
+  location.assign(`https://m177-js-location-assign.bad.example/j`);
+  location.replace(`https://m177-js-location-replace.bad.example/k`);
+  </script>
+</footer>
+</body>
+</html>

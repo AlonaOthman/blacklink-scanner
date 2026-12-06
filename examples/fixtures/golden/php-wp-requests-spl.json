@@ -1,0 +1,12 @@
+{
+  "id": "php-wp-requests-spl",
+  "path": "php/wp-requests-spl.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-spl.bad.example",
+    "php-reqget.bad.example",
+    "php-reqpost.bad.example",
+    "php-fgc2.bad.example"
+  ],
+  "must_source_tags_any": ["server-injection"]
+}

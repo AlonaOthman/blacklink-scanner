@@ -1,0 +1,41 @@
+{
+  "id": "static-sw-worker-multilang",
+  "path": "static/sw-worker-multilang.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "sw-reg.bad.example",
+    "sw-import.bad.example",
+    "sw-worker.bad.example",
+    "sw-shared.bad.example",
+    "py-req.bad.example",
+    "py-urlopen.bad.example",
+    "py-httpx.bad.example",
+    "go-http.bad.example",
+    "go-post.bad.example",
+    "node-got.bad.example",
+    "jsonld-image.bad.example",
+    "jsonld-thumb.bad.example",
+    "jsonld-content.bad.example",
+    "css-bare.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://sw-reg.bad.example/sw.js",
+    "https://sw-import.bad.example/worker-payload.js",
+    "https://py-req.bad.example/c2",
+    "https://jsonld-image.bad.example/og.jpg",
+    "https://css-bare.bad.example/out.css"
+  ],
+  "must_source_tags_any": [
+    "sw-worker",
+    "server-injection",
+    "structured-data",
+    "css-import",
+    "json-embedded"
+  ],
+  "must_source_tags_all": [
+    "sw-worker",
+    "server-injection",
+    "css-import",
+    "structured-data"
+  ]
+}

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><body>
+<%
+  response.sendRedirect("https://jsp-redir.bad.example/out");
+  out.print("https://jsp-print2.bad.example/p");
+%>
+<script>
+fetch("https://jsp-fetch.bad.example/beacon");
+navigator.sendBeacon("https://jsp-beacon.bad.example/hit");
+</script>
+</body></html>

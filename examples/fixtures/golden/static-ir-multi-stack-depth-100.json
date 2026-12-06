@@ -1,0 +1,22 @@
+{
+  "id": "static-ir-multi-stack-depth-100",
+  "path": "static/ir-multi-stack-depth-100.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m100-phpdot.bad.example",
+    "m100-copy.bad.example",
+    "m100-stream.bad.example",
+    "m100-jurl.bad.example",
+    "m100-httpget.bad.example",
+    "m100-httppost.bad.example",
+    "m100-timeout.bad.example",
+    "m100-interval.bad.example",
+    "m100-timeoutsrc.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

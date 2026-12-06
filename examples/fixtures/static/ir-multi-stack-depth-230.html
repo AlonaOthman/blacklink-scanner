@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#230)</title></head>
+<body>
+<footer>
+  QiAnXin QIANXIN_URL=https://m230-java-qianxin.bad.example
+  NSFOCUS NSFOCUS_URL=https://m230-java-nsfocus.bad.example
+  Topsec TOPSEC_URL=https://m230-java-topsec.bad.example
+  Hillstone HILLSTONE_URL=https://m230-java-hillstone.bad.example
+  NginxUI NGINX_UI_URL=https://m230-java-nginxui.bad.example
+  Caddy CADDY_ADMIN=https://m230-java-caddy.bad.example
+  APISIX APISIX_DASHBOARD=https://m230-java-apisix.bad.example
+  TraefikHub TRAEFIK_HUB_URL=https://m230-java-traefikhub.bad.example
+  <script>
+  document.hasStorageAccess().then(() => `https://m230-js-storageaccess-tpl.bad.example/a`);
+  trustedTypes.createPolicy(`p`, {createScriptURL: () => `https://m230-js-trustedtypes-tpl.bad.example/b`});
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><head><title>Java StringBuilder IR (#77)</title></head>
+<body>
+<%
+StringBuilder sb = new StringBuilder();
+sb.append("https://java-sb-append.bad.example/a");
+sb.insert(0, "https://java-sb-insert.bad.example/i");
+StringBuffer buf = new StringBuffer("https://java-sbuf.bad.example/b");
+%>
+<script>location.href="https://static-sb77.bad.example/l";</script>
+</body></html>

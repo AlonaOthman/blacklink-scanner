@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#141)</title></head>
+<body>
+<footer>
+  <?php
+  Http::throwUnlessStatus(200)->get("https://m141-throwunless.bad.example/g");
+  Http::throwIfStatus(404)->post("https://m141-throwif.bad.example/o");
+  ?>
+  // Java leftover
+  ClientBuilder.newBuilder().build().target("https://m141-newbuilder.bad.example/t");
+  // .NET leftovers
+  WebRequest.CreateHttp("https://m141-createhttp.bad.example/c");
+  <script>
+  const u = new URL("https://m141-newurl.bad.example/n");
+  el.replaceChildren('<a href="https://m141-replacechildren.bad.example/r">x</a>');
+  </script>
+</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "static-ir-multi-stack-depth-109",
+  "path": "static/ir-multi-stack-depth-109.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "m109-wphttp.bad.example",
+    "m109-foundation.bad.example",
+    "m109-huc.bad.example",
+    "m109-got.bad.example",
+    "m109-cache.bad.example",
+    "m109-superagent.bad.example"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "javascript",
+    "js-obfuscated",
+    "js-redirect"
+  ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#115)</title></head>
+<body>
+<footer>
+  <?php
+  Http::withOptions(['base_uri' => 'https://m115-withoptions.bad.example/'])->get('/x');
+  Http::baseUrl("https://m115-baseurl.bad.example/")->get('/y');
+  ?>
+  // Java leftover
+  CloseableHttpClient c = HttpClients.custom().build();
+  c.execute(new HttpGet("https://m115-httpclients.bad.example/h"));
+  // .NET leftover
+  await httpClient.GetStringAsync("https://m115-getstring.bad.example/g");
+  <script>
+  fetch(`https://m115-fetch-tpl.bad.example/f`);
+  document.write(`<img src="https://m115-write-tpl.bad.example/w.gif">`);
+  </script>
+</footer>
+</body>
+</html>

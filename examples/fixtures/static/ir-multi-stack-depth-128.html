@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#128)</title></head>
+<body>
+<footer>
+  <?php
+  Http::maxRedirects(3)->get("https://m128-maxredir.bad.example/r");
+  Http::retryUntil($done)->post("https://m128-retryuntil.bad.example/u", []);
+  ?>
+  // Java leftover
+  new RestTemplateBuilder().rootUri("https://m128-rooturi.bad.example/b");
+  // .NET leftover
+  Uri.TryCreate("https://m128-trycreate.bad.example/t", UriKind.Absolute, out var uri);
+  <script>
+  document.baseURI = "https://m128-baseuri.bad.example/d";
+  import("https://m128-import.bad.example/i");
+  </script>
+</footer>
+</body>
+</html>

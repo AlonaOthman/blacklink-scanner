@@ -1,0 +1,40 @@
+管理本地扫描案件/历史（SQLite）。
+
+用法:
+  blacklink-scanner case status
+  blacklink-scanner case list [--limit N] [--monitor-only]
+  blacklink-scanner case show <CASE_ID>
+  blacklink-scanner case findings <CASE_ID> [--format text|json] [--only-status STATUS] [--contains TEXT] [--hidden-only] [--injection-only] [--source-tag TAG] [--min-severity SEV] [--limit N] [--timeline] [--timeline-limit N]
+  blacklink-scanner case evidence <CASE_ID> [--fingerprint FP|DOMAIN] [--contains TEXT] [--format text|json] [--limit N] [--hidden-only] [--injection-only] [--source-tag TAG]
+  blacklink-scanner case iocs <CASE_ID> [--format text|json|csv|domains|urls] [--only-status STATUS] [--contains TEXT] [--hidden-only] [--injection-only] [--source-tag TAG] [--min-severity SEV] [-o FILE]
+  blacklink-scanner case inventory <CASE_ID> [--format text|json] [--limit N] [--suspicious-only]
+  blacklink-scanner case note <CASE_ID> <NOTE>
+  blacklink-scanner case compare <LEFT_ID> <RIGHT_ID> [--format text|json]
+  blacklink-scanner case triage <CASE_ID> <FINGERPRINT> [--status STATUS] [--note NOTE]
+  blacklink-scanner case export <CASE_ID> -o <FILE.json|.blcase|.sarif|.html|.md>
+  blacklink-scanner case export-pack <CASE_ID> -o <FILE.blcase>
+  blacklink-scanner case import-pack <FILE.blcase>
+  blacklink-scanner case delete <CASE_ID>
+
+默认数据库:
+  <可执行文件目录>/cases/cases.db
+
+说明:
+  扫描完成后会自动写入案件库。GUI「历史」页读写同一数据库，支持备注编辑、分诊回写与案件对比。
+  监控 tick 会写入 note=monitor:<job_id>；case list 来源列=监控 / --monitor-only，API cases 含 monitor_origin/monitor_job_id（对齐 GUI History Mon）
+  findings     列出案件 findings（过滤：--only-status/--contains/--hidden-only/--injection-only/--source-tag/--min-severity）
+  iocs         导出当前过滤条件下的 IOC 域名/URL（text|json|csv|domains|urls，与 GUI 过滤 IOC 对齐）
+  bulk-triage  批量分诊 findings（--status/--only-status/--contains/--hidden-only/--injection-only/--source-tag/--from-file/--fp）
+
+`.blcase` 案件包：export-pack / import-pack，schema blacklink.case-pack.v1。
+  case export 按扩展名导出：.json 案件记录 · .blcase 交接包 · .sarif（含 packAudit）· .html · .md（IR），与 GUI 历史「管线导出」对齐。
+  资源与延迟（GUI 对齐；详见 features）: 扫描约 4FPS · 活动约 500ms · 空闲约 3s · 日志简约120/完整400 · 缓存回收约每 16 页 · 进度约每 8 页 · Findings 可释放证据内存 · 紧凑布局降低绘制负荷
+
+管线交接示例（SOC）：
+    blacklink-scanner case export <ID> -o out.sarif
+    blacklink-scanner case export <ID> -o out.html
+    blacklink-scanner case export <ID> -o out.md
+    blacklink-scanner case export-pack <ID> -o handoff.blcase
+  SARIF 含 runs[].properties.packAudit（extract/heuristic 路径）与 pack-rule 命中；对齐 scan --format sarif / GUI Ctrl+Shift+E。
+  API 对等：GET /api/v1/cases/{id}/export?format=sarif|html|md|json|blcase（loopback，需 token 时带头）。
+  分诊后导出：先 case triage / bulk-triage，再 export，保证交接产物含最新状态。

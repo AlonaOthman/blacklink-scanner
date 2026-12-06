@@ -1,0 +1,23 @@
+{
+  "id": "php-ir-magento-stack",
+  "path": "php/ir-magento-stack.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "m2-zend.bad.example",
+    "m2-om.bad.example",
+    "m2-guzzle.bad.example",
+    "m2-guzzle-req.bad.example",
+    "m2-curlarr.bad.example",
+    "m2-laminas.bad.example",
+    "m2-media.bad.example",
+    "m2-copy.bad.example",
+    "m2-fetch.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://m2-zend.bad.example/z",
+    "https://m2-guzzle.bad.example/g",
+    "https://m2-curlarr.bad.example/c"
+  ],
+  "must_source_tags_any": ["server-injection", "cms-injection", "javascript"],
+  "must_source_tags_all": ["server-injection"]
+}

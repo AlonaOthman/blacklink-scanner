@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#133)</title></head>
+<body>
+<footer>
+  <?php
+  Http::replaceOptions(['base_uri' => 'https://m133-replaceopts.bad.example/r']);
+  ?>
+  // Java leftover
+  Jsoup.connect("https://m133-jsoup.bad.example/j");
+  given().basePath("https://m133-basepath-fn.bad.example/b");
+  // .NET leftover
+  client.Execute(new RestRequest("https://m133-restexec.bad.example/e"));
+  await client.ExecuteAsync(new RestRequest("https://m133-restexecasync.bad.example/a"));
+  <script>
+  ky.extend({ prefixUrl: "https://m133-kyextend.bad.example/k" });
+  navigator.registerProtocolHandler("web+x", "https://m133-protocol.bad.example/p?%s");
+  </script>
+</footer>
+</body>
+</html>

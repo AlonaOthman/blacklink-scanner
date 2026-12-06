@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#222)</title></head>
+<body>
+<footer>
+  RedpandaConsole redpanda.console=https://m222-java-redpanda.bad.example
+  Cilium cilium.hubble=https://m222-java-cilium.bad.example
+  Calico projectcalico "https://m222-java-calico.bad.example"
+  Pyroscope pyroscope.server=https://m222-java-pyroscope.bad.example
+  GlitchTip GLITCHTIP_URL=https://m222-java-glitchtip.bad.example
+  Neon DATABASE_URL=https://m222-java-neon.bad.example/db
+  Turso TURSO_URL=libsql://m222-java-turso.bad.example
+  Dgraph dgraph.alpha=https://m222-java-dgraph.bad.example:8080
+  Canal canal.admin=https://m222-java-canal.bad.example
+  FlinkSQL SqlGateway sql-gateway.endpoint=https://m222-java-flinksql.bad.example
+  <script>
+  Promise.withResolvers().resolve(`https://m222-js-withresolvers-tpl.bad.example/a`);
+  document.requestStorageAccess(`https://m222-js-storageaccess-tpl.bad.example/b`);
+  </script>
+</footer>
+</body>
+</html>

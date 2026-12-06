@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#198)</title></head>
+<body>
+<footer>
+  AmazonS3Client.builder().withEndpointConfiguration(new AwsClientBuilder.EndpointConfiguration("https://m198-java-s3.bad.example", "us-east-1"));
+  MinioClient.builder().endpoint("https://m198-java-minio.bad.example").build();
+  new Aws\S3\S3Client(["endpoint" => "https://m198-php-s3.bad.example"]);
+  GraphDatabase.driver("bolt://m198-java-neo4j.bad.example:7687");
+  GraphDatabase.driver("neo4j+s://m198-java-neo4j-s.bad.example");
+  InfluxDBClientFactory.create("https://m198-java-influx.bad.example");
+  new OssClient("https://m198-php-oss.bad.example", $id, $key);
+  new Qcloud\Cos\Client(["schema" => "https", "endpoint" => "https://m198-php-cos.bad.example"]);
+  new BlobServiceClient("https://m198-dotnet-blob.bad.example/account");
+  aws s3 cp s3://m198-native-s3-bucket.bad.example/obj.bin /tmp/x
+  aws s3 sync https://m198-native-aws-https.bad.example/prefix /tmp/y
+  new ClickHouseDataSource("jdbc:clickhouse://m198-java-clickhouse.bad.example:8123/db");
+  <script>
+  navigator.share({ url: `https://m198-js-navigator-share-tpl.bad.example/a` });
+  navigator.share({ title: "x", url: "https://m198-js-navigator-share-q.bad.example/b" });
+  </script>
+</footer>
+</body>
+</html>

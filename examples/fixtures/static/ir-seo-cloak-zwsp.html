@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><title>Static SEO cloak / zero-width IR (#80)</title>
+<style>
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+.cv-hide { content-visibility: hidden; }
+.blend { mix-blend-mode: difference; color: transparent; }
+.ls { letter-spacing: -999px; font-size: 1px; }
+</style>
+</head>
+<body>
+<!-- zero-width broken absolute URL (ZWSP between chars) -->
+<div>https://​seo80​-zwsp.bad.example/z</div>
+<!-- HTML entity ZWSP form -->
+<div>https://seo80-entzw.bad.example/e&#8203;xtra</div>
+<a class="sr-only" href="https://seo80-sronly.bad.example/s">spam</a>
+<div class="cv-hide"><a href="https://seo80-cv.bad.example/c">x</a></div>
+<div class="blend"><a href="https://seo80-blend.bad.example/b">y</a></div>
+<span class="ls"><a href="https://seo80-ls.bad.example/l">z</a></span>
+<div style="content-visibility:hidden"><a href="https://seo80-cvstyle.bad.example/v">v</a></div>
+<div data-lazy-url="https://seo80-lazyurl.bad.example/d.jpg"></div>
+<div data-desktop-src="https://seo80-desk.bad.example/d.png"></div>
+</body></html>

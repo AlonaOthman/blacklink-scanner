@@ -1,0 +1,22 @@
+{
+  "id": "jsp-forward-include",
+  "path": "jsp/forward-include.html",
+  "base_url": "https://www.example.com/app.jsp",
+  "must_contain_hosts": [
+    "jsp-dispatch.bad.example",
+    "jsp-forward.bad.example",
+    "jsp-include.bad.example",
+    "jsp-axios.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://jsp-dispatch.bad.example/d",
+    "https://jsp-forward.bad.example/f",
+    "https://jsp-include.bad.example/i",
+    "https://jsp-axios.bad.example/p"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "js-obfuscated",
+    "javascript"
+  ]
+}

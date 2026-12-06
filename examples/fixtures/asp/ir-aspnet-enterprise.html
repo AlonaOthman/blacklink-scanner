@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><body>
+<%
+Server.Transfer("https://asp84-transfer.bad.example/t.aspx")
+Server.Execute("https://asp84-execute.bad.example/e.aspx")
+%>
+<script runat="server">
+Html.Raw("<a href=\"https://asp84-htmlraw.bad.example/raw\">x</a>");
+Page.ClientScript.RegisterClientScriptInclude(typeof(Page), "x", "https://asp84-reginc.bad.example/a.js");
+Page.ClientScript.RegisterClientScriptInclude(typeof(Page), "sm", "https://asp84-sm.bad.example/s.js");
+ScriptManager.RegisterStartupScript(this, GetType(), "y", "location='https://asp84-sm.bad.example/s'", true);
+var u = ResolveUrl("https://asp84-resolve.bad.example/r");
+HyperLink1.NavigateUrl = "https://asp84-nav.bad.example/n";
+</script>
+</body></html>

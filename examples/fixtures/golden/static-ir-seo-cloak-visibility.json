@@ -1,0 +1,17 @@
+{
+  "id": "static-ir-seo-cloak-visibility",
+  "path": "static/ir-seo-cloak-visibility.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "seo80-vis-sronly.bad.example",
+    "seo80-vis-visible.bad.example",
+    "seo80-vis-ls.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://seo80-vis-sronly.bad.example/s",
+    "https://seo80-vis-visible.bad.example/v"
+  ],
+  "must_source_tags_any": [
+    "a"
+  ]
+}

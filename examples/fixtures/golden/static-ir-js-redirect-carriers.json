@@ -1,0 +1,21 @@
+{
+  "id": "static-ir-js-redirect-carriers",
+  "path": "static/ir-js-redirect-carriers.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "static-winloc.bad.example",
+    "static-replace.bad.example",
+    "static-self.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://static-winloc.bad.example/w",
+    "https://static-replace.bad.example/r",
+    "https://static-self.bad.example/s"
+  ],
+  "must_source_tags_any": [
+    "js-redirect",
+    "javascript",
+    "js-obfuscated",
+    "spa-router"
+  ]
+}

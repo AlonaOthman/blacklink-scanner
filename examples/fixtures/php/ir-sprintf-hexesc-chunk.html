@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><title>PHP sprintf / hex-escape / chunk_split IR (#77)</title></head>
+<body>
+<?php
+// sanitized multi-stack carriers (#77)
+$u = sprintf("https://php-sprintf.bad.example/s");
+$v = vsprintf("%s", ["https://php-vsprintf.bad.example/v"]);
+// hex-escaped absolute URL in double quotes
+$h = "\x68\x74\x74\x70\x73\x3a\x2f\x2f\x70\x68\x70\x2d\x68\x65\x78\x65\x73\x63\x2e\x62\x61\x64\x2e\x65\x78\x61\x6d\x70\x6c\x65\x2f\x68";
+// chunk_split base64 of remote URL
+$c = chunk_split("aHR0cHM6Ly9waHAtY2h1bmsuYmFkLmV4YW1wbGUvYw==");
+// Magento-ish Laminas already covered; keep pack adjacent noise small
+?>
+</body></html>

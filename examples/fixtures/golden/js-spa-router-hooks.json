@@ -1,0 +1,17 @@
+{
+  "id": "js-spa-router-hooks",
+  "path": "js/spa-router-hooks.js",
+  "base_url": "https://www.example.com/app.js",
+  "must_contain_hosts": [
+    "spa-push.bad.example",
+    "spa-replace.bad.example",
+    "spa-winpush.bad.example",
+    "spa-router.bad.example",
+    "spa-rtrepl.bad.example",
+    "spa-vuerouter.bad.example",
+    "spa-navigate.bad.example",
+    "spa-next.bad.example",
+    "spa-assign.bad.example"
+  ],
+  "must_source_tags_any": ["spa-router", "js-redirect", "js-obfuscated", "javascript"]
+}

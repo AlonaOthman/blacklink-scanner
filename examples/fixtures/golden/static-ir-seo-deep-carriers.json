@@ -1,0 +1,43 @@
+{
+  "id": "static-ir-seo-deep-carriers",
+  "path": "static/ir-seo-deep-carriers.html",
+  "base_url": "https://www.example.com/",
+  "must_contain_hosts": [
+    "seo61-og.bad.example",
+    "seo61-tw.bad.example",
+    "seo61-refresh.bad.example",
+    "seo61-manifest.bad.example",
+    "seo61-prefetch.bad.example",
+    "seo61-preconnect.bad.example",
+    "seo61-ld-image.bad.example",
+    "seo61-ld-content.bad.example",
+    "seo61-ld-sameas.bad.example",
+    "seo61-ld-primary.bad.example",
+    "seo61-css-bg.bad.example",
+    "seo61-css-import.bad.example",
+    "seo61-body-bg.bad.example",
+    "seo61-a.bad.example",
+    "seo61-ping.bad.example",
+    "seo61-data-src.bad.example",
+    "seo61-data-bg.bad.example",
+    "seo61-data-bgimg.bad.example",
+    "seo61-poster.bad.example",
+    "seo61-srcdoc.bad.example",
+    "seo61-comment.bad.example",
+    "seo61-beacon.bad.example",
+    "seo61-pixel.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://seo61-ld-content.bad.example/file.bin",
+    "https://seo61-ping.bad.example/p",
+    "https://seo61-refresh.bad.example/r"
+  ],
+  "must_source_tags_any": [
+    "structured-data",
+    "meta-refresh",
+    "srcdoc",
+    "link-resource",
+    "css-import",
+    "javascript"
+  ]
+}

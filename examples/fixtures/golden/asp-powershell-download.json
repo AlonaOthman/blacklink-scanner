@@ -1,0 +1,13 @@
+{
+  "id": "asp-powershell-download",
+  "path": "asp/powershell-download.html",
+  "base_url": "https://www.example.com/shell.aspx",
+  "must_contain_hosts": [
+    "asp-ps-dl.bad.example",
+    "asp-iwr.bad.example",
+    "asp-irm.bad.example",
+    "asp-bits.bad.example",
+    "asp-iwr-alias.bad.example"
+  ],
+  "must_source_tags_any": ["server-injection"]
+}

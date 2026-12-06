@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#126)</title></head>
+<body>
+<footer>
+  <?php
+  Http::when(true)->get("https://m126-when.bad.example/w");
+  Http::unless(false)->post("https://m126-unless.bad.example/u", []);
+  ?>
+  // Java leftover
+  UriComponentsBuilder.fromHttpUrl("https://m126-fromhttp.bad.example/h");
+  UriComponentsBuilder.fromUriString("https://m126-fromuri.bad.example/s");
+  // .NET leftover
+  var ub = new UriBuilder("https://m126-uribuilder.bad.example/b");
+  <script>
+  document.URL = "https://m126-docurl.bad.example/d";
+  fetch(new Request("https://m126-request.bad.example/r"));
+  </script>
+</footer>
+</body>
+</html>

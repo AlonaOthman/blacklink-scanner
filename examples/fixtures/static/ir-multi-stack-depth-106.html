@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#106)</title></head>
+<body>
+<footer>
+  <?php
+  $client = \Symfony\Component\HttpClient\HttpClient::create();
+  $client->request('GET', "https://m106-symfony.bad.example/s");
+  \Unirest\Request::get("https://m106-unirest.bad.example/u");
+  ?>
+  // Java Retrofit / OkHttp leftover
+  @GET("https://m106-retrofit.bad.example/r")
+  Call<Resp> load();
+  new OkHttpClient.Builder().url("https://m106-okhttpb.bad.example/o");
+  <script>
+  var l = document.createElement("link");
+  l.rel = "modulepreload";
+  l.href = "https://m106-modpreload.bad.example/m.js";
+  var p = document.createElement("link");
+  p.href = "https://m106-prefetch.bad.example/p.js";
+  p.rel = "prefetch";
+  </script>
+</footer>
+</body>
+</html>

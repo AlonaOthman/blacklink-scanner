@@ -1,0 +1,25 @@
+{
+  "id": "php-ir-pack-chrhex-uu",
+  "path": "php/ir-pack-chrhex-uu.html",
+  "base_url": "https://www.example.com/index.php",
+  "must_contain_hosts": [
+    "php-packc.bad.example",
+    "php-packh.bad.example",
+    "php-chrhex.bad.example",
+    "php-uu.bad.example",
+    "static-zw.bad.example"
+  ],
+  "must_contain_urls": [
+    "https://php-packc.bad.example/c",
+    "https://php-packh.bad.example/h",
+    "https://php-chrhex.bad.example/x",
+    "https://php-uu.bad.example/u",
+    "https://static-zw.bad.example/z"
+  ],
+  "must_source_tags_any": [
+    "server-injection",
+    "cms-injection",
+    "raw-url",
+    "javascript"
+  ]
+}

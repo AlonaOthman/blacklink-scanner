@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sanitized IR multi-stack depth sample (#162)</title></head>
+<body>
+<footer>
+  <%
+  Set sh = CreateObject("WScript.Shell")
+  sh.Run "https://m162-asp-wscript-run.bad.example/open"
+  Set sh2 = CreateObject("WScript.Shell")
+  sh2.Run("https://m162-asp-wscript-run-paren.bad.example/p")
+  %>
+  // Java/Groovy URL leftover
+  def body = new URL("https://m162-java-url-text.bad.example/page").text
+  InputStream in = new URL("https://m162-java-url-getcontent.bad.example/x").getContent();
+  // ShellExecute leftover
+  ShellExecuteA(NULL, "open", "https://m162-native-shellexecute.bad.example/z", NULL, NULL, SW_SHOWNORMAL);
+  <script>
+  window.showModalDialog("https://m162-js-showmodaldialog.bad.example/d");
+  showModalDialog(`https://m162-js-showmodaldialog-tpl.bad.example/t`);
+  </script>
+</footer>
+</body>
+</html>

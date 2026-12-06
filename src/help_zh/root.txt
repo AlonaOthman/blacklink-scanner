@@ -1,0 +1,43 @@
+BlackLink Scanner - 网络安全应急响应黑链检测工具
+
+用法:
+  blacklink-scanner [选项] <命令>
+
+命令:
+  scan        扫描目标 URL（需 --i-am-authorized；可叠加 extract/heuristic pack）
+  batch       从文件批量扫描 URL
+  extract     离线从本地 HTML/JS 样本提取链接（无网络；可 --extract-pack）
+  profile     查看/校验扫描配置档（quick/incident/deep/offline）
+  case        管理案件/历史（list/triage/export SARIF packAudit / .blcase）
+  monitor     持续监控任务（add/tick/run；需授权；成功写入案件库）
+  api         启动本机 loopback HTTP API（scan/case export/monitor）
+  data        管理本地 .bltip 威胁情报包
+  features    查看扫描能力、规则包与导出交接说明
+  gui         启动桌面图形界面（与 CLI/API 同源核心）
+  help        显示帮助
+
+全局选项:
+  --lang <zh|en>     输出语言，默认 zh
+  -h, --help         显示帮助
+  -V, --version      显示版本
+
+资源与延迟:
+  GUI F1 资源标签与 features 说明对齐（约 4FPS / 500ms / 3s · 日志 120/400 · 缓存约 16 页 · 进度约 8 页 · 可释放证据内存）
+
+SOC 快速路径:
+  1) 授权扫描 + 规则包: scan --help / examples/PACKS.md
+  2) 分诊与交接: case triage · case export -o out.sarif
+  3) 持续监控: monitor add URL --i-am-authorized · monitor tick
+  4) 本机 API: api --help · GET /api/v1/cases/{id}/export?format=sarif
+
+示例:
+  blacklink-scanner scan https://example.com --profile incident --i-am-authorized
+  blacklink-scanner scan https://example.com --extract-pack examples/extract-packs/db-admin-sinks.json \
+    --heuristic-pack examples/heuristic-packs/db-console-exposure.json --i-am-authorized
+  blacklink-scanner extract examples/fixtures/static/pack-soc-scenario-sinks.html \
+    --extract-pack examples/extract-packs/db-admin-sinks.json --external-only
+  blacklink-scanner case export <CASE_ID> -o out.sarif
+  blacklink-scanner monitor add https://example.com --interval 60 --i-am-authorized
+  blacklink-scanner features
+  blacklink-scanner gui
+  blacklink-scanner --lang en help scan
